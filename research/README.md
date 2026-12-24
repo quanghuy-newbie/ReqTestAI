@@ -1,5 +1,15 @@
 # Research materials
 
+## Bắt đầu từ đây
+
+- [Paper đã nộp](paper/REQTESTAI_RESEARCH.docx)
+- [Dữ liệu 60 story](stories.json) và [phiếu chấm, hướng dẫn](review/)
+- [Kết quả tự động](RESULTS.md) và [đối chiếu với paper](DOI_CHIEU.md)
+- [Phản hồi thí điểm](pilot/) và [phản hồi thực nghiệm chính](primary/)
+- Các script thu thập và thống kê nằm trong thư mục này để giữ nguyên các lệnh chạy.
+
+## Hướng dẫn thực nghiệm
+
 [Hồ sơ thực nghiệm và bảng chấm thử](THUC_NGHIEM.md) · [Đánh giá sử dụng AI](../AI_EVALUATION.md)
 
 [Bảng so sánh với paper](DOI_CHIEU.md) được tạo lại bằng `node research/report.js` sau khi có ba file chấm. Các bảng được người dùng cung cấp qua Claude, cần xác nhận với người chấm trước khi công bố. Phần thực thi Katalon đã được loại khỏi phạm vi đợt làm việc này.
@@ -8,7 +18,7 @@
 
 This is a new post-submission study. The submitted results remain unverified. The 60 English stories in stories.json were drafted by ChatGPT for this replication, with 20 each in account management (A), commerce (E) and booking (B). They are synthetic and include intentionally problematic examples. The original sample and human ratings are unavailable here.
 
-1. Use calibration.md and agree on the rubric. Each reviewer opens one offline HTML form and returns the completed JSON. Keep independent originals private. Record actual experience and changes to the protocol. Regenerate forms with `node research/forms.js` if needed. Give reviewers only the forms and calibration guide until all ratings are in.
+1. Use [review/calibration.md](review/calibration.md) and agree on the rubric. Each reviewer opens one offline HTML form in `review/` and returns the completed JSON. Record actual experience and changes to the protocol. Regenerate forms with `node research/forms.js` if needed. The repository contains the imported rating data and model outputs, so a future blinded study needs a separate distribution of only the forms and calibration guide.
 
    Run `node research/baseline.js` to reproduce the frozen ambiguity predictions in baseline.json. The English entries in the original ReqTestAI dictionary are quickly, fast, user-friendly, easy, appropriate, usually and etc. Matching uses case-insensitive word boundaries. One or more matches count as a single positive for a story. Incompleteness and conflict are outside the baseline scope. The script checks the story and engine hashes before these predictions are used by metrics.js.
 2. Put R1.json through R3.json in research/. Run `node research/reference.js` to validate the dataset hash and compute majority labels and mean testability scores. Labels follow ambiguity, incompleteness, conflict order. Each story gives three binary pairs.

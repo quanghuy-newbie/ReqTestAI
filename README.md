@@ -6,6 +6,19 @@
 
 Kết quả đối chiếu hiện có trong [bảng so sánh](research/DOI_CHIEU.md). Ba bảng chấm đã được tổng hợp với sự hỗ trợ của Claude và cần đối chiếu với bản gốc. Phần thực thi Katalon nằm ngoài phạm vi thực nghiệm bổ sung hiện tại.
 
+## Cấu trúc repository
+
+| Thư mục / file | Nội dung |
+| --- | --- |
+| `research/paper/` | Paper đã nộp |
+| `research/review/` | Phiếu chấm và hướng dẫn hiệu chỉnh |
+| `research/primary/`, `research/pilot/` | Phản hồi Gemini và cấu hình chạy |
+| `research/` | Bộ dữ liệu, kết quả, script phân tích và hướng dẫn thực nghiệm |
+| `AI_EVALUATION.md` | File riêng đánh giá sử dụng AI theo yêu cầu của cô |
+| `docs/examples/`, `docs/screenshots/` | Ví dụ SRS và ảnh giao diện |
+| `public/`, các file `.js` ở thư mục gốc | Giao diện, backend và logic ứng dụng |
+| `tests/`, `e2e/` | Kiểm thử đơn vị và giao diện |
+
 Ứng dụng desktop Windows hỗ trợ xác thực yêu cầu, đánh giá khả năng kiểm thử và tạo kịch bản BDD cho Katalon Studio. Giao diện tiếng Việt, trắng làm chủ đạo. Dữ liệu lịch sử lưu cục bộ bằng SQLite.
 
 ## Chạy ứng dụng

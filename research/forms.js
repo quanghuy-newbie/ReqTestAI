@@ -65,5 +65,6 @@ function download(done){
 document.querySelector("#save").onclick=()=>download(false);
 document.querySelector("#finish").onclick=()=>download(true);
 </script></html>`;
-fs.writeFileSync(reviewer+".html",html);
+fs.mkdirSync("review", { recursive: true });
+fs.writeFileSync("review/"+reviewer+".html",html);
 }

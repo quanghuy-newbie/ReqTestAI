@@ -2,7 +2,7 @@
 
 ## Phạm vi và trạng thái
 
-Đợt kiểm chứng sau khi nộp [paper](paper/REQTESTAI_RESEARCH.docx) sử dụng [60 user story tổng hợp](stories.json). Mỗi lĩnh vực có 20 câu. Sáu [câu luyện tập](calibration.md) nằm ngoài bộ chính. Bảng dưới đây ghi nhận một lượt chấm thử do người dùng cung cấp qua hội thoại. Chưa xác nhận người chấm, kinh nghiệm hay mức hỗ trợ của AI. Bản thử được lưu riêng để tránh tính trùng vào ba phiếu độc lập.
+Đợt kiểm chứng sau khi nộp [paper](paper/REQTESTAI_RESEARCH.docx) sử dụng [60 user story tổng hợp](stories.json). Mỗi lĩnh vực có 20 câu. Sáu [câu luyện tập](review/calibration.md) nằm ngoài bộ chính. Bảng dưới đây ghi nhận một lượt chấm thử do người dùng cung cấp qua hội thoại. Chưa xác nhận người chấm, kinh nghiệm hay mức hỗ trợ của AI. Bản thử được lưu riêng để tránh tính trùng vào ba phiếu độc lập.
 
 | Hạng mục | Trạng thái |
 |---|---|
