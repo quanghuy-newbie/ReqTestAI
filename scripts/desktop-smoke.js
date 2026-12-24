@@ -9,6 +9,7 @@ const profileArg = `--user-data-dir=${profile}`;
 const env = {
   ...process.env,
   REQTESTAI_DATA: process.cwd() + "/data/desktop-smoke",
+  GEMINI_API_KEY: "",
 };
 const app = await electron.launch(
   executable ? { executablePath: executable, args: [profileArg], env } : { args: [".", profileArg], env },
@@ -18,16 +19,14 @@ try {
   await window.locator("#file").setInputFiles({name:"Smoke.txt",mimeType:"text/plain",buffer:Buffer.from("As a user I want to view my account. Invalid access returns an error.")});
   await window.locator("#results").waitFor({ state: "visible" });
   assert((await window.locator("#score").textContent()) !== "0");
-  await window.locator('[data-tab="gherkin"]').click();
-  assert(
-    (await window.locator("pre").textContent()).includes("Scenario Outline"),
-  );
   const response = await window.evaluate(async () => {
     const r = await fetch("/api/history");
     const list = await r.json();
     const zip = await fetch("/api/katalon/" + list[0].id);
-    return { ok: zip.ok, type: zip.headers.get("content-type") };
+    const report = await (await fetch('/api/history/' + list[0].id)).json();
+    return { ok: zip.ok, type: zip.headers.get("content-type"), feature: report.result.gherkin_feature };
   });
+  assert(response.feature.includes("Scenario Outline"));
   assert.equal(response.type, "application/zip");
   assert(response.ok);
   await window.evaluate(()=>scrollTo(0,0));
