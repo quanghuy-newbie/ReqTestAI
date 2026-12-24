@@ -1,0 +1,41 @@
+/* Supplementary styles loaded dynamically by app.js */
+.drop-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px dashed #bfdbfe;
+  background: #f8fafc;
+  color: #334155;
+  padding: 18px 16px;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+  transition: all 0.2s ease;
+}
+.drop-zone:hover {
+  background: #f0f7ff;
+  border-color: #2563eb;
+}
+.drop-zone.dragging {
+  background: #dbeafe;
+  border-color: #2563eb;
+  border-style: solid;
+}
+body,
+aside {
+  background: #ffffff;
+}
+header {
+  background: #ffffff;
+}
+.panel {
+  background: #ffffff;
+}
+main {
+  background: #f8fafc;
+}

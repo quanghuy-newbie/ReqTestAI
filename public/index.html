@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ReqTestAI — QA Requirements &amp; BDD Testing Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Sidebar / Tool Navigation -->
+    <aside>
+      <a class="brand" href="/" title="ReqTestAI QA Workbench">
+        <div class="brand-logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 7V12C3 17.5 7 21.5 12 22C17 21.5 21 17.5 21 12V7L12 2Z" fill="url(#brand-grad)" stroke="#1e40af" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M9 12L11 14L15 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="brand-grad" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb" />
+                <stop offset="1" stop-color="#1d4ed8" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">ReqTest<span>AI</span></div>
+          <small>QA &amp; BDD TEST STUDIO</small>
+        </div>
+      </a>
+
+      <label for="spaces">Workspace</label><select id="spaces"></select><form id="new-space"><input aria-label="Tên workspace mới" placeholder="Tên workspace mới" maxlength="100" required><button>Tạo workspace</button></form><div class="nav-section-title">CHỨC NĂNG CHÍNH</div>
+      <nav class="nav-menu">
+        <button class="nav active" data-page="workspace">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Phân tích yêu cầu</span>
+        </button>
+        <button class="nav" data-page="history">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Lịch sử &amp; so sánh</span>
+          <span id="history-badge" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav" data-page="settings">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Kết nối AI</span>
+        </button>
+      </nav>
+
+      <!-- System Telemetry / Environment Card -->
+      <div class="aside-bottom">
+        <div class="system-card">
+          <div class="system-status-row">
+            <span class="status-pulse-dot"></span>
+            <span class="status-title">Dữ liệu lưu trên máy</span>
+          </div>
+          <div class="system-desc">SQLite Local Database · Katalon BDD Ready</div>
+          <div class="system-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>Bảo mật nội bộ</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main>
+      <!-- Top Navigation Header -->
+      <header>
+        <div class="header-breadcrumbs">
+          <span class="crumb-root">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span>Workspace</span>
+          </span>
+          <span class="slash">/</span>
+          <strong id="breadcrumb">Phân tích yêu cầu</strong>
+        </div>
+
+        <div class="header-tools">
+          <div class="tool-tag">
+            <span class="tool-tag-dot"></span>
+            <span>QUALITY GATEWAY</span>
+          </div>
+          <span class="version">DESKTOP · v1.0</span>
+        </div>
+      </header>
+
+      <!-- Top Notification Bar -->
+      <div id="notice" role="status" hidden></div>
+
+      <!-- WORKSPACE PAGE -->
+      <section id="workspace" class="page">
+<h1>Tài liệu kiểm thử</h1><label class="drop-zone" id="drop" tabindex="0" for="file"><strong>Thả tài liệu hoặc bấm để chọn file</strong><span>PDF, DOCX, TXT · tối đa 8 MB</span></label><input type="file" id="file" accept=".pdf,.docx,.txt" hidden><p id="run-state" role="status"></p><div>
+<section class="panel result-panel" hidden>
+            <div class="panel-heading">
+              <div class="panel-title-wrap">
+                <span class="step-badge step-result">02</span>
+                <h2>Kết quả phân tích</h2>
+              </div>
+              <span id="engine" class="pill">Chưa phân tích</span>
+            </div>
+
+            <!-- Empty State Placeholder -->
+            <div id="empty" hidden></div>
+<div id="results" hidden>
+              <!-- Score / Testability Gauge Row -->
+              <div class="score-card">
+                <div class="score-row">
+                  <div id="score-ring">
+                    <strong id="score">0</strong>
+                    <small>/ 100</small>
+                  </div>
+                  <div class="score-meta">
+                    <div class="score-tag-badge">QUALITY GATE</div>
+                    <h3 id="score-label"></h3>
+                    <p class="muted" id="score-caption"></p>
+                  </div>
+                </div>
+
+                <!-- 4 Criteria Breakdown -->
+                <div class="breakdown-title">TIÊU CHÍ KHẢ NĂNG KIỂM THỬ (TESTABILITY CRITERIA)</div>
+                <div id="breakdown"></div>
+              </div>
+
+              <!-- Result Tabs (exact text matching Playwright tests) -->
+              <div class="tabs">
+                <button class="selected" data-tab="issues">Vấn đề</button>
+                <button data-tab="rewrite">Test plan</button>
+                <button data-tab="changes">Đề xuất sửa</button>
+                <button data-tab="gherkin">BDD / Katalon</button>
+                <button data-tab="review">Rà soát</button>
+              </div>
+
+              <!-- Dynamic Tab Content Render -->
+              <div id="tab-content"></div>
+
+              <!-- Export / Artifact Downloads -->
+              <div class="export-row">
+                <button id="create-test-plan" class="primary">Tạo Test Plan</button>
+                <button data-export="json">↓ JSON</button>
+                <button data-export="md">↓ Báo cáo</button>
+                <button data-export="feature">↓ .feature</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- HISTORY PAGE -->
+      <section id="history" class="page" hidden>
+        <div class="page-heading">
+          <div class="heading-content">
+            <p class="eyebrow">SAVED ON YOUR DEVICE</p>
+            <h1>Lịch sử phân tích</h1>
+            <p class="heading-sub">Mở lại báo cáo hoặc chọn hai bản để so sánh.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search" placeholder="Tìm theo tên tính năng…" />
+          </div>
+          <button id="compare" class="compare-button">
+            So sánh 2 bản đã chọn
+          </button>
+        </div>
+
+        <div id="comparison"></div>
+        <div id="history-list"></div>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section id="settings" class="page" hidden>
+        <div class="page-heading">
+          <div class="heading-content">
+            <p class="eyebrow">YOUR MODEL, YOUR WORKFLOW</p>
+            <h1>Kết nối AI</h1>
+            <p class="heading-sub">
+              Nhập key của nhà cung cấp để phân tích theo ngữ cảnh nghiệp vụ.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel settings-panel">
+          <div class="settings-header-card">
+            <div class="settings-header-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <div>
+              <h2>Gemini API key</h2>
+              <p>
+                Ứng dụng mã hóa Gemini key bằng kho bảo mật của Windows và tự nạp
+                khi mở lại. Khóa không được ghi vào báo cáo hoặc lịch sử phân tích.
+              </p>
+            </div>
+          </div>
+
+          <div id="key-fields"></div>
+
+          <button id="save-keys" class="primary">Lưu khóa trên máy</button>
+          <button id="clear-keys">Xóa Gemini key đã lưu</button>
+          <p id="key-status" class="muted key-status-pill"></p>
+
+          <hr />
+
+          <h2>Cách sử dụng</h2>
+          <p>Chọn workspace và thả tài liệu để nhận Test Plan. Gemini phân tích, thiết kế test case và rà soát kết quả. Khi chưa có Gemini key, ứng dụng tạo bản nháp cục bộ.</p>
+
+          <p class="muted">
+            Điểm số là chỉ báo hỗ trợ rà soát. Trạng thái “Đã rà soát” do người
+            dùng xác nhận. Ứng dụng không tự chạy Katalon hay chứng nhận tuân
+            thủ tiêu chuẩn.
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <div class="footer-left">
+          <strong>ReqTestAI</strong>
+          <span>· AI-assisted requirements validation &amp; testability</span>
+        </div>
+        <div class="footer-right">
+          <span>INVEST &amp; BDD Compliance Framework</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
