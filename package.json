@@ -1,6 +1,6 @@
 {
   "name": "reqtestai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "AI-assisted requirements validation and testability desktop tool",
   "author": "ReqTestAI",
   "private": true,
@@ -41,6 +41,7 @@
       "preload.cjs",
       "server.js",
       "core.js",
+      "AI_RULES.md",
       "test-plan.js",
       "katalon.js",
       "public/**/*",

@@ -4,12 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>ReqTestAI — QA Requirements &amp; BDD Testing Studio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
@@ -105,7 +99,7 @@
             <span class="tool-tag-dot"></span>
             <span>QUALITY GATEWAY</span>
           </div>
-          <span class="version">DESKTOP · v1.0</span>
+          <span class="version">DESKTOP · v1.0.1</span>
         </div>
       </header>
 
@@ -114,10 +108,20 @@
 
       <!-- WORKSPACE PAGE -->
       <section id="workspace" class="page">
-<div class="workspace-intro"><div><p class="eyebrow">WORKSPACE <span> / </span> REQUIREMENTS</p><h1>Biến yêu cầu thành<br><em>kiểm thử rõ ràng.</em></h1><p>Phân tích use case, khám phá điểm cần làm rõ và tạo nền tảng cho những testcase hữu ích.</p></div><div class="intro-mark" aria-hidden="true"><span>✳</span></div></div>
-<div class="workflow-strip" aria-label="Các tính năng"><button type="button" class="workflow-item current" data-page="workspace"><span class="workflow-number">01</span><div><strong>Phân tích use case</strong><small>Điểm, vấn đề &amp; testcase</small></div><span class="workflow-state">HIỆN TẠI</span></button><button type="button" class="workflow-item" data-page="plan"><span class="workflow-number">02</span><div><strong>Tạo Test Plan</strong><small>Từ tài liệu dự án</small></div><span class="workflow-state">MỞ →</span></button><button type="button" class="workflow-item" data-page="katalon"><span class="workflow-number">03</span><div><strong>Xuất Katalon</strong><small>Từ testcase đã rà soát</small></div><span class="workflow-state">MỞ →</span></button></div>
-<div class="input-heading"><div><p class="eyebrow">BẮT ĐẦU PHÂN TÍCH</p><h2>Đưa yêu cầu của bạn vào</h2><p>Khi có kết nối Gemini, tool tự gửi phần yêu cầu lọc được để chấm điểm và sinh testcase.</p></div><span class="input-chip">01 / PHÂN TÍCH</span></div>
-<label class="drop-zone" id="drop" tabindex="0" for="file"><span class="upload-icon" aria-hidden="true">↗</span><strong>Thả tài liệu hoặc bấm để chọn file</strong><span>PDF, DOCX, TXT · tối đa 8 MB</span><span class="upload-button">Chọn tài liệu <b>→</b></span></label><input type="file" id="file" accept=".pdf,.docx,.txt" hidden><p id="run-state" role="status"></p><div>
+        <div class="analysis-entry">
+          <div class="analysis-heading">
+            <h1>Phân tích<br><em>yêu cầu.</em></h1>
+            <p>Chấm điểm testability, tìm yêu cầu cần làm rõ và sinh test case từ tài liệu của bạn.</p>
+          </div>
+          <label class="analysis-upload" id="drop" tabindex="0" for="file">
+            <span class="paper-icon" aria-hidden="true">↑</span>
+            <strong>Thả tài liệu vào đây</strong>
+            <span>PDF, DOCX, TXT · Tối đa 8 MB</span>
+            <span class="upload-cta">Chọn tài liệu →</span>
+          </label>
+          <input type="file" id="file" accept=".pdf,.docx,.txt" hidden>
+        </div>
+        <p class="analysis-note">Khi kết nối Gemini, ứng dụng tự gửi các đoạn yêu cầu đã lọc để phân tích.</p><p id="run-state" role="status"></p><div>
 <section id="document-reader" class="panel" aria-labelledby="reader-title" hidden>
   <h2 id="reader-title">Chọn nội dung phân tích</h2>
   <p id="reader-status" class="muted" role="status"></p>
@@ -133,20 +137,19 @@
     <div>
       <label for="reader-excerpt" id="reader-excerpt-label">Xem nội dung</label>
       <textarea id="reader-excerpt" rows="8" readonly placeholder="Chọn một mục để xem nội dung ở đây."></textarea>
-      <div class="reader-actions"><button type="button" id="reader-add" disabled>Thêm mục đang xem</button><button type="button" id="reader-add-selection" disabled>Thêm đoạn bôi đen</button></div>
+      <div class="reader-actions"><button type="button" id="reader-only" disabled>Chỉ phân tích mục này</button><button type="button" id="reader-add" disabled>Thêm mục đang xem</button><button type="button" id="reader-add-selection" disabled>Thêm đoạn bôi đen</button></div>
     </div>
   </div>
   <form id="reader-submit">
     <label for="reader-payload">Nội dung Markdown gửi để phân tích</label>
     <textarea id="reader-payload" rows="7" placeholder="Thêm đoạn từ tài liệu hoặc dán use case vào đây. Bạn có thể sửa nội dung trước khi gửi."></textarea>
     <p id="reader-size" class="muted" role="status"></p>
-    <div class="reader-actions"><button type="submit" class="primary" disabled>Phân tích nội dung đã chọn</button><button type="button" id="reader-clear">Xóa nội dung</button></div>
+    <div class="reader-actions"><button type="submit" class="primary" disabled>Phân tích nội dung trong ô trên</button><button type="button" id="reader-clear">Xóa nội dung</button></div>
   </form>
 </section>
 <section class="panel result-panel" hidden>
             <div class="panel-heading">
               <div class="panel-title-wrap">
-                <span class="step-badge step-result">02</span>
                 <h2>Kết quả phân tích</h2>
               </div>
               <span id="engine" class="pill">Chưa phân tích</span>
@@ -170,7 +173,7 @@
                 </div>
 
                 <!-- 4 Criteria Breakdown -->
-                <div class="breakdown-title">4 TIÊU CHÍ THÀNH PHẦN <span>ĐIỂM TRÊN THANG 10</span></div>
+                <div class="breakdown-title">Điểm thành phần <span>Thang điểm 10</span></div>
                 <div id="breakdown"></div>
               </div>
 

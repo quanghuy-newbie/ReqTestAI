@@ -5,7 +5,7 @@ import path from "node:path";
 import os from "node:os";
 import { writeFile, rm } from "node:fs/promises";
 import { spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import mammoth from "mammoth";
 import { PDFParse } from "pdf-parse";
@@ -21,17 +21,17 @@ import {
   normalizeResult,
 } from "./core.js";
 const models = { gemini: process.env.GEMINI_MODEL || "gemini-3.1-flash-lite" };
+const rules = await readFile(new URL("./AI_RULES.md", import.meta.url), "utf8");
+const rulesVersion = createHash("sha256").update(systemPrompt).update(rules).digest("hex");
+function instructionsFor(feature) {
+  return [systemPrompt, rules, `Tính năng đang chạy: ${feature}. Áp dụng quy tắc đầu ra tương ứng ở trên.`].join("\n\n");
+}
 async function runTeam(input, team) {
   const stages = ["Trích xuất văn bản cục bộ"];
   if (!team.gemini)
     return { ...localAnalyze(input.text), stages: [...stages, "Rà soát cục bộ · bản nháp"] };
-  const focus = {
-    workspace: "Chấm testability, chỉ ra vấn đề và sinh testcase truy vết theo từng yêu cầu trong Markdown.",
-    plan: "Tổng hợp phạm vi, rủi ro, môi trường, lịch trình và nguồn lực được nêu trong Markdown vào summary và coverage_notes cho Test Plan.",
-    katalon: "Chuyển testcase trong Markdown thành Gherkin tiếng Anh. Giữ mã testcase, bước và expected result.",
-  };
   const report = await aiAnalyze("gemini", models.gemini, team.gemini, input.text, fetch,
-    systemPrompt + "\n" + focus[input.feature]);
+    instructionsFor(input.feature));
   return {
     ...report,
     stages: [...stages, "Gemini · phân tích, thiết kế và rà soát Test Plan"],
@@ -155,7 +155,7 @@ export const server = http.createServer(async (req, res) => {
         providers: Object.fromEntries(
           Object.entries(keys).map(([p, k]) => [p, Boolean(process.env[k])]),
         ),
-        version: "1.0.0",
+        version: "1.0.1",
       });
     if (url.pathname === "/api/import" && req.method === "POST") {
       const data = await readBody(req);
@@ -208,6 +208,7 @@ export const server = http.createServer(async (req, res) => {
       const workflow = JSON.stringify({
         version: 4,
         feature: input.feature,
+        rulesVersion: team.gemini ? rulesVersion : undefined,
         models: Object.entries(models).filter(([provider]) => team[provider]),
         weights: input.weights,
       });
@@ -228,7 +229,7 @@ export const server = http.createServer(async (req, res) => {
       const raw = input.automatic ? await runTeam(input,team) :
         input.provider === "local"
           ? localAnalyze(input.text)
-          : await aiAnalyze(input.provider, input.model, key, input.text);
+          : await aiAnalyze(input.provider, input.model, key, input.text, fetch, instructionsFor(input.feature));
       const result = normalizeResult(raw, input.weights);
       if (input.automatic) {
         result.workflow = workflow;

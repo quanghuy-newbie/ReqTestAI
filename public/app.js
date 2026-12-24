@@ -86,20 +86,32 @@ function showMatches() {
     snippet.textContent = (section.body.split("\n").find(line => terms.length && terms.some(term => searchKey(line).includes(term))) || section.body).slice(0, 130);
     button.append(label, snippet);
     button.onclick = () => {
+      $("#reader-matches [aria-current]")?.removeAttribute("aria-current");
+      button.setAttribute("aria-current", "true");
       $("#reader-excerpt-label").textContent = label;
       $("#reader-excerpt").value = section.body;
       $("#reader-excerpt").setSelectionRange(0, 0);
       $("#reader-add").disabled = false;
       $("#reader-add-selection").disabled = false;
+      updateSelectionSize();
     };
     return button;
   }));
 }
 
 function updateSelectionSize() {
-  const length = $("#reader-payload").value.trim().length;
+  const draft = $("#reader-payload").value.trim();
+  const length = draft.length;
+  const excerptLength = $("#reader-excerpt").value.trim().length;
+  $("#reader-only").disabled = busy || excerptLength < 15 || excerptLength > selectionLimit;
   $("#reader-size").textContent = `${length.toLocaleString("vi-VN")} / ${selectionLimit.toLocaleString("vi-VN")} ký tự · Chỉ nội dung trong ô này được đưa vào phân tích.`;
   $("#reader-submit [type=submit]").disabled = busy || length < 15 || length > selectionLimit;
+  if (current && current.input !== draft) {
+    $(".result-panel").hidden = true;
+    $("#reader-size").textContent += " Nội dung đã thay đổi. Bấm phân tích để cập nhật điểm.";
+  } else if (current) {
+    $(".result-panel").hidden = false;
+  }
 }
 
 function addExcerpt(text) {
@@ -111,6 +123,11 @@ function addExcerpt(text) {
 
 $("#document-search").oninput = $("#document-page").oninput = showMatches;
 $("#reader-payload").oninput = updateSelectionSize;
+$("#reader-only").onclick = () => {
+  $("#reader-payload").value = $("#reader-excerpt").value.trim();
+  updateSelectionSize();
+  $("#reader-submit").requestSubmit();
+};
 $("#reader-add").onclick = () => addExcerpt($("#reader-excerpt").value);
 $("#reader-add-selection").onclick = () => {
   const excerpt = $("#reader-excerpt");

@@ -96,6 +96,18 @@ test("dropping a DOCX saves the report and makes the existing plan available on 
   expect(analysisRequests).toBe(1);
   expect(analyzedText).toContain("## User story");
   expect(analyzedText).toContain("As a user I want to view my account.");
+  await page.locator("#reader-matches button").first().click();
+  const excerpt = await page.locator("#reader-excerpt").inputValue();
+  expect(analysisRequests).toBe(1);
+  const selectedAnalysis = page.waitForResponse(r => r.url().endsWith("/api/analyze"));
+  await page.locator("#reader-only").click();
+  expect((await selectedAnalysis).ok()).toBeTruthy();
+  expect(analyzedText).toBe(excerpt.trim());
+  await expect(page.locator(".result-panel")).toBeVisible();
+  await page.locator("#reader-payload").fill("Một yêu cầu khác đang chờ phân tích.");
+  await expect(page.locator(".result-panel")).toBeHidden();
+  await page.locator("#reader-payload").fill(excerpt.trim());
+  await expect(page.locator(".result-panel")).toBeVisible();
   await page.setViewportSize({width: 960, height: 500});
   await page.locator('nav [data-page="plan"]').click();
   await page.locator("#create-test-plan").click();

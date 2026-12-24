@@ -23,7 +23,7 @@ Kết quả đối chiếu hiện có trong [bảng so sánh](research/DOI_CHIEU
 
 ## Chạy ứng dụng
 
-Mở `release/ReqTestAI-1.0.0-Windows.exe` (bản portable, không cần cài Node). Bản chưa ký số nên Windows có thể hiển thị thông tin nhà phát hành chưa xác định.
+Mở `release/ReqTestAI-1.0.1-Windows.exe` hoặc tải bản Windows portable từ [GitHub Releases](https://github.com/quanghuy-newbie/ReqTestAI/releases/latest). Bản chưa ký số nên Windows có thể hiển thị thông tin nhà phát hành chưa xác định.
 
 Chạy từ source với Node.js 24 trở lên:
 
