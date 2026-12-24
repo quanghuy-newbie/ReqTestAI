@@ -165,3 +165,48 @@ main { background: #f6f7fb; }
 .reader-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 #reader-submit { border-top: 1px solid var(--border-subtle); padding-top: 12px; }
 @media (max-width: 850px) { .reader-grid { grid-template-columns: 1fr; } }
+
+/* Typography and feature workspaces */
+@font-face { font-family: 'Playfair Display'; src: url('/fonts/PlayfairDisplay.ttf') format('truetype'); font-style: normal; font-weight: 400 900; font-display: swap; }
+:root { --font-sans: 'Segoe UI', system-ui, sans-serif; }
+body { font-size: 14px; }
+#workspace .workspace-intro h1, .feature-hero h1, .page-heading h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -.5px; }
+.nav { font-weight: 600; }
+.feature-page { max-width: 1250px; }
+.editorial-hero { margin: 34px 0 34px; align-items: end; }
+.editorial-hero .editorial-kicker { font-size: 10px; font-weight: 700; letter-spacing: 1.8px; color: #686e9b; margin-bottom: 15px; }
+.editorial-hero h1 { font-size: clamp(38px, 4vw, 54px); line-height: 1.09; color: #17243c; margin: 0 0 15px; }
+.editorial-hero h1 em { color: #6570ae; font-weight: 700; }
+.editorial-hero p:not(.editorial-kicker) { color: #68768c; max-width: 530px; font-size: 14px; line-height: 1.7; }
+.editorial-monogram { flex: none; position: relative; color: #d7d9ef; font: 700 120px/.8 Georgia, serif; margin-right: 35px; }
+.editorial-monogram span { position: absolute; color: #7e88c9; font: 25px Georgia, serif; right: -20px; top: -10px; }
+.editorial-layout { grid-template-columns: minmax(0, 1.45fr) minmax(300px, .9fr); gap: 20px; }
+.editorial-layout .feature-card { border: 1px solid #e4e8ef; border-radius: 18px; padding: 30px; box-shadow: 0 12px 40px rgba(35,48,80,.045); }
+.card-heading { display: flex; justify-content: space-between; align-items: start; margin-bottom: 22px; }
+.editorial-label { display: block; color: #707b9a; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; margin-bottom: 12px; }
+.editorial-layout h2 { font: 700 24px/1.35 'Playfair Display', Georgia, serif; letter-spacing: 0; color: #1c2b46; }
+.editorial-layout p { color: #718099; font-size: 13px; line-height: 1.65; }
+.card-ornament { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #e8e9f5; border-radius: 13px; color: #777fc0; background: #f5f5fc; font-size: 20px; }
+.feature-upload { min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px dashed #b9c4d9; border-radius: 14px; background: #f9faff; cursor: pointer; transition: background .2s, border-color .2s; }
+.feature-upload:hover { border-color: #6876b5; background: #f2f4fc; }
+.feature-upload:focus-within { outline: 2px solid #6575c0; outline-offset: 3px; }
+.upload-symbol { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 12px; border-radius: 14px; background: #e8eaf8; color: #5e69a8; font-size: 22px; }
+.feature-upload strong { color: #293b58; font-size: 14px; }
+.feature-upload small { color: #8190a5; margin-top: 4px; }
+.feature-upload-button { margin-top: 16px; padding: 10px 16px; border-radius: 9px; background: #485b98; color: white; font-weight: 600; font-size: 12px; }
+.feature-upload-button b { padding-left: 14px; }
+.upload-card .upload-privacy { font-size: 11px; margin-top: 13px; }
+.outcome-card { background: linear-gradient(150deg, #f3f3fb, #fff 80%); }
+.outcome-card h2 { font-size: 27px; margin-bottom: 12px; }
+.outcome-lines { margin-top: 24px; border-top: 1px solid #e4e7f0; }
+.outcome-lines div { padding: 12px 0; border-bottom: 1px solid #e4e7f0; color: #354560; font-size: 12px; font-weight: 600; }
+.outcome-lines span { color: #9ca6bf; margin-right: 14px; font-size: 10px; }
+.outcome-lines b { float: right; color: #9ea9bd; }
+.editorial-existing { border-radius: 16px; padding: 20px 24px; }
+.editorial-existing strong { color: #253551; font-size: 13px; }
+.editorial-existing p { margin: 5px 0 13px; font-size: 12px; }
+.editorial-existing button { color: #455a99; background: #eef0fa; font-size: 12px; padding: 10px 12px; }
+.secondary-action span { margin-left: 9px; }
+.output-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#feature-preview { margin-top: 16px; padding: 14px; max-height: 280px; overflow: auto; background: #f6f7fb; border-radius: 9px; white-space: pre-wrap; }
+@media (max-width: 1050px) { .editorial-layout { grid-template-columns: 1fr; } .editorial-monogram { display: none; } }

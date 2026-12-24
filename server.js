@@ -360,13 +360,14 @@ export const server = http.createServer(async (req, res) => {
         "/app.js": "app.js",
         "/style.css": "style.css",
         "/import.css": "import.css",
+        "/fonts/PlayfairDisplay.ttf": "fonts/PlayfairDisplay.ttf",
         "/test-plan.js": "test-plan.js",
       };
       const file = files[url.pathname];
       if (file) {
         const fullPath = file === "test-plan.js" ? path.join(root, file) : path.join(root, "public", file);
         res.writeHead(200, {
-          "Content-Type": file.endsWith(".js")
+          "Content-Type": file.endsWith(".ttf") ? "font/ttf" : file.endsWith(".js")
             ? "text/javascript; charset=utf-8"
             : file.endsWith(".css")
               ? "text/css; charset=utf-8"

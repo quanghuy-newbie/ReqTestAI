@@ -330,7 +330,10 @@ async function analyzeMarkdown(text, feature) {
     notice("Đã lưu báo cáo phân tích.");
     await loadHistory();
     if (feature === "plan") $("#create-test-plan").click();
-    if (feature === "katalon") $("#feature-preview").textContent = report.result.gherkin_feature;
+    if (feature === "katalon") {
+      $("#feature-preview").textContent = report.result.gherkin_feature;
+      $("#feature-preview").hidden = false;
+    }
 }
 $("#file").onchange=e=>processFile(e.target.files[0]);
 $("#drop").onkeydown=e=>{if(["Enter"," "].includes(e.key)){e.preventDefault();$("#file").click();}};
