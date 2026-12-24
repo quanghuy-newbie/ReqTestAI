@@ -1,0 +1,46 @@
+{
+  "id": "A14",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:25:46.139Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:26:03.213Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a critical logical conflict between the immediate deletion of data and the retention of the profile for 30 days. It lacks definitions for 'data' scope and the state of the account during the 30-day grace period.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement demands immediate erasure of all data while simultaneously requiring the profile to be kept for 30 days. These two actions are mutually exclusive if the profile is considered part of the user's data.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to implement as stated; creates ambiguity regarding data privacy compliance (GDPR/CCPA).\",\n      \"question\": \"Does 'profile' include personal data? Should the data be anonymized or soft-deleted instead of erased immediately?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"delete my account\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the state of the account during the 30-day period (e.g., suspended, hidden, or read-only).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Unclear user experience and potential security risks if the account remains active.\",\n      \"question\": \"Can the user log in or reactivate the account during the 30-day period?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 5,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"Upon account deletion request, the system shall transition the account to a 'Pending Deletion' state for 30 days. During this period, the profile remains inaccessible to other users. All associated personal data shall be permanently erased or anonymized upon the expiration of the 30-day period. The user shall be notified of the deletion timeline upon confirmation.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"proposed\": \"transition the account to a 'Pending Deletion' state for 30 days, after which all data is permanently erased.\",\n      \"reason\": \"Resolves the logical conflict between immediate erasure and the 30-day retention period.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"User can trigger account deletion via a confirmation prompt.\",\n    \"System transitions account to 'Pending Deletion' status.\",\n    \"Account data is inaccessible to public/other users during the 30-day period.\",\n    \"System automatically purges all user data after 30 days.\",\n    \"User receives a confirmation notification upon requesting deletion.\"\n  ],\n  \"assumptions\": [\n    \"The 30-day period is a 'soft-delete' grace period.\",\n    \"The system has a background job or scheduler to handle permanent deletion after 30 days.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Account deletion trigger, state transition, and retention logic.\",\n    \"Not covered: Reactivation flow (not defined), specific data types to be erased (not defined).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify account transition to Pending Deletion\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Valid user account.\",\n      \"steps\": [\n        \"Navigate to settings.\",\n        \"Click delete account.\",\n        \"Confirm deletion.\"\n      ],\n      \"expected\": \"Account status updates to 'Pending Deletion' and user is logged out.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify data accessibility during grace period\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Account is in 'Pending Deletion' state.\",\n      \"data\": \"Public profile URL.\",\n      \"steps\": [\n        \"Attempt to access profile via public URL.\"\n      ],\n      \"expected\": \"System returns 404 or 'Account not found'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Account Deletion\\n  Scenario: User requests account deletion\\n    Given a logged in user\\n    When the user requests to delete their account\\n    And confirms the action\\n    Then the account status should be set to 'Pending Deletion'\\n    And the user should be logged out\\n    @review_required\\n    And the system should schedule permanent data erasure for 30 days later\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3tjnPax+jopxsDFWeC5sDX0YXhJoesKtdRVgZ4nDpt7DXUjdj5LjsQFnMKmcHUQZcRF0H/tmHS7pRru2iPmpnsHbR+siJQRL2s2BoJyJAFgSOC9d3WqMyGPALcSFm1strsu9UqJcmmSJVR3kHQflv8m4FTOpLD45+FxQOMdftz0nV+MViNSMCphcHm9+KXqgDFBIPczQgMQvp5PR360QCCeRHFl0ahb/99eqIx3/e12"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1143,
+      "candidatesTokenCount": 1165,
+      "totalTokenCount": 2308,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1143
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "ynEta7LEJIK2694PgLLg2Qs"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 22313
+}

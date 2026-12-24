@@ -1,0 +1,132 @@
+{
+  "id": "A12",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:24:48.288Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:25:09.913Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking critical parameters such as the session duration, the warning threshold, and the user's ability to extend the session.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"warning\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define when the warning should appear (e.g., 5 minutes before expiry) or how it should be presented (e.g., modal, toast).\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot design UI/UX or implement the timer logic.\",\n      \"question\": \"At what time interval before session expiration should the warning be triggered?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"session expires\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The total session duration is not defined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Cannot verify if the session timeout logic is functioning correctly.\",\n      \"question\": \"What is the total duration of an idle session before it expires?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered user, I want to receive a visual warning notification 5 minutes before my session expires due to inactivity, so that I can choose to extend my session and prevent data loss.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a user I want a warning before my session expires.\",\n      \"proposed\": \"As a user, I want to see a warning modal 5 minutes before my session expires, providing an option to 'Extend Session' or 'Log Out'.\",\n      \"reason\": \"Defines the trigger time, the UI element, and the user interaction required for a functional session management feature.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Warning modal appears exactly 5 minutes before session timeout.\",\n    \"Warning modal contains a countdown timer.\",\n    \"User can click 'Extend Session' to reset the session timer.\",\n    \"User can click 'Log Out' to terminate the session immediately.\",\n    \"If no action is taken by the time the session expires, the user is redirected to the login page.\"\n  ],\n  \"assumptions\": [\n    \"The system uses a standard inactivity-based session timeout.\",\n    \"The session duration is configurable at the backend level.\",\n    \"The 'Extend Session' action sends a heartbeat request to the server to reset the session.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Warning trigger, user interaction options, and timeout behavior.\",\n    \"Missing: Specific session duration value and technical implementation of the heartbeat/session reset mechanism.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify warning modal appears at threshold\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Session duration: 30 mins, Warning threshold: 5 mins.\",\n      \"steps\": [\n        \"Wait for 25 minutes of inactivity.\",\n        \"Observe the screen.\"\n      ],\n      \"expected\": \"Warning modal appears with a countdown timer starting at 5:00.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify session extension\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Warning modal is visible.\",\n      \"data\": \"Click 'Extend Session'.\",\n      \"steps\": [\n        \"Click 'Extend Session' button.\",\n        \"Wait for 1 minute.\"\n      ],\n      \"expected\": \"Modal closes, session is extended, and user remains logged in.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Session Expiration Warning\\n\\n  @review_required\\n  Scenario: User receives warning before session timeout\\n    Given the user is logged in\\n    When the session is 5 minutes from expiring\\n    Then a warning modal should be displayed\\n    And the modal should show a countdown timer\\n\\n  Scenario: User extends session\\n    Given the warning modal is displayed\\n    When the user clicks 'Extend Session'\\n    Then the session should be extended\\n    And the warning modal should disappear\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3s+YOggTXkFsblTKLDmdQUy7IXr7d2kbgoq0xsylrdOpgtTS/fUY7MfSjygleJ/wBHnDwR2q24Gudu06qa1+2srAc+0IjuVJh/DefK4y6oi94p721W+FHskVkEGKoQ7iZv22YHARCYCOMTgSOvPwKPkaF7MLS08uj3Cbq7Bu1zw+5Frah3MvkxsAcrHIZJ49wfePc6y1WeuwAOBq6uXrSD3/1/OVfX56YeEo/VHKoo="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 1099,
+      "totalTokenCount": 2227,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "lXEta-P7C_-y4t4PoeKnoAI"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "warning",
+        "explanation": "The requirement does not define when the warning should appear (e.g., 5 minutes before expiry) or how it should be presented (e.g., modal, toast).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot design UI/UX or implement the timer logic.",
+        "question": "At what time interval before session expiration should the warning be triggered?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "session expires",
+        "explanation": "The total session duration is not defined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot verify if the session timeout logic is functioning correctly.",
+        "question": "What is the total duration of an idle session before it expires?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 3,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered user, I want to receive a visual warning notification 5 minutes before my session expires due to inactivity, so that I can choose to extend my session and prevent data loss.",
+    "acceptance_criteria": [
+      "Warning modal appears exactly 5 minutes before session timeout.",
+      "Warning modal contains a countdown timer.",
+      "User can click 'Extend Session' to reset the session timer.",
+      "User can click 'Log Out' to terminate the session immediately.",
+      "If no action is taken by the time the session expires, the user is redirected to the login page."
+    ],
+    "assumptions": [
+      "The system uses a standard inactivity-based session timeout.",
+      "The session duration is configurable at the backend level.",
+      "The 'Extend Session' action sends a heartbeat request to the server to reset the session."
+    ],
+    "gherkin_feature": "Feature: Session Expiration Warning\n\n  @review_required\n  Scenario: User receives warning before session timeout\n    Given the user is logged in\n    When the session is 5 minutes from expiring\n    Then a warning modal should be displayed\n    And the modal should show a countdown timer\n\n  Scenario: User extends session\n    Given the warning modal is displayed\n    When the user clicks 'Extend Session'\n    Then the session should be extended\n    And the warning modal should disappear",
+    "summary": "The requirement is highly underspecified, lacking critical parameters such as the session duration, the warning threshold, and the user's ability to extend the session.",
+    "coverage_notes": [
+      "Covered: Warning trigger, user interaction options, and timeout behavior.",
+      "Missing: Specific session duration value and technical implementation of the heartbeat/session reset mechanism."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a user I want a warning before my session expires.",
+        "proposed": "As a user, I want to see a warning modal 5 minutes before my session expires, providing an option to 'Extend Session' or 'Log Out'.",
+        "reason": "Defines the trigger time, the UI element, and the user interaction required for a functional session management feature.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify warning modal appears at threshold",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User is logged in.",
+        "data": "Session duration: 30 mins, Warning threshold: 5 mins.",
+        "steps": [
+          "Wait for 25 minutes of inactivity.",
+          "Observe the screen."
+        ],
+        "expected": "Warning modal appears with a countdown timer starting at 5:00."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify session extension",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Warning modal is visible.",
+        "data": "Click 'Extend Session'.",
+        "steps": [
+          "Click 'Extend Session' button.",
+          "Wait for 1 minute."
+        ],
+        "expected": "Modal closes, session is extended, and user remains logged in."
+      }
+    ],
+    "testability_score": 18
+  },
+  "durationMs": 25769
+}

@@ -1,0 +1,133 @@
+{
+  "id": "E12",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:33:06.803Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:33:21.911Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'qualifying orders', point calculation logic, and redemption rules.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"qualifying orders\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The criteria for what constitutes a 'qualifying order' are not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement or test the logic for point accrual.\",\n      \"question\": \"What are the specific conditions (e.g., minimum spend, product categories, payment methods) that make an order 'qualifying'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"earn points\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The conversion rate or formula for earning points is missing.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot build the calculation engine.\",\n      \"question\": \"What is the formula for calculating points (e.g., 1 point per $1 spent)?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 0,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered customer, I want to earn loyalty points for every completed order that meets the minimum spend threshold of [CẦN XÁC NHẬN], calculated at a rate of [CẦN XÁC NHẬN] points per unit of currency spent, excluding taxes and shipping fees.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to earn points for qualifying orders.\",\n      \"proposed\": \"As a registered customer, I want to earn points for orders exceeding a minimum spend of [CẦN XÁC NHẬN], excluding taxes and shipping, at a rate of [CẦN XÁC NHẬN] points per currency unit.\",\n      \"reason\": \"Defines the actor, the specific trigger (minimum spend), exclusions, and the calculation mechanism.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Points are credited only after the order status is 'Completed'.\",\n    \"Points are calculated based on the subtotal excluding tax and shipping.\",\n    \"Points are not awarded for orders below the defined minimum spend.\",\n    \"Points are updated in the user's profile balance immediately upon order completion.\"\n  ],\n  \"assumptions\": [\n    \"The system has a concept of 'Registered Customer'.\",\n    \"The system has an order status workflow where 'Completed' is a terminal state.\",\n    \"Points are stored as a numeric value in the user profile.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Partial coverage. Logic for accrual is identified but parameters are missing.\",\n    \"Missing: Redemption rules, point expiration policy, and handling of returned/refunded orders.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify points are not earned for orders below minimum spend\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Minimum spend is set to $50.\",\n      \"data\": \"Order total: $49.99\",\n      \"steps\": [\n        \"Place an order for $49.99\",\n        \"Set order status to 'Completed'\",\n        \"Check user point balance\"\n      ],\n      \"expected\": \"User point balance remains unchanged.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify points are earned for qualifying orders\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Minimum spend is $50, rate is 1 point per $1.\",\n      \"data\": \"Order total: $100\",\n      \"steps\": [\n        \"Place an order for $100\",\n        \"Set order status to 'Completed'\",\n        \"Check user point balance\"\n      ],\n      \"expected\": \"User point balance increases by 100 points.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Loyalty Points Accrual\\n\\n  @review_required\\n  Scenario Outline: Earn points for qualifying orders\\n    Given a registered customer has an order with subtotal <subtotal>\\n    When the order status changes to 'Completed'\\n    Then the customer should earn <expected_points> points\\n\\n    Examples:\\n      | subtotal | expected_points | note |\\n      | 50       | 50              | Minimum threshold |\\n      | 100      | 100             | Standard order |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3sNnkp2ofdTWVwb3YcIg7v//K5j++2B/KrL/aPph65g7hqwGh9SsPGcJUPam1PT3SYKC+duIsCr2+OqvVOgYftPM4wUDgBwAkSa+2J/W9yc7qoqOFaD0uUWof+mnlhysCsuNKltJPVBmEvyEwTR3CXBJUoU4DDRGYfKjnQPCM194k3D5CYAno+TRavTg4O3u9lHE4zOLTIsD6hRd45Nn7mZUd22uWC6USqGYh3H+JQ="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1206,
+      "candidatesTokenCount": 1165,
+      "totalTokenCount": 2371,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1206
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "gXMta9G5DIzK4t4P1_DH8Ac"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "qualifying orders",
+        "explanation": "The criteria for what constitutes a 'qualifying order' are not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement or test the logic for point accrual.",
+        "question": "What are the specific conditions (e.g., minimum spend, product categories, payment methods) that make an order 'qualifying'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "earn points",
+        "explanation": "The conversion rate or formula for earning points is missing.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot build the calculation engine.",
+        "question": "What is the formula for calculating points (e.g., 1 point per $1 spent)?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 0,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered customer, I want to earn loyalty points for every completed order that meets the minimum spend threshold of [CẦN XÁC NHẬN], calculated at a rate of [CẦN XÁC NHẬN] points per unit of currency spent, excluding taxes and shipping fees.",
+    "acceptance_criteria": [
+      "Points are credited only after the order status is 'Completed'.",
+      "Points are calculated based on the subtotal excluding tax and shipping.",
+      "Points are not awarded for orders below the defined minimum spend.",
+      "Points are updated in the user's profile balance immediately upon order completion."
+    ],
+    "assumptions": [
+      "The system has a concept of 'Registered Customer'.",
+      "The system has an order status workflow where 'Completed' is a terminal state.",
+      "Points are stored as a numeric value in the user profile."
+    ],
+    "gherkin_feature": "Feature: Loyalty Points Accrual\n\n  @review_required\n  Scenario Outline: Earn points for qualifying orders\n    Given a registered customer has an order with subtotal <subtotal>\n    When the order status changes to 'Completed'\n    Then the customer should earn <expected_points> points\n\n    Examples:\n      | subtotal | expected_points | note |\n      | 50       | 50              | Minimum threshold |\n      | 100      | 100             | Standard order |",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'qualifying orders', point calculation logic, and redemption rules.",
+    "coverage_notes": [
+      "REQ-001: Partial coverage. Logic for accrual is identified but parameters are missing.",
+      "Missing: Redemption rules, point expiration policy, and handling of returned/refunded orders."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to earn points for qualifying orders.",
+        "proposed": "As a registered customer, I want to earn points for orders exceeding a minimum spend of [CẦN XÁC NHẬN], excluding taxes and shipping, at a rate of [CẦN XÁC NHẬN] points per currency unit.",
+        "reason": "Defines the actor, the specific trigger (minimum spend), exclusions, and the calculation mechanism.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify points are not earned for orders below minimum spend",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Minimum spend is set to $50.",
+        "data": "Order total: $49.99",
+        "steps": [
+          "Place an order for $49.99",
+          "Set order status to 'Completed'",
+          "Check user point balance"
+        ],
+        "expected": "User point balance remains unchanged."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify points are earned for qualifying orders",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Minimum spend is $50, rate is 1 point per $1.",
+        "data": "Order total: $100",
+        "steps": [
+          "Place an order for $100",
+          "Set order status to 'Completed'",
+          "Check user point balance"
+        ],
+        "expected": "User point balance increases by 100 points."
+      }
+    ],
+    "testability_score": 5
+  },
+  "durationMs": 18429
+}

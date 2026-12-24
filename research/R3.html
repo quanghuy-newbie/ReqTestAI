@@ -1,0 +1,123 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>ReqTestAI · R3</title>
+<style>body{font:16px/1.55 system-ui;background:#f2f5fa;color:#142945;max-width:820px;margin:auto;padding:20px}article,header,details{background:white;border-radius:14px;padding:20px;margin-bottom:16px}header{position:sticky;top:0;box-shadow:0 4px 14px #19304a15}input,select,button,textarea{font:inherit;padding:7px;border:1px solid #acbbd2;border-radius:6px}button{background:#2454ad;color:white;cursor:pointer}input[type=number]{width:54px}label{display:inline-block;margin:5px}textarea{width:96%}small{color:#496280}summary{cursor:pointer}p{margin:8px 0}h2{font-size:18px}</style>
+<header><b>ReqTestAI · R3</b>　<span id="progress"></span>　<button id="save">Tải bản đang làm</button> <button id="finish">Xuất phiếu hoàn tất</button><br>
+<small id="state">Chỉ lưu trên trình duyệt này. Có thể mở lại bản JSON đang làm.</small> <input id="restore" type="file" accept=".json"></header>
+<details open><summary><b>Hướng dẫn chấm độc lập</b></summary>
+<p>Thống nhất cách chấm qua 6 câu luyện tập trước. Sau đó làm riêng 60 câu, chỉ dùng thông tin trong từng câu. Có thể chọn nhiều lỗi hoặc chọn Không cho cả ba.</p>
+<p><b>Mơ hồ</b> có ít nhất hai cách hiểu dẫn đến hành vi khác nhau. <b>Thiếu</b> thiếu dữ kiện cần thiết để quyết định đạt hay trượt. <b>Mâu thuẫn</b> hai quy định không thể cùng đúng trong cùng điều kiện.</p>
+<p>Với mỗi lỗi đã chọn, ghi loại lỗi, trích nguyên cụm từ và giải thích. Với thông tin thiếu, trích câu liên quan và nêu điều cần bổ sung.</p>
+<p>Chấm từng tiêu chí từ 0 đến 10. 0 khi không có căn cứ, 5 khi đáp ứng một phần nhưng còn thiếu đáng kể, 10 khi đủ rõ để quyết định đạt hay trượt. Dùng các mức giữa tùy mức độ.</p>
+<p>Rõ ràng = một cách hiểu. Đo được = có kết quả kiểm tra được. Đầy đủ = đủ vai trò, điều kiện, biên và ngoại lệ cần thiết. Xác định = cùng điều kiện cho cùng kết quả.</p>
+</details>
+<form id="sheet"><article>Kinh nghiệm phân tích yêu cầu hoặc kiểm thử (ghi thực tế, có thể ghi chưa có)<textarea required name="experience"></textarea></article></form>
+<script>
+const stories={
+  "A01": "As a member I want to change my display name. Accept 2 to 30 letters and reject other lengths without saving.",
+  "A02": "As a visitor I want to register by email. Handle duplicate addresses appropriately.",
+  "A03": "As a member I want a password reset link that expires after a short time.",
+  "A04": "As a member I want to set a password. Accept all lengths from 8 to 30 characters and reject every password under 10 characters.",
+  "A05": "As a user I want to see my five most recent successful logins, newest first, with UTC timestamps.",
+  "A06": "As an admin I want inactive accounts archived automatically.",
+  "A07": "As a member I want to upload a JPEG profile photo. Accept files up to 2 MB and reject larger files.",
+  "A08": "As a user I want to enable two-factor authentication after verification.",
+  "A09": "As an admin I want to suspend accounts. Suspended users must be allowed to log in and all their login attempts must be denied.",
+  "A10": "As a member I want to export my data in a convenient format.",
+  "A11": "As a visitor I want to log in. A wrong password must display Invalid credentials and create no session.",
+  "A12": "As a user I want a warning before my session expires.",
+  "A13": "As a member I want to remove my phone number. After confirmation the profile must show no phone number.",
+  "A14": "As a user I want to delete my account. On confirmation erase all my data immediately and keep my profile for 30 days.",
+  "A15": "As an admin I want to search members by partial email ignoring case. Show an empty list for no matches.",
+  "A16": "As a user I want to block suspicious devices.",
+  "A17": "As a member I want each backup code to work exactly once. Reuse must display Code already used.",
+  "A18": "As a user I want alerts only for important account changes.",
+  "A19": "As a member I want to switch between English and Vietnamese and keep my choice after restarting.",
+  "A20": "As a moderator I want to reset a member's login attempts when authorized.",
+  "E01": "As a shopper I want free delivery on orders of at least $50 before tax. Below $50 delivery costs $4.",
+  "E02": "As a buyer I want recently viewed products shown first.",
+  "E03": "As a shopper I want to add items to my cart. Reject quantities above available stock without changing the cart.",
+  "E04": "As a buyer I want to apply coupons. Each order must accept two valid coupons together and must accept at most one coupon.",
+  "E05": "As a shopper I want items sorted by ascending price with ties ordered by product ID.",
+  "E06": "As a buyer I want a refund if my parcel arrives late.",
+  "E07": "As a shopper I want a clear indication of special deals.",
+  "E08": "As a customer I want to remove a cart line. Recalculate the subtotal as the sum of remaining line totals.",
+  "E09": "As a buyer I want to track shipments using the carrier link after dispatch.",
+  "E10": "As a shopper I want to filter by price. Both endpoints are inclusive and products at the upper endpoint must be excluded.",
+  "E11": "As a buyer I want checkout to load quickly on mobile.",
+  "E12": "As a customer I want to earn points for qualifying orders.",
+  "E13": "As a shopper I want to pay by card. On decline show Payment declined and retain the cart.",
+  "E14": "As a buyer I want to add a gift message of up to 120 characters. Reject longer messages.",
+  "E15": "As a shopper I want similar products recommended on the product page.",
+  "E16": "As a customer I want to cancel paid orders before dispatch. All such cancellations must succeed. Paid orders can never be cancelled.",
+  "E17": "As a shopper I want to save unavailable items for later.",
+  "E18": "As a buyer I want a PDF invoice showing order ID, tax and total after payment.",
+  "E19": "As a customer I want to change my delivery address within the allowed period.",
+  "E20": "As a shopper I want unavailable items hidden when I turn on In stock only.",
+  "B01": "As a guest I want to search hotels by city and dates. Reject check-out dates on or before check-in.",
+  "B02": "As a customer I want to reserve an appointment at a suitable time.",
+  "B03": "As a guest I want to cancel a booking before the deadline.",
+  "B04": "As a guest I want to reserve a room. Reject parties larger than two and accept a party of three for the same room.",
+  "B05": "As a customer I want to view available slots in my selected time zone.",
+  "B06": "As a guest I want a reminder shortly before arrival.",
+  "B07": "As a patient I want to reschedule a visit. If the new slot is occupied, keep the original booking and show Slot unavailable.",
+  "B08": "As a guest I want to see the nearest properties first.",
+  "B09": "As a customer I want to join a waiting list when a class is full.",
+  "B10": "As a guest I want to pay a deposit. The deposit must be exactly 10% and exactly 20% of the same nonzero total.",
+  "B11": "As a traveler I want a star filter. Selecting four stars returns only four-star hotels.",
+  "B12": "As a guest I want to book multiple rooms up to the permitted limit.",
+  "B13": "As a customer I want a confirmation email with booking ID and start time within five minutes of confirmation.",
+  "B14": "As a host I want to close a date. Reject new bookings on that date and preserve existing bookings.",
+  "B15": "As a traveler I want flexible booking options highlighted.",
+  "B16": "As a guest I want to check in. Reject all arrivals before 15:00 and accept arrivals at 14:00 on the same day without exceptions.",
+  "B17": "As a guest I want a loyalty upgrade when eligible.",
+  "B18": "As a customer I want confirmed appointments sorted by start time with the earliest first.",
+  "B19": "As a host I want to avoid double bookings. For two simultaneous requests for the last slot confirm exactly one and reject the other.",
+  "B20": "As a guest I want to review a stay. Reject reviews before check-out."
+}
+, reviewer="R3", hash="d36e1310b8079c3a5ebef1513a04c4fb0d4a649f20043dc2ec0791e4b4f2d31d";
+const form=document.querySelector("form"), ids=Object.keys(stories), key=reviewer+hash;
+for(const id of ids){
+ const box=document.createElement("article");
+ const title=document.createElement("h2");
+ title.textContent=id+" · "+stories[id];
+ box.append(title);
+ for(const [i,label] of ["Mơ hồ","Thiếu","Mâu thuẫn"].entries()){
+ box.insertAdjacentHTML("beforeend",'<label>'+label+' <select required name="'+id+'L'+i+'"><option value="">—</option><option value="1">Có</option><option value="0">Không</option></select></label>');
+ }
+ box.insertAdjacentHTML("beforeend",'<textarea placeholder="Trích dẫn và giải thích từng lỗi" name="'+id+'note"></textarea>');
+ for(const [i,label] of ["Rõ ràng","Đo được","Đầy đủ","Xác định"].entries()){
+ box.insertAdjacentHTML("beforeend",'<label>'+label+' <input required type="number" min="0" max="10" step="any" name="'+id+'S'+i+'"></label>');
+ }
+ form.append(box);
+}
+const fields=form.elements;
+function snapshot(){return {reviewer,hash,values:Object.fromEntries(new FormData(form))}}
+function update(){
+ let count=0;
+ for(const id of ids){
+ const note=fields[id+"note"];
+ note.required=[0,1,2].some(i=>fields[id+"L"+i].value==="1");
+ note.setCustomValidity(note.required&&!note.value.trim()?"Cần ghi căn cứ cho lỗi":"");
+ if([...note.parentElement.querySelectorAll("input,select,textarea")].every(x=>x.validity.valid))count++;
+ }
+ document.querySelector("#progress").textContent=count+" / 60";
+ try{localStorage.setItem(key,JSON.stringify(snapshot()))}catch{document.querySelector("#state").textContent="Hãy tải bản đang làm để giữ tiến độ."}
+}
+function load(data){
+ if(data.hash!==hash||data.reviewer!==reviewer)throw Error();
+ for(const item of form.elements)item.value=data.values[item.name]??"";
+}
+try{if(localStorage.getItem(key))load(JSON.parse(localStorage.getItem(key)))}catch{}
+update();
+form.oninput=update;
+document.querySelector("#restore").onchange=async e=>{
+ try{const data=JSON.parse(await e.target.files[0].text());if(confirm("Thay nội dung hiện tại bằng bản đã lưu?")){load(data);update()}}catch{alert("Kiểm tra lại mã phiếu và phiên bản dữ liệu.")}
+};
+function download(done){
+ if(done&&!form.reportValidity())return;
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:"application/json"}));
+ link.download=reviewer+(done?"":"-draft")+".json";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+document.querySelector("#save").onclick=()=>download(false);
+document.querySelector("#finish").onclick=()=>download(true);
+</script></html>

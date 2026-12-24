@@ -1,0 +1,133 @@
+{
+  "id": "A20",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:25:37.696Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:25:59.123Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous regarding the definition of 'authorized', the scope of 'member', and the system behavior post-reset. It lacks critical business rules for audit logging and access control.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"authorized\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'authorized' is not defined. It is unclear if this refers to a specific permission level, a secondary approval process, or a technical authentication token.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define access control lists (ACL) or test authorization failures.\",\n      \"question\": \"What specific role or permission level is required to perform this reset?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"reset\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the reset should unlock a locked account or simply clear the counter for a non-locked account.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Ambiguity in system state transition logic.\",\n      \"question\": \"Does the reset action also unlock an account that has been suspended due to excessive failed attempts?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 3,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a Moderator with 'User Management' permissions, I want to reset the failed login attempt counter for a specific member account to zero, so that the member can regain access or continue attempting to log in. The system must log the moderator's ID, the target member's ID, and the timestamp of the reset action for audit purposes.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a moderator I want to reset a member's login attempts when authorized.\",\n      \"proposed\": \"As a Moderator with 'User Management' permissions, I want to reset the failed login attempt counter for a specific member account to zero. The system must record an audit log entry for this action.\",\n      \"reason\": \"Defines the specific role, the technical action, and the mandatory audit requirement.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Moderator with 'User Management' role can successfully reset login attempts.\",\n    \"Moderator without 'User Management' role is denied access to the reset function.\",\n    \"System resets the failed attempt counter to 0 upon successful execution.\",\n    \"Audit log entry is created containing Moderator ID, Member ID, and Timestamp.\"\n  ],\n  \"assumptions\": [\n    \"The system tracks failed login attempts per user account.\",\n    \"There is an existing role-based access control (RBAC) system.\",\n    \"The 'reset' action does not require secondary approval beyond the moderator's permission.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic reset functionality, permission check, and audit logging.\",\n    \"Missing: Error handling for non-existent member IDs, handling of concurrent login attempts during reset, and notification to the member.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify successful reset by authorized moderator\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Member has 5 failed attempts. Moderator has 'User Management' role.\",\n      \"data\": \"MemberID: 123, ModeratorID: 999\",\n      \"steps\": [\n        \"Login as Moderator\",\n        \"Navigate to Member 123 profile\",\n        \"Click 'Reset Login Attempts'\",\n        \"Confirm action\"\n      ],\n      \"expected\": \"Failed attempt counter for Member 123 is 0; Audit log entry created.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify unauthorized user cannot reset attempts\",\n      \"category\": \"permission\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User does not have 'User Management' role.\",\n      \"data\": \"MemberID: 123\",\n      \"steps\": [\n        \"Login as unauthorized user\",\n        \"Attempt to access reset endpoint for Member 123\"\n      ],\n      \"expected\": \"System returns 403 Forbidden error.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Reset Member Login Attempts\\n\\n  @review_required\\n  Scenario: Moderator resets failed login attempts successfully\\n    Given a member with 5 failed login attempts\\n    And I am logged in as a moderator with 'User Management' permissions\\n    When I request to reset the login attempts for the member\\n    Then the failed login attempt counter should be 0\\n    And an audit log entry should be created with my ID and the member's ID\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vJuQa6WM8JZp/3+CEOd2aqyQ0X8ElK8nTQTtymuj39M6jCPfGFrp4DIPH10O7kzGjhUuo9JS7g8LyOUnJYypTTOcKUu+RMH9CGs2vn2gOWIaiw8MqmW78lkAiNxoXuDxXuxFDGRHuA29ZcZt4pWcbzA75Q5y0XQVDRDKQtLj/C7/VftqHWlI7EeN4XN8DNn6OuszGLa81mVDykQxYA2xC/+spoZAjNxg6cnQ2PV2y7"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1210,
+      "candidatesTokenCount": 1182,
+      "totalTokenCount": 2392,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1210
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "xnEta96aH4mg4t4P2tn1eA"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "authorized",
+        "explanation": "The term 'authorized' is not defined. It is unclear if this refers to a specific permission level, a secondary approval process, or a technical authentication token.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define access control lists (ACL) or test authorization failures.",
+        "question": "What specific role or permission level is required to perform this reset?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "reset",
+        "explanation": "The requirement does not specify if the reset should unlock a locked account or simply clear the counter for a non-locked account.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in system state transition logic.",
+        "question": "Does the reset action also unlock an account that has been suspended due to excessive failed attempts?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 3,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "As a Moderator with 'User Management' permissions, I want to reset the failed login attempt counter for a specific member account to zero, so that the member can regain access or continue attempting to log in. The system must log the moderator's ID, the target member's ID, and the timestamp of the reset action for audit purposes.",
+    "acceptance_criteria": [
+      "Moderator with 'User Management' role can successfully reset login attempts.",
+      "Moderator without 'User Management' role is denied access to the reset function.",
+      "System resets the failed attempt counter to 0 upon successful execution.",
+      "Audit log entry is created containing Moderator ID, Member ID, and Timestamp."
+    ],
+    "assumptions": [
+      "The system tracks failed login attempts per user account.",
+      "There is an existing role-based access control (RBAC) system.",
+      "The 'reset' action does not require secondary approval beyond the moderator's permission."
+    ],
+    "gherkin_feature": "Feature: Reset Member Login Attempts\n\n  @review_required\n  Scenario: Moderator resets failed login attempts successfully\n    Given a member with 5 failed login attempts\n    And I am logged in as a moderator with 'User Management' permissions\n    When I request to reset the login attempts for the member\n    Then the failed login attempt counter should be 0\n    And an audit log entry should be created with my ID and the member's ID",
+    "summary": "The requirement is highly ambiguous regarding the definition of 'authorized', the scope of 'member', and the system behavior post-reset. It lacks critical business rules for audit logging and access control.",
+    "coverage_notes": [
+      "Covered: Basic reset functionality, permission check, and audit logging.",
+      "Missing: Error handling for non-existent member IDs, handling of concurrent login attempts during reset, and notification to the member."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a moderator I want to reset a member's login attempts when authorized.",
+        "proposed": "As a Moderator with 'User Management' permissions, I want to reset the failed login attempt counter for a specific member account to zero. The system must record an audit log entry for this action.",
+        "reason": "Defines the specific role, the technical action, and the mandatory audit requirement.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify successful reset by authorized moderator",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Member has 5 failed attempts. Moderator has 'User Management' role.",
+        "data": "MemberID: 123, ModeratorID: 999",
+        "steps": [
+          "Login as Moderator",
+          "Navigate to Member 123 profile",
+          "Click 'Reset Login Attempts'",
+          "Confirm action"
+        ],
+        "expected": "Failed attempt counter for Member 123 is 0; Audit log entry created."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify unauthorized user cannot reset attempts",
+        "category": "permission",
+        "priority": "P1",
+        "preconditions": "User does not have 'User Management' role.",
+        "data": "MemberID: 123",
+        "steps": [
+          "Login as unauthorized user",
+          "Attempt to access reset endpoint for Member 123"
+        ],
+        "expected": "System returns 403 Forbidden error."
+      }
+    ],
+    "testability_score": 23
+  },
+  "durationMs": 25636
+}

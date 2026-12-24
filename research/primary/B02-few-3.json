@@ -1,0 +1,118 @@
+{
+  "id": "B02",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:36:13.737Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:36:26.419Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks necessary functional details to be testable. It fails to define 'suitable time', the reservation process, or the system's constraints.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"suitable time\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'suitable time' is subjective and lacks a defined business logic or constraint mechanism.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to define test success criteria or validation logic for time selection.\",\n      \"question\": \"What are the business rules for determining a 'suitable time'? Are there specific business hours, availability calendars, or lead-time constraints?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"reserve an appointment\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement lacks information regarding the reservation flow, required user data, confirmation mechanisms, or conflict handling.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot design test cases for the reservation workflow.\",\n      \"question\": \"What data is required to make a reservation? How is a conflict handled if two users select the same slot?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 1,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered customer, I want to select an available time slot from the service provider's calendar and submit a reservation request, so that I can secure an appointment for a specific service.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to reserve an appointment at a suitable time.\",\n      \"proposed\": \"As a registered customer, I want to view available time slots and reserve an appointment, provided the slot is not already booked and meets the minimum lead-time requirement.\",\n      \"reason\": \"Adds necessary context (registered user), defines the action (view/reserve), and introduces constraints (availability/lead-time).\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Customer can view a list of available time slots.\",\n    \"Customer can select a valid time slot.\",\n    \"System prevents double-booking of the same time slot.\",\n    \"System confirms the reservation upon successful submission.\"\n  ],\n  \"assumptions\": [\n    \"The system has a pre-defined calendar of availability.\",\n    \"The user is authenticated before making a reservation.\",\n    \"There is a defined service duration for each appointment type.\"\n  ],\n  \"coverage_notes\": [\n    \"No functional coverage possible due to extreme ambiguity.\",\n    \"Missing: Calendar integration, conflict resolution, user authentication, and notification logic.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify reservation failure on unavailable slot\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Slot is already booked by another user.\",\n      \"data\": \"Selected slot ID: 123\",\n      \"steps\": [\n        \"Navigate to reservation page\",\n        \"Select slot 123\",\n        \"Click reserve\"\n      ],\n      \"expected\": \"System displays an error message indicating the slot is no longer available.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Appointment Reservation\\n  As a customer\\n  I want to reserve an appointment\\n  So that I can secure a service time\\n\\n  @review_required\\n  Scenario: Successfully reserve an available slot\\n    Given I am a registered customer\\n    And there is an available time slot at '10:00 AM'\\n    When I select the '10:00 AM' slot\\n    And I confirm the reservation\\n    Then the reservation should be saved in the system\\n    And the slot should no longer be available for others\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uggLymIWMLV70kEUlq3mDaZ7vQ58hev0KRf6j9ny7C2ubdojUMhTPwSj0JKg8ISTjuU8m+plDsO2fBetpJ4T23c7dq1F2m1vBDHUmDexZXM5qx4aXr1UT3AsW7OSbk4lCIvo6iDGRzb39t5L74nKahh+lftVEkjA4/NhWwWGUvLGuLnvNu/7H2ThOY2jAdssn32I6R1erpF+fRby8TsFfuCZEpPWiq6l31XLzwbgKF"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1208,
+      "candidatesTokenCount": 959,
+      "totalTokenCount": 2167,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1208
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "OXQta6adK5K5694P2o2YuQ4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "suitable time",
+        "explanation": "The term 'suitable time' is subjective and lacks a defined business logic or constraint mechanism.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to define test success criteria or validation logic for time selection.",
+        "question": "What are the business rules for determining a 'suitable time'? Are there specific business hours, availability calendars, or lead-time constraints?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "reserve an appointment",
+        "explanation": "The requirement lacks information regarding the reservation flow, required user data, confirmation mechanisms, or conflict handling.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot design test cases for the reservation workflow.",
+        "question": "What data is required to make a reservation? How is a conflict handled if two users select the same slot?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 1,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered customer, I want to select an available time slot from the service provider's calendar and submit a reservation request, so that I can secure an appointment for a specific service.",
+    "acceptance_criteria": [
+      "Customer can view a list of available time slots.",
+      "Customer can select a valid time slot.",
+      "System prevents double-booking of the same time slot.",
+      "System confirms the reservation upon successful submission."
+    ],
+    "assumptions": [
+      "The system has a pre-defined calendar of availability.",
+      "The user is authenticated before making a reservation.",
+      "There is a defined service duration for each appointment type."
+    ],
+    "gherkin_feature": "Feature: Appointment Reservation\n  As a customer\n  I want to reserve an appointment\n  So that I can secure a service time\n\n  @review_required\n  Scenario: Successfully reserve an available slot\n    Given I am a registered customer\n    And there is an available time slot at '10:00 AM'\n    When I select the '10:00 AM' slot\n    And I confirm the reservation\n    Then the reservation should be saved in the system\n    And the slot should no longer be available for others",
+    "summary": "The requirement is highly ambiguous and lacks necessary functional details to be testable. It fails to define 'suitable time', the reservation process, or the system's constraints.",
+    "coverage_notes": [
+      "No functional coverage possible due to extreme ambiguity.",
+      "Missing: Calendar integration, conflict resolution, user authentication, and notification logic."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to reserve an appointment at a suitable time.",
+        "proposed": "As a registered customer, I want to view available time slots and reserve an appointment, provided the slot is not already booked and meets the minimum lead-time requirement.",
+        "reason": "Adds necessary context (registered user), defines the action (view/reserve), and introduces constraints (availability/lead-time).",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify reservation failure on unavailable slot",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Slot is already booked by another user.",
+        "data": "Selected slot ID: 123",
+        "steps": [
+          "Navigate to reservation page",
+          "Select slot 123",
+          "Click reserve"
+        ],
+        "expected": "System displays an error message indicating the slot is no longer available."
+      }
+    ],
+    "testability_score": 5
+  },
+  "durationMs": 40965
+}

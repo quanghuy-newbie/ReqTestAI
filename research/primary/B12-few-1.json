@@ -1,0 +1,121 @@
+{
+  "id": "B12",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:33:46.219Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:34:07.009Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous regarding the 'permitted limit' and lacks definition of the booking process for multiple rooms.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"permitted limit\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The specific numerical limit for booking multiple rooms is not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot verify if the system correctly enforces the booking constraint.\",\n      \"question\": \"What is the maximum number of rooms a guest can book in a single transaction?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a guest, I want to book multiple rooms in a single transaction, up to a maximum of [X] rooms, so that I can accommodate my group's needs efficiently.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to book multiple rooms up to the permitted limit.\",\n      \"proposed\": \"As a guest, I want to book multiple rooms in a single transaction, up to a maximum of [X] rooms.\",\n      \"reason\": \"Defines the scope of the action and identifies the missing numerical constraint.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System allows booking of 1 to [X] rooms.\",\n    \"System prevents booking of [X+1] rooms.\",\n    \"System displays an error message when the limit is exceeded.\"\n  ],\n  \"assumptions\": [\n    \"The limit applies per transaction.\",\n    \"The limit is a global constant for all guest types.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Missing: Definition of [X] limit.\",\n    \"Missing: Behavior when rooms are unavailable for the requested dates.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify booking within limit\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Rooms are available.\",\n      \"data\": \"Number of rooms = [X]\",\n      \"steps\": [\n        \"Select [X] rooms.\",\n        \"Proceed to booking.\"\n      ],\n      \"expected\": \"Booking is accepted.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify booking exceeds limit\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Rooms are available.\",\n      \"data\": \"Number of rooms = [X+1]\",\n      \"steps\": [\n        \"Select [X+1] rooms.\",\n        \"Proceed to booking.\"\n      ],\n      \"expected\": \"System displays error: 'Maximum room limit exceeded'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Multiple Room Booking\\n  As a guest\\n  I want to book multiple rooms\\n  So that I can accommodate my group\\n\\n  @review_required\\n  Scenario Outline: Booking room quantity validation\\n    Given I am a guest\\n    When I attempt to book <quantity> rooms\\n    Then the booking should be <result>\\n\\n    Examples:\\n      | quantity | result   |\\n      | 1        | accepted |\\n      | [X]      | accepted |\\n      | [X+1]    | rejected |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vSVFQRnV3aoa1SgZ5P+ZTXwc7F/o3SkX9z3TsMI+F49JXFIjYbH84O3QPn0jeQ4KqzD2rl7sc5/cPOiTK+0hBHuk9L7tcOIe0RJUMMLOuNL1btbLw0mOhgAzPnyBqUNocSRg14+cDCQDqpaNTOTAWN1rGllBSj/TJ8GlCOUZO8Dcb7BP3/3D+/E5+9S369RkmKjfUZt+qHIRyIbJqSDVk3libhwADJK7sEON7JPtoX"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1209,
+      "candidatesTokenCount": 887,
+      "totalTokenCount": 2096,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1209
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "rnMta9eLEu-i694Psv7MyQc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "permitted limit",
+        "explanation": "The specific numerical limit for booking multiple rooms is not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot verify if the system correctly enforces the booking constraint.",
+        "question": "What is the maximum number of rooms a guest can book in a single transaction?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a guest, I want to book multiple rooms in a single transaction, up to a maximum of [X] rooms, so that I can accommodate my group's needs efficiently.",
+    "acceptance_criteria": [
+      "System allows booking of 1 to [X] rooms.",
+      "System prevents booking of [X+1] rooms.",
+      "System displays an error message when the limit is exceeded."
+    ],
+    "assumptions": [
+      "The limit applies per transaction.",
+      "The limit is a global constant for all guest types."
+    ],
+    "gherkin_feature": "Feature: Multiple Room Booking\n  As a guest\n  I want to book multiple rooms\n  So that I can accommodate my group\n\n  @review_required\n  Scenario Outline: Booking room quantity validation\n    Given I am a guest\n    When I attempt to book <quantity> rooms\n    Then the booking should be <result>\n\n    Examples:\n      | quantity | result   |\n      | 1        | accepted |\n      | [X]      | accepted |\n      | [X+1]    | rejected |",
+    "summary": "The requirement is highly ambiguous regarding the 'permitted limit' and lacks definition of the booking process for multiple rooms.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Missing: Definition of [X] limit.",
+      "Missing: Behavior when rooms are unavailable for the requested dates."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to book multiple rooms up to the permitted limit.",
+        "proposed": "As a guest, I want to book multiple rooms in a single transaction, up to a maximum of [X] rooms.",
+        "reason": "Defines the scope of the action and identifies the missing numerical constraint.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify booking within limit",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Rooms are available.",
+        "data": "Number of rooms = [X]",
+        "steps": [
+          "Select [X] rooms.",
+          "Proceed to booking."
+        ],
+        "expected": "Booking is accepted."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify booking exceeds limit",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Rooms are available.",
+        "data": "Number of rooms = [X+1]",
+        "steps": [
+          "Select [X+1] rooms.",
+          "Proceed to booking."
+        ],
+        "expected": "System displays error: 'Maximum room limit exceeded'."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 36399
+}

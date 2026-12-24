@@ -1,0 +1,134 @@
+{
+  "id": "B03",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:23:34.311Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:52.009Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified, lacking definitions for 'deadline', 'booking', 'guest', and the cancellation process.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"deadline\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'deadline' is not defined. It is unclear if this is a fixed time before check-in, a specific date, or a dynamic value based on booking type.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement validation logic or test cases for cancellation eligibility.\",\n      \"question\": \"What is the specific business rule or time offset that defines the 'deadline'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"guest\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'guest' is undefined. Does this include unauthenticated users, or must they be logged in?\",\n      \"severity\": \"medium\",\n      \"impact\": \"Security and authorization logic cannot be determined.\",\n      \"question\": \"Is authentication required to perform a cancellation?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered guest, I want to cancel my confirmed booking via the 'My Bookings' portal at least 24 hours prior to the scheduled check-in time, so that I can receive a refund according to the cancellation policy.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to cancel a booking before the deadline.\",\n      \"proposed\": \"As a registered guest, I want to cancel a confirmed booking at least 24 hours before the check-in time.\",\n      \"reason\": \"Defines the actor, the state of the booking, and a measurable time constraint.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System validates that the current time is at least 24 hours before check-in.\",\n    \"System updates booking status to 'Cancelled'.\",\n    \"System notifies the guest via email upon successful cancellation.\",\n    \"System prevents cancellation if the deadline has passed.\"\n  ],\n  \"assumptions\": [\n    \"The system has a 'check-in time' attribute for every booking.\",\n    \"There is a defined 'Cancelled' status in the system.\",\n    \"The user is authenticated.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for valid and invalid cancellation attempts.\",\n    \"Missing: Refund policy logic, notification templates, and multi-booking scenarios.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful cancellation before deadline\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in, has a confirmed booking, current time is 25 hours before check-in.\",\n      \"data\": \"BookingID: B123\",\n      \"steps\": [\"Navigate to My Bookings\", \"Select B123\", \"Click Cancel\", \"Confirm action\"],\n      \"expected\": \"Booking status changes to 'Cancelled', user receives confirmation email.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Failed cancellation after deadline\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in, has a confirmed booking, current time is 23 hours before check-in.\",\n      \"data\": \"BookingID: B123\",\n      \"steps\": [\"Navigate to My Bookings\", \"Select B123\", \"Click Cancel\"],\n      \"expected\": \"System displays error message: 'Cancellation deadline has passed'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Booking Cancellation\\n  As a registered guest\\n  I want to cancel my booking\\n  So that I can manage my travel plans\\n\\n  Scenario Outline: Cancel booking within allowed timeframe\\n    Given I am a logged in guest\\n    And I have a confirmed booking with check-in in <hours_until_checkin> hours\\n    When I request to cancel the booking\\n    Then the cancellation should be <result>\\n\\n    Examples:\\n      | hours_until_checkin | result     |\\n      | 25                  | successful |\\n      | 23                  | rejected   |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3tsHHqvmzVNzNjh3fduyBE/GZ6uQOcaob+r1jc/VjFIPFW1RDt1OXeh6MqPK+YFPkQcVoYDBjBGjta6aDM3BqwvXBtcgRpo5GUs7hqHkvJA9wdW6Uw9KHzNuBJVGpdtHsYpzyNFqIAHCWnr2DRxWqzfI05GhK2jlVm7KYRfi3N7Gg05JzjYAbeJNs/oJOth2sMdbLqlazLQ7c3XfhrUj5vUtzcvAWq85A0F+yIQsnhv"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1129,
+      "candidatesTokenCount": 1109,
+      "totalTokenCount": 2238,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1129
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "R3Eta7SXGeH13LUP-JbI2Q0"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "deadline",
+        "explanation": "The term 'deadline' is not defined. It is unclear if this is a fixed time before check-in, a specific date, or a dynamic value based on booking type.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement validation logic or test cases for cancellation eligibility.",
+        "question": "What is the specific business rule or time offset that defines the 'deadline'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "guest",
+        "explanation": "The scope of 'guest' is undefined. Does this include unauthenticated users, or must they be logged in?",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Security and authorization logic cannot be determined.",
+        "question": "Is authentication required to perform a cancellation?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered guest, I want to cancel my confirmed booking via the 'My Bookings' portal at least 24 hours prior to the scheduled check-in time, so that I can receive a refund according to the cancellation policy.",
+    "acceptance_criteria": [
+      "System validates that the current time is at least 24 hours before check-in.",
+      "System updates booking status to 'Cancelled'.",
+      "System notifies the guest via email upon successful cancellation.",
+      "System prevents cancellation if the deadline has passed."
+    ],
+    "assumptions": [
+      "The system has a 'check-in time' attribute for every booking.",
+      "There is a defined 'Cancelled' status in the system.",
+      "The user is authenticated."
+    ],
+    "gherkin_feature": "Feature: Booking Cancellation\n  As a registered guest\n  I want to cancel my booking\n  So that I can manage my travel plans\n\n  Scenario Outline: Cancel booking within allowed timeframe\n    Given I am a logged in guest\n    And I have a confirmed booking with check-in in <hours_until_checkin> hours\n    When I request to cancel the booking\n    Then the cancellation should be <result>\n\n    Examples:\n      | hours_until_checkin | result     |\n      | 25                  | successful |\n      | 23                  | rejected   |",
+    "summary": "The requirement is critically underspecified, lacking definitions for 'deadline', 'booking', 'guest', and the cancellation process.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for valid and invalid cancellation attempts.",
+      "Missing: Refund policy logic, notification templates, and multi-booking scenarios."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to cancel a booking before the deadline.",
+        "proposed": "As a registered guest, I want to cancel a confirmed booking at least 24 hours before the check-in time.",
+        "reason": "Defines the actor, the state of the booking, and a measurable time constraint.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful cancellation before deadline",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in, has a confirmed booking, current time is 25 hours before check-in.",
+        "data": "BookingID: B123",
+        "steps": [
+          "Navigate to My Bookings",
+          "Select B123",
+          "Click Cancel",
+          "Confirm action"
+        ],
+        "expected": "Booking status changes to 'Cancelled', user receives confirmation email."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Failed cancellation after deadline",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User is logged in, has a confirmed booking, current time is 23 hours before check-in.",
+        "data": "BookingID: B123",
+        "steps": [
+          "Navigate to My Bookings",
+          "Select B123",
+          "Click Cancel"
+        ],
+        "expected": "System displays error message: 'Cancellation deadline has passed'."
+      }
+    ],
+    "testability_score": 8
+  },
+  "durationMs": 23539
+}

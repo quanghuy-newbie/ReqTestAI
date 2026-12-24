@@ -1,0 +1,132 @@
+{
+  "id": "B03",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:27:40.850Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:27:53.923Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'deadline', 'booking', and the process for cancellation.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"deadline\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The specific time frame or condition defining the 'deadline' is missing.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot determine if a cancellation request is valid or late.\",\n      \"question\": \"What is the specific time limit before the booking start time for a valid cancellation?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"booking\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'booking' (e.g., hotel, flight, service) is not defined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Cannot define the data model or state transitions for the booking.\",\n      \"question\": \"What type of booking is this and what are its current states?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 1\n  },\n  \"improved_requirement\": \"As a guest, I want to cancel my existing booking via the system interface at least [CẦN XÁC NHẬN] hours before the scheduled start time, so that I can receive a refund or avoid penalties as per the policy.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to cancel a booking before the deadline.\",\n      \"proposed\": \"As a guest, I want to cancel my booking at least [X] hours before the start time to ensure the cancellation is processed successfully.\",\n      \"reason\": \"Adds a measurable time constraint and clarifies the user intent.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System validates that the current time is before the defined deadline.\",\n    \"System updates the booking status to 'Cancelled' upon successful request.\",\n    \"System notifies the guest of the cancellation status.\",\n    \"System prevents cancellation if the request is made after the deadline.\"\n  ],\n  \"assumptions\": [\n    \"There is a defined 'deadline' policy for each booking type.\",\n    \"The system has a 'Cancelled' state for bookings.\",\n    \"The guest is authenticated or provides a valid booking reference.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by basic positive and negative test cases.\",\n    \"Missing: Refund logic, notification templates, and multi-booking scenarios.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful cancellation before deadline\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Booking exists, current time is 24 hours before start time, deadline is 12 hours.\",\n      \"data\": \"BookingID: 123\",\n      \"steps\": [\"User selects booking\", \"User clicks cancel\", \"User confirms\"],\n      \"expected\": \"Booking status changes to 'Cancelled', user receives confirmation.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Failed cancellation after deadline\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Booking exists, current time is 1 hour before start time, deadline is 12 hours.\",\n      \"data\": \"BookingID: 123\",\n      \"steps\": [\"User selects booking\", \"User clicks cancel\"],\n      \"expected\": \"System displays error message: 'Cancellation deadline passed'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Booking Cancellation\\n  @review_required\\n  Scenario Outline: Guest cancels booking\\n    Given a guest has a booking with status '<status>'\\n    And the current time is '<time_relative_to_deadline>'\\n    When the guest requests to cancel the booking\\n    Then the system should '<outcome>'\\n\\n    Examples:\\n      | status | time_relative_to_deadline | outcome |\\n      | Active | Before deadline           | Success |\\n      | Active | After deadline            | Failure |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3v89z4LNGZry0J46+P/k0KlveTjBL+PhFJX5lSGr8vvATukSwQMDZVq2g3vEetnoTXpCPIOh7b2zbtFnB+JrgwvK+jN2ZbmADofgR2KnfnoWhqbGeCJqukTlyFyanmvlgcPhaKNBiHKsnjrr6+6hRFYb/y72tkXSHWRCIqat5jBc6vkVn6rbroojOIpwMnEKtKwH5VkKmBNxpwZjtIEJeYRecA2JWHHHwNrlBgGBzo4"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1207,
+      "candidatesTokenCount": 1049,
+      "totalTokenCount": 2256,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1207
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "OXIta46XG-y84t4Ps5e0kAc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "deadline",
+        "explanation": "The specific time frame or condition defining the 'deadline' is missing.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot determine if a cancellation request is valid or late.",
+        "question": "What is the specific time limit before the booking start time for a valid cancellation?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "booking",
+        "explanation": "The scope of 'booking' (e.g., hotel, flight, service) is not defined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define the data model or state transitions for the booking.",
+        "question": "What type of booking is this and what are its current states?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 1
+    },
+    "improved_requirement": "As a guest, I want to cancel my existing booking via the system interface at least [CẦN XÁC NHẬN] hours before the scheduled start time, so that I can receive a refund or avoid penalties as per the policy.",
+    "acceptance_criteria": [
+      "System validates that the current time is before the defined deadline.",
+      "System updates the booking status to 'Cancelled' upon successful request.",
+      "System notifies the guest of the cancellation status.",
+      "System prevents cancellation if the request is made after the deadline."
+    ],
+    "assumptions": [
+      "There is a defined 'deadline' policy for each booking type.",
+      "The system has a 'Cancelled' state for bookings.",
+      "The guest is authenticated or provides a valid booking reference."
+    ],
+    "gherkin_feature": "Feature: Booking Cancellation\n  @review_required\n  Scenario Outline: Guest cancels booking\n    Given a guest has a booking with status '<status>'\n    And the current time is '<time_relative_to_deadline>'\n    When the guest requests to cancel the booking\n    Then the system should '<outcome>'\n\n    Examples:\n      | status | time_relative_to_deadline | outcome |\n      | Active | Before deadline           | Success |\n      | Active | After deadline            | Failure |",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'deadline', 'booking', and the process for cancellation.",
+    "coverage_notes": [
+      "REQ-001: Covered by basic positive and negative test cases.",
+      "Missing: Refund logic, notification templates, and multi-booking scenarios."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to cancel a booking before the deadline.",
+        "proposed": "As a guest, I want to cancel my booking at least [X] hours before the start time to ensure the cancellation is processed successfully.",
+        "reason": "Adds a measurable time constraint and clarifies the user intent.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful cancellation before deadline",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Booking exists, current time is 24 hours before start time, deadline is 12 hours.",
+        "data": "BookingID: 123",
+        "steps": [
+          "User selects booking",
+          "User clicks cancel",
+          "User confirms"
+        ],
+        "expected": "Booking status changes to 'Cancelled', user receives confirmation."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Failed cancellation after deadline",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Booking exists, current time is 1 hour before start time, deadline is 12 hours.",
+        "data": "BookingID: 123",
+        "steps": [
+          "User selects booking",
+          "User clicks cancel"
+        ],
+        "expected": "System displays error message: 'Cancellation deadline passed'."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 26679
+}

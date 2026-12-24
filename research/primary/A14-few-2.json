@@ -1,0 +1,108 @@
+{
+  "id": "A14",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:20:45.105Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:20:45.105Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a critical logical conflict regarding data retention and deletion policies, making it impossible to implement as stated.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement demands immediate erasure of all data while simultaneously requiring the profile to be kept for 30 days. These two states are mutually exclusive.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define the system state post-deletion; data privacy compliance risk.\",\n      \"question\": \"Should the data be soft-deleted (hidden) for 30 days before permanent erasure, or is the profile data exempt from the 'all data' erasure rule?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 5,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered user, I want to request account deletion. Upon confirmation, the system shall initiate a 30-day grace period where the profile is deactivated and inaccessible to the public, followed by the permanent and irreversible erasure of all associated personal data.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"proposed\": \"deactivate the profile for 30 days, after which all associated data is permanently erased.\",\n      \"reason\": \"Resolves the logical conflict between immediate deletion and the 30-day retention period.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"User can trigger account deletion via a confirmation prompt.\",\n    \"Profile status changes to 'Deactivated' immediately upon confirmation.\",\n    \"Data is permanently purged from the database after 30 days.\",\n    \"User cannot log in once the deletion process is initiated.\"\n  ],\n  \"assumptions\": [\n    \"The 30-day period is a 'soft-delete' state where data is still recoverable by administrators if the user changes their mind.\",\n    \"No legal or financial obligations prevent the deletion of the account.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Conflict identified. Test cases cannot be finalized until the retention policy is clarified.\",\n    \"Missing: Definition of what constitutes 'all data' (e.g., transaction history, logs, backups).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify account status after deletion request\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Account ID: 123\",\n      \"steps\": [\n        \"Navigate to settings\",\n        \"Click delete account\",\n        \"Confirm deletion\"\n      ],\n      \"expected\": \"Account status is set to 'Deactivated' and user is logged out.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Account Deletion\\n  @review_required\\n  Scenario: User requests account deletion\\n    Given a logged in user\\n    When the user confirms the account deletion\\n    Then the account should be deactivated\\n    And the user should be logged out\\n    And the data should be scheduled for permanent erasure in 30 days\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vegunyO2mhuTMtTaPLRvjIUEXDleBoYv2PzOtY2+O0LhplWllKdQgYQZcGet+d/Hrkwc7w7P5myBiTStufD2Zzb5ZlC8dpR3dC5AcSuXCZq5z+/g057+EkkY53xPWSNOgVO0v6qsnTCtWXTFg0t0n3HsixKDeJwbrLa6E6YWqlBOqSP3qQ9n+gUVIPjvF0PmJCMMBsNhsUut25MKcEbTOidKRBD23jw7wOUJkfHuqi"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1221,
+      "candidatesTokenCount": 832,
+      "totalTokenCount": 2053,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1221
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "jHAta4riF4uQ694Pz7Tt4Qs"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "erase all my data immediately and keep my profile for 30 days",
+        "explanation": "The requirement demands immediate erasure of all data while simultaneously requiring the profile to be kept for 30 days. These two states are mutually exclusive.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define the system state post-deletion; data privacy compliance risk.",
+        "question": "Should the data be soft-deleted (hidden) for 30 days before permanent erasure, or is the profile data exempt from the 'all data' erasure rule?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 5,
+      "measurability": 5,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered user, I want to request account deletion. Upon confirmation, the system shall initiate a 30-day grace period where the profile is deactivated and inaccessible to the public, followed by the permanent and irreversible erasure of all associated personal data.",
+    "acceptance_criteria": [
+      "User can trigger account deletion via a confirmation prompt.",
+      "Profile status changes to 'Deactivated' immediately upon confirmation.",
+      "Data is permanently purged from the database after 30 days.",
+      "User cannot log in once the deletion process is initiated."
+    ],
+    "assumptions": [
+      "The 30-day period is a 'soft-delete' state where data is still recoverable by administrators if the user changes their mind.",
+      "No legal or financial obligations prevent the deletion of the account."
+    ],
+    "gherkin_feature": "Feature: Account Deletion\n  @review_required\n  Scenario: User requests account deletion\n    Given a logged in user\n    When the user confirms the account deletion\n    Then the account should be deactivated\n    And the user should be logged out\n    And the data should be scheduled for permanent erasure in 30 days",
+    "summary": "The requirement contains a critical logical conflict regarding data retention and deletion policies, making it impossible to implement as stated.",
+    "coverage_notes": [
+      "REQ-001: Conflict identified. Test cases cannot be finalized until the retention policy is clarified.",
+      "Missing: Definition of what constitutes 'all data' (e.g., transaction history, logs, backups)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "erase all my data immediately and keep my profile for 30 days",
+        "proposed": "deactivate the profile for 30 days, after which all associated data is permanently erased.",
+        "reason": "Resolves the logical conflict between immediate deletion and the 30-day retention period.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify account status after deletion request",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in.",
+        "data": "Account ID: 123",
+        "steps": [
+          "Navigate to settings",
+          "Click delete account",
+          "Confirm deletion"
+        ],
+        "expected": "Account status is set to 'Deactivated' and user is logged out."
+      }
+    ],
+    "testability_score": 30
+  },
+  "durationMs": 2967
+}

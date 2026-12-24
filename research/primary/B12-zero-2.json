@@ -1,0 +1,131 @@
+{
+  "id": "B12",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:23:01.095Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:23.315Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified regarding the 'permitted limit' and the definition of a 'guest' booking process. It lacks business rules for validation, conflict resolution, and system constraints.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"permitted limit\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'permitted limit' is not defined. It is unclear if this is a global system limit, a per-user limit, or a per-booking limit.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define test boundaries or validate system behavior when the limit is reached.\",\n      \"question\": \"What is the specific numerical value for the 'permitted limit' and what is the scope of this limit (e.g., per user account, per transaction, or per hotel)?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"guest\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The role 'guest' is not defined in terms of authentication status or session persistence.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Unclear if the limit is tracked via IP, browser cookie, or temporary session ID.\",\n      \"question\": \"How is a 'guest' identified to enforce the booking limit across multiple sessions?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 1\n  },\n  \"improved_requirement\": \"As a guest, I want to book multiple rooms in a single transaction, provided the total number of rooms does not exceed the system-defined maximum limit of [CẦN XÁC NHẬN] rooms per booking. The system must validate this limit before confirming the reservation and provide an error message if the limit is exceeded.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to book multiple rooms up to the permitted limit.\",\n      \"proposed\": \"As a guest, I want to book multiple rooms in a single transaction, provided the total number of rooms does not exceed the system-defined maximum limit of [CẦN XÁC NHẬN] rooms per booking.\",\n      \"reason\": \"Adds necessary constraints and clarifies the scope of the booking transaction.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System validates the number of rooms against the defined limit upon submission.\",\n    \"System displays an error message when the number of rooms exceeds the limit.\",\n    \"System allows booking when the number of rooms is equal to or less than the limit.\"\n  ],\n  \"assumptions\": [\n    \"The 'permitted limit' is a configurable system parameter.\",\n    \"A 'guest' is a user who has not yet completed a full registration or login process.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Missing: Logic for handling concurrent bookings or session-based tracking of limits.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify booking within limit\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"System limit is set to 5 rooms.\",\n      \"data\": \"Number of rooms = 3\",\n      \"steps\": [\n        \"Select 3 rooms\",\n        \"Proceed to checkout\",\n        \"Submit booking\"\n      ],\n      \"expected\": \"Booking is accepted and confirmed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify booking exceeds limit\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"System limit is set to 5 rooms.\",\n      \"data\": \"Number of rooms = 6\",\n      \"steps\": [\n        \"Select 6 rooms\",\n        \"Proceed to checkout\",\n        \"Submit booking\"\n      ],\n      \"expected\": \"System displays error: 'Exceeds maximum permitted rooms of 5'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Multiple Room Booking\\n  As a guest\\n  I want to book multiple rooms\\n  So that I can accommodate my group\\n\\n  @review_required\\n  Scenario Outline: Validate room booking limits\\n    Given the system limit is set to <limit> rooms\\n    When I attempt to book <requested_rooms> rooms\\n    Then the system should <result> the booking\\n\\n    Examples:\\n      | limit | requested_rooms | result   |\\n      | 5     | 3               | accept   |\\n      | 5     | 5               | accept   |\\n      | 5     | 6               | reject   |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vBrK9y6SGbaWHYv77GAmm5EjG+VUM80AFCpcTyXqYFrQpoIbxtPxCyaMtYEN54mYDG/cruwnyI88gHc4oM47Nl8sNPCMCCollGdINm0BITV9VjRMrT0BggnrsqUGQCxf5m+a1pXllnTEYF5fFcGXH3nXmyfh7TuIhPYAwV9ESe6WGimI2lfTIP2FKWAyYzOOR83dliK2pWObckQOL8DpSsSvZg5DOboXgcxGHRIA0A"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1131,
+      "candidatesTokenCount": 1173,
+      "totalTokenCount": 2304,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1131
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "KnEta-G7JbbP4t4PkYyt-Qc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "permitted limit",
+        "explanation": "The term 'permitted limit' is not defined. It is unclear if this is a global system limit, a per-user limit, or a per-booking limit.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define test boundaries or validate system behavior when the limit is reached.",
+        "question": "What is the specific numerical value for the 'permitted limit' and what is the scope of this limit (e.g., per user account, per transaction, or per hotel)?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "guest",
+        "explanation": "The role 'guest' is not defined in terms of authentication status or session persistence.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Unclear if the limit is tracked via IP, browser cookie, or temporary session ID.",
+        "question": "How is a 'guest' identified to enforce the booking limit across multiple sessions?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 1
+    },
+    "improved_requirement": "As a guest, I want to book multiple rooms in a single transaction, provided the total number of rooms does not exceed the system-defined maximum limit of [CẦN XÁC NHẬN] rooms per booking. The system must validate this limit before confirming the reservation and provide an error message if the limit is exceeded.",
+    "acceptance_criteria": [
+      "System validates the number of rooms against the defined limit upon submission.",
+      "System displays an error message when the number of rooms exceeds the limit.",
+      "System allows booking when the number of rooms is equal to or less than the limit."
+    ],
+    "assumptions": [
+      "The 'permitted limit' is a configurable system parameter.",
+      "A 'guest' is a user who has not yet completed a full registration or login process."
+    ],
+    "gherkin_feature": "Feature: Multiple Room Booking\n  As a guest\n  I want to book multiple rooms\n  So that I can accommodate my group\n\n  @review_required\n  Scenario Outline: Validate room booking limits\n    Given the system limit is set to <limit> rooms\n    When I attempt to book <requested_rooms> rooms\n    Then the system should <result> the booking\n\n    Examples:\n      | limit | requested_rooms | result   |\n      | 5     | 3               | accept   |\n      | 5     | 5               | accept   |\n      | 5     | 6               | reject   |",
+    "summary": "The requirement is critically underspecified regarding the 'permitted limit' and the definition of a 'guest' booking process. It lacks business rules for validation, conflict resolution, and system constraints.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Missing: Logic for handling concurrent bookings or session-based tracking of limits."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to book multiple rooms up to the permitted limit.",
+        "proposed": "As a guest, I want to book multiple rooms in a single transaction, provided the total number of rooms does not exceed the system-defined maximum limit of [CẦN XÁC NHẬN] rooms per booking.",
+        "reason": "Adds necessary constraints and clarifies the scope of the booking transaction.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify booking within limit",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "System limit is set to 5 rooms.",
+        "data": "Number of rooms = 3",
+        "steps": [
+          "Select 3 rooms",
+          "Proceed to checkout",
+          "Submit booking"
+        ],
+        "expected": "Booking is accepted and confirmed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify booking exceeds limit",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "System limit is set to 5 rooms.",
+        "data": "Number of rooms = 6",
+        "steps": [
+          "Select 6 rooms",
+          "Proceed to checkout",
+          "Submit booking"
+        ],
+        "expected": "System displays error: 'Exceeds maximum permitted rooms of 5'."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 25584
+}

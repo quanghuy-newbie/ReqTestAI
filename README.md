@@ -1,5 +1,9 @@
 # ReqTestAI
 
+[Hồ sơ nghiên cứu](research/README.md) · [Bảng kết quả tự động](research/RESULTS.md) · [Đánh giá sử dụng AI](AI_EVALUATION.md)
+
+Đợt thực nghiệm bổ sung dùng 60 user story tổng hợp, tiến hành sau khi nộp bài. Các kết quả so sánh với người chấm và số liệu chạy Katalon trong paper vẫn chờ kiểm chứng.
+
 Ứng dụng desktop Windows hỗ trợ xác thực yêu cầu, đánh giá khả năng kiểm thử và tạo kịch bản BDD cho Katalon Studio. Giao diện tiếng Việt, trắng làm chủ đạo. Dữ liệu lịch sử lưu cục bộ bằng SQLite.
 
 ## Chạy ứng dụng

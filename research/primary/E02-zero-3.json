@@ -1,0 +1,121 @@
+{
+  "id": "E02",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:32:56.764Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:33:09.619Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'recently viewed', persistence scope, and display constraints.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"recently viewed\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'recently viewed' lacks a technical definition (e.g., time window, session-based vs. persistent, or count limit).\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the sorting logic without knowing if it is based on timestamps or session history.\",\n      \"question\": \"What is the retention period for 'recently viewed' products, and is this data stored per session or per user account?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 2,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered buyer, I want to see a list of products I have viewed within the last 30 days, sorted by the most recent timestamp in descending order, displayed on the homepage.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want recently viewed products shown first.\",\n      \"proposed\": \"As a registered buyer, I want to see a list of products I have viewed within the last 30 days, sorted by the most recent timestamp in descending order, displayed on the homepage.\",\n      \"reason\": \"Adds necessary constraints (time window, sorting order, and location) to make the requirement testable.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System records a product view when a user visits a product detail page.\",\n    \"Products are sorted by the timestamp of the last view in descending order.\",\n    \"Only products viewed within the last 30 days are displayed.\",\n    \"The list updates immediately after a user views a new product.\"\n  ],\n  \"assumptions\": [\n    \"The system tracks product views at the user account level.\",\n    \"The 'recently viewed' list is displayed on the homepage.\",\n    \"A maximum of 10 products will be shown in the list.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for sorting, time-window filtering, and session persistence.\",\n    \"Missing: Performance requirements for retrieving the list and handling of guest users.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify sorting order of recently viewed products\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in and has viewed Product A, then Product B.\",\n      \"data\": \"Product A, Product B\",\n      \"steps\": [\n        \"Navigate to homepage\",\n        \"Observe the 'Recently Viewed' section\"\n      ],\n      \"expected\": \"Product B is displayed before Product A.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify exclusion of products older than 30 days\",\n      \"category\": \"boundary\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User has a product view timestamped 31 days ago.\",\n      \"data\": \"Product C (viewed 31 days ago)\",\n      \"steps\": [\n        \"Navigate to homepage\"\n      ],\n      \"expected\": \"Product C is not displayed in the 'Recently Viewed' list.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Recently Viewed Products\\n  As a registered buyer\\n  I want to see my recently viewed products\\n  So that I can easily return to items I am interested in\\n\\n  @review_required\\n  Scenario: Display recently viewed products in descending order\\n    Given I am a logged in user\\n    And I have viewed \\\"Product A\\\" at 10:00\\n    And I have viewed \\\"Product B\\\" at 11:00\\n    When I navigate to the homepage\\n    Then I should see \\\"Product B\\\" before \\\"Product A\\\" in the \\\"Recently Viewed\\\" section\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vdt1EnN8vDMOVfCNd9s4CnWRM1oZiNeN1+sJPruIqEDKjZD1FNMXk2L7Ll80+TglyXJzWpp2TwWZYOYCbk17nAcLWnuKYz6NwqU7Qg287OgNCdPVJAD0mWaADlXlROixqF/Njkqroe7kqurPoLqg6vbaF8qo+dhdKULrSmr2Exm7EmtX9s8V6a3UDoZVykYRFJue3Ce4bSW8QL4E4ICnTHSpdh5HW1iWpYg25fyeXj"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1127,
+      "candidatesTokenCount": 1020,
+      "totalTokenCount": 2147,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1127
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "dHMta8ngNrze694P3tGr8AQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "recently viewed",
+        "explanation": "The term 'recently viewed' lacks a technical definition (e.g., time window, session-based vs. persistent, or count limit).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the sorting logic without knowing if it is based on timestamps or session history.",
+        "question": "What is the retention period for 'recently viewed' products, and is this data stored per session or per user account?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 3,
+      "measurability": 2,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered buyer, I want to see a list of products I have viewed within the last 30 days, sorted by the most recent timestamp in descending order, displayed on the homepage.",
+    "acceptance_criteria": [
+      "System records a product view when a user visits a product detail page.",
+      "Products are sorted by the timestamp of the last view in descending order.",
+      "Only products viewed within the last 30 days are displayed.",
+      "The list updates immediately after a user views a new product."
+    ],
+    "assumptions": [
+      "The system tracks product views at the user account level.",
+      "The 'recently viewed' list is displayed on the homepage.",
+      "A maximum of 10 products will be shown in the list."
+    ],
+    "gherkin_feature": "Feature: Recently Viewed Products\n  As a registered buyer\n  I want to see my recently viewed products\n  So that I can easily return to items I am interested in\n\n  @review_required\n  Scenario: Display recently viewed products in descending order\n    Given I am a logged in user\n    And I have viewed \"Product A\" at 10:00\n    And I have viewed \"Product B\" at 11:00\n    When I navigate to the homepage\n    Then I should see \"Product B\" before \"Product A\" in the \"Recently Viewed\" section",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'recently viewed', persistence scope, and display constraints.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for sorting, time-window filtering, and session persistence.",
+      "Missing: Performance requirements for retrieving the list and handling of guest users."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want recently viewed products shown first.",
+        "proposed": "As a registered buyer, I want to see a list of products I have viewed within the last 30 days, sorted by the most recent timestamp in descending order, displayed on the homepage.",
+        "reason": "Adds necessary constraints (time window, sorting order, and location) to make the requirement testable.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify sorting order of recently viewed products",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in and has viewed Product A, then Product B.",
+        "data": "Product A, Product B",
+        "steps": [
+          "Navigate to homepage",
+          "Observe the 'Recently Viewed' section"
+        ],
+        "expected": "Product B is displayed before Product A."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify exclusion of products older than 30 days",
+        "category": "boundary",
+        "priority": "P2",
+        "preconditions": "User has a product view timestamped 31 days ago.",
+        "data": "Product C (viewed 31 days ago)",
+        "steps": [
+          "Navigate to homepage"
+        ],
+        "expected": "Product C is not displayed in the 'Recently Viewed' list."
+      }
+    ],
+    "testability_score": 20
+  },
+  "durationMs": 16119
+}

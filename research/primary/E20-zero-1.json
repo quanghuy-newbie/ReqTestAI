@@ -1,0 +1,131 @@
+{
+  "id": "E20",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:17:26.593Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:17:26.593Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is a single user story focused on filtering product visibility based on stock status. It lacks critical details regarding system behavior, edge cases, and performance expectations.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"unavailable items\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'unavailable' is not defined. Does it include items with 0 stock, items marked as 'discontinued', or items in 'pre-order' status?\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers may implement logic that excludes items that should remain visible, leading to lost sales.\",\n      \"question\": \"What is the precise definition of 'unavailable' items in the database?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"hidden\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"It is unclear if 'hidden' means removing the item from the DOM, applying a CSS display:none, or filtering the API response.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent UI/UX implementation across different platforms (Web vs Mobile).\",\n      \"question\": \"Should the items be removed from the API response or just hidden via client-side filtering?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 4,\n    \"measurability\": 3,\n    \"completeness\": 2,\n    \"determinism\": 5\n  },\n  \"improved_requirement\": \"As a shopper, I want to filter the product list to display only items currently in stock (quantity > 0) when the 'In stock only' toggle is enabled. The system must exclude items with a stock quantity of 0 or items marked as 'Discontinued' from the results set when this filter is active.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want unavailable items hidden when I turn on In stock only.\",\n      \"proposed\": \"As a shopper, I want to filter the product list to display only items with stock quantity > 0 when the 'In stock only' toggle is enabled.\",\n      \"reason\": \"Provides a measurable definition of 'in stock' and clarifies the trigger mechanism.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"The 'In stock only' toggle is visible on the product listing page.\",\n    \"When enabled, only items with stock_quantity > 0 are displayed.\",\n    \"When disabled, all items regardless of stock status are displayed.\",\n    \"The filter persists if the user navigates to a product detail page and returns to the list.\",\n    \"The system handles empty states if no items are in stock.\"\n  ],\n  \"assumptions\": [\n    \"The system has a 'stock_quantity' field available in the product schema.\",\n    \"The 'In stock only' toggle is a client-side filter that triggers an API call or a re-render.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional coverage: Basic filtering logic covered.\",\n    \"Missing coverage: Performance impact on large datasets, behavior during API latency, and interaction with other filters (e.g., category, price range).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify items with stock > 0 are visible\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on the product listing page.\",\n      \"data\": \"Product A (stock: 5), Product B (stock: 0)\",\n      \"steps\": [\n        \"Enable 'In stock only' toggle\",\n        \"Observe product list\"\n      ],\n      \"expected\": \"Product A is visible, Product B is hidden.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify filter persistence\",\n      \"category\": \"positive\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User is on the product listing page with 'In stock only' enabled.\",\n      \"data\": \"N/A\",\n      \"steps\": [\n        \"Click on a product to view details\",\n        \"Click browser back button\"\n      ],\n      \"expected\": \"The 'In stock only' toggle remains enabled and the list remains filtered.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: In Stock Filtering\\n  As a shopper\\n  I want to filter products by availability\\n  So that I only see items I can purchase\\n\\n  Scenario: Filter products by in-stock status\\n    Given I am on the product listing page\\n    And there are products with stock and products without stock\\n    When I enable the 'In stock only' toggle\\n    Then I should only see products with stock greater than zero\\n    And I should not see products with zero stock\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3u7O7bTs/d/VPyeOe7NTksJY4T7zDWPKEO/TaqvXblwtXcVX/iYxHiveixo8sva2vJPIT0mFdeoQ7S08Nk35kimfOZbdU5Jrm0yHV77x284TAswCVNp8RXrBR9V4cjEJ/fbsFb1m96Y94o7aCfVI3JzV5PIlNrUjcljlkgvIXUzndQVBhveawzuo4b2WIwVeIWQ1ogDbQj3WKBozyOrG+rka+i7wYKeBuuuFpSLnczi"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1132,
+      "candidatesTokenCount": 1174,
+      "totalTokenCount": 2306,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1132
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "xW8ta7_rNenD4t4P2JDsmA8"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "unavailable items",
+        "explanation": "The term 'unavailable' is not defined. Does it include items with 0 stock, items marked as 'discontinued', or items in 'pre-order' status?",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers may implement logic that excludes items that should remain visible, leading to lost sales.",
+        "question": "What is the precise definition of 'unavailable' items in the database?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "hidden",
+        "explanation": "It is unclear if 'hidden' means removing the item from the DOM, applying a CSS display:none, or filtering the API response.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent UI/UX implementation across different platforms (Web vs Mobile).",
+        "question": "Should the items be removed from the API response or just hidden via client-side filtering?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 4,
+      "measurability": 3,
+      "completeness": 2,
+      "determinism": 5
+    },
+    "improved_requirement": "As a shopper, I want to filter the product list to display only items currently in stock (quantity > 0) when the 'In stock only' toggle is enabled. The system must exclude items with a stock quantity of 0 or items marked as 'Discontinued' from the results set when this filter is active.",
+    "acceptance_criteria": [
+      "The 'In stock only' toggle is visible on the product listing page.",
+      "When enabled, only items with stock_quantity > 0 are displayed.",
+      "When disabled, all items regardless of stock status are displayed.",
+      "The filter persists if the user navigates to a product detail page and returns to the list.",
+      "The system handles empty states if no items are in stock."
+    ],
+    "assumptions": [
+      "The system has a 'stock_quantity' field available in the product schema.",
+      "The 'In stock only' toggle is a client-side filter that triggers an API call or a re-render."
+    ],
+    "gherkin_feature": "Feature: In Stock Filtering\n  As a shopper\n  I want to filter products by availability\n  So that I only see items I can purchase\n\n  Scenario: Filter products by in-stock status\n    Given I am on the product listing page\n    And there are products with stock and products without stock\n    When I enable the 'In stock only' toggle\n    Then I should only see products with stock greater than zero\n    And I should not see products with zero stock",
+    "summary": "The requirement is a single user story focused on filtering product visibility based on stock status. It lacks critical details regarding system behavior, edge cases, and performance expectations.",
+    "coverage_notes": [
+      "Functional coverage: Basic filtering logic covered.",
+      "Missing coverage: Performance impact on large datasets, behavior during API latency, and interaction with other filters (e.g., category, price range)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a shopper I want unavailable items hidden when I turn on In stock only.",
+        "proposed": "As a shopper, I want to filter the product list to display only items with stock quantity > 0 when the 'In stock only' toggle is enabled.",
+        "reason": "Provides a measurable definition of 'in stock' and clarifies the trigger mechanism.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify items with stock > 0 are visible",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is on the product listing page.",
+        "data": "Product A (stock: 5), Product B (stock: 0)",
+        "steps": [
+          "Enable 'In stock only' toggle",
+          "Observe product list"
+        ],
+        "expected": "Product A is visible, Product B is hidden."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify filter persistence",
+        "category": "positive",
+        "priority": "P2",
+        "preconditions": "User is on the product listing page with 'In stock only' enabled.",
+        "data": "N/A",
+        "steps": [
+          "Click on a product to view details",
+          "Click browser back button"
+        ],
+        "expected": "The 'In stock only' toggle remains enabled and the list remains filtered."
+      }
+    ],
+    "testability_score": 35
+  },
+  "durationMs": 3314
+}

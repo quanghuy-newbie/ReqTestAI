@@ -1,0 +1,133 @@
+{
+  "id": "E17",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:38:33.296Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:38:49.917Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'unavailable items', the storage mechanism, and the user experience for managing saved items.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"unavailable items\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The criteria for what constitutes an 'unavailable' item (e.g., out of stock, discontinued, or restricted region) is not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the trigger logic for moving items to the 'save for later' list.\",\n      \"question\": \"What specific system status defines an item as 'unavailable'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"save\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The persistence layer and visibility of the saved list are undefined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Unclear if this is a persistent user-account feature or a session-based cache.\",\n      \"question\": \"Should saved items persist across different devices or only for the current session?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered shopper, I want to move items that are currently out-of-stock from my active shopping cart to a 'Saved for Later' list, so that I can easily track their availability and purchase them when they return to stock. This list must persist across user sessions.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want to save unavailable items for later.\",\n      \"proposed\": \"As a registered shopper, I want to move out-of-stock items from my cart to a persistent 'Saved for Later' list.\",\n      \"reason\": \"Clarifies the user role, the specific trigger (out-of-stock), and the persistence requirement.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System identifies items with 0 inventory as 'unavailable'.\",\n    \"User can move an unavailable item from the cart to the 'Saved for Later' list.\",\n    \"Saved items are stored in the user's account profile.\",\n    \"User can view the 'Saved for Later' list from the cart page.\"\n  ],\n  \"assumptions\": [\n    \"The system has an existing user authentication mechanism.\",\n    \"The system tracks real-time inventory levels.\",\n    \"The 'Saved for Later' list is a separate view from the active shopping cart.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covers the core functionality of moving items.\",\n    \"Missing coverage: Logic for when an item becomes available again (auto-move back to cart vs. notification).\",\n    \"Missing coverage: Maximum limit for saved items.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Move out-of-stock item to saved list\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in and has an out-of-stock item in the cart.\",\n      \"data\": \"Item ID: 123, Status: Out-of-Stock\",\n      \"steps\": [\n        \"Navigate to cart\",\n        \"Click 'Save for Later' on item 123\"\n      ],\n      \"expected\": \"Item 123 is removed from the active cart and appears in the 'Saved for Later' section.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Persistence of saved items across sessions\",\n      \"category\": \"integration\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has saved items in their list.\",\n      \"data\": \"User account: TestUser01\",\n      \"steps\": [\n        \"Log out\",\n        \"Log in again\",\n        \"Navigate to 'Saved for Later' list\"\n      ],\n      \"expected\": \"Previously saved items are still present in the list.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Save for Later\\n  As a registered shopper\\n  I want to move unavailable items to a saved list\\n  So that I can purchase them when they are back in stock\\n\\n  @review_required\\n  Scenario: Successfully moving an out-of-stock item\\n    Given I have an item with 0 stock in my cart\\n    When I select the 'Save for Later' option\\n    Then the item should be removed from my cart\\n    And the item should appear in my 'Saved for Later' list\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3thPKn7I7Yarc6/fdyizT0uBrdUK2r+0aHEx0QekiyYX3ZUEs+eGzYG1yhmt9nyUgh6M/tKDTEDhQxyndYYbwn545BASXM+DSqcIY8Ii0xZJ2mTizghYwA5FtacuNg6r1ELzhZ/pALV7+Z7lylAocsmKSGTS5UKmQNRKQFabv412JgOxU3uHrG32QdcDOVoB28nCPjbKnLZ8CoTbgzi+lJ3G4K1Q1AWUjvpO/nH9v4="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1206,
+      "candidatesTokenCount": 1163,
+      "totalTokenCount": 2369,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1206
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "yXQta-SoDPOi694PheC22Qk"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "unavailable items",
+        "explanation": "The criteria for what constitutes an 'unavailable' item (e.g., out of stock, discontinued, or restricted region) is not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the trigger logic for moving items to the 'save for later' list.",
+        "question": "What specific system status defines an item as 'unavailable'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "save",
+        "explanation": "The persistence layer and visibility of the saved list are undefined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Unclear if this is a persistent user-account feature or a session-based cache.",
+        "question": "Should saved items persist across different devices or only for the current session?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered shopper, I want to move items that are currently out-of-stock from my active shopping cart to a 'Saved for Later' list, so that I can easily track their availability and purchase them when they return to stock. This list must persist across user sessions.",
+    "acceptance_criteria": [
+      "System identifies items with 0 inventory as 'unavailable'.",
+      "User can move an unavailable item from the cart to the 'Saved for Later' list.",
+      "Saved items are stored in the user's account profile.",
+      "User can view the 'Saved for Later' list from the cart page."
+    ],
+    "assumptions": [
+      "The system has an existing user authentication mechanism.",
+      "The system tracks real-time inventory levels.",
+      "The 'Saved for Later' list is a separate view from the active shopping cart."
+    ],
+    "gherkin_feature": "Feature: Save for Later\n  As a registered shopper\n  I want to move unavailable items to a saved list\n  So that I can purchase them when they are back in stock\n\n  @review_required\n  Scenario: Successfully moving an out-of-stock item\n    Given I have an item with 0 stock in my cart\n    When I select the 'Save for Later' option\n    Then the item should be removed from my cart\n    And the item should appear in my 'Saved for Later' list",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'unavailable items', the storage mechanism, and the user experience for managing saved items.",
+    "coverage_notes": [
+      "REQ-001 covers the core functionality of moving items.",
+      "Missing coverage: Logic for when an item becomes available again (auto-move back to cart vs. notification).",
+      "Missing coverage: Maximum limit for saved items."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a shopper I want to save unavailable items for later.",
+        "proposed": "As a registered shopper, I want to move out-of-stock items from my cart to a persistent 'Saved for Later' list.",
+        "reason": "Clarifies the user role, the specific trigger (out-of-stock), and the persistence requirement.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Move out-of-stock item to saved list",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in and has an out-of-stock item in the cart.",
+        "data": "Item ID: 123, Status: Out-of-Stock",
+        "steps": [
+          "Navigate to cart",
+          "Click 'Save for Later' on item 123"
+        ],
+        "expected": "Item 123 is removed from the active cart and appears in the 'Saved for Later' section."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Persistence of saved items across sessions",
+        "category": "integration",
+        "priority": "P1",
+        "preconditions": "User has saved items in their list.",
+        "data": "User account: TestUser01",
+        "steps": [
+          "Log out",
+          "Log in again",
+          "Navigate to 'Saved for Later' list"
+        ],
+        "expected": "Previously saved items are still present in the list."
+      }
+    ],
+    "testability_score": 13
+  },
+  "durationMs": 20128
+}

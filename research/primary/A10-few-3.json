@@ -1,0 +1,133 @@
+{
+  "id": "A10",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:21:26.556Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:21:26.556Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous regarding the definition of 'convenient format' and lacks details on data scope, security, and performance constraints.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"convenient format\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'convenient' is subjective and not technically defined, making it impossible to verify.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers may implement a format that is not useful for the user, leading to rework.\",\n      \"question\": \"Which specific file formats (e.g., CSV, JSON, XML, PDF) are required?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"my data\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'my data' is not defined. It is unclear if this includes profile info, transaction history, or uploaded files.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Risk of exporting sensitive data or missing critical user information.\",\n      \"question\": \"What specific data entities are included in the export package?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 1\n  },\n  \"improved_requirement\": \"As a member, I want to export my personal profile information and transaction history in CSV or JSON format so that I can use the data in external applications.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a member I want to export my data in a convenient format.\",\n      \"proposed\": \"As a member, I want to export my personal profile information and transaction history in CSV or JSON format.\",\n      \"reason\": \"Defines the scope of data and specifies technical formats to ensure testability.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System provides a download link for the user's data.\",\n    \"Exported file contains profile information and transaction history.\",\n    \"Exported file is available in CSV format.\",\n    \"Exported file is available in JSON format.\",\n    \"Data export is restricted to the authenticated member's own data.\"\n  ],\n  \"assumptions\": [\n    \"The user is authenticated.\",\n    \"The data export process does not require real-time generation if the dataset is large.\",\n    \"No specific encryption is required for the exported file beyond standard transport security.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional scope: Export feature identified.\",\n    \"Missing coverage: Performance requirements (time to generate), error handling (empty data), and security (authorization checks) are currently undefined.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify successful CSV export\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in and has transaction history.\",\n      \"data\": \"Format: CSV\",\n      \"steps\": [\n        \"Navigate to profile settings\",\n        \"Click 'Export Data'\",\n        \"Select 'CSV' format\",\n        \"Confirm download\"\n      ],\n      \"expected\": \"File is downloaded and contains correct user data in CSV structure.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify unauthorized data access\",\n      \"category\": \"permission\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User A is logged in.\",\n      \"data\": \"User B's ID\",\n      \"steps\": [\n        \"Attempt to trigger export for User B's data via API\"\n      ],\n      \"expected\": \"System returns 403 Forbidden error.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Data Export\\n  As a member\\n  I want to export my data\\n  So that I can use it externally\\n\\n  @review_required\\n  Scenario Outline: Export data in supported formats\\n    Given I am a logged in member\\n    When I request an export in <format>\\n    Then I should receive a file containing my profile and transaction data in <format>\\n\\n    Examples:\\n      | format |\\n      | CSV    |\\n      | JSON   |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3up+w24pDK5LFRbvaOI7Uwhko/T3vtWpUcZ/oIEUN2GGCZznos8Nq9BU+rRnOxMVzh6ek6s2LeyeVw9gru/cN5hECX9yiP4Iw5jZToYxptgd8O4dXPmGdxNKpLOr1imG1ubL7UOGXK+H21S48mdewQCf0+boWo/uLKazkHWETqSU/b8uvxRII8nVkI5Sqj7vzoAaw1gZZZWd5LjFX6KqKiAEcctz2xkNMQUdwUCPtvT"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1208,
+      "candidatesTokenCount": 1062,
+      "totalTokenCount": 2270,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1208
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "tXAta5qCNOXB4t4P4LySsQs"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "convenient format",
+        "explanation": "The term 'convenient' is subjective and not technically defined, making it impossible to verify.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers may implement a format that is not useful for the user, leading to rework.",
+        "question": "Which specific file formats (e.g., CSV, JSON, XML, PDF) are required?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "my data",
+        "explanation": "The scope of 'my data' is not defined. It is unclear if this includes profile info, transaction history, or uploaded files.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Risk of exporting sensitive data or missing critical user information.",
+        "question": "What specific data entities are included in the export package?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 1
+    },
+    "improved_requirement": "As a member, I want to export my personal profile information and transaction history in CSV or JSON format so that I can use the data in external applications.",
+    "acceptance_criteria": [
+      "System provides a download link for the user's data.",
+      "Exported file contains profile information and transaction history.",
+      "Exported file is available in CSV format.",
+      "Exported file is available in JSON format.",
+      "Data export is restricted to the authenticated member's own data."
+    ],
+    "assumptions": [
+      "The user is authenticated.",
+      "The data export process does not require real-time generation if the dataset is large.",
+      "No specific encryption is required for the exported file beyond standard transport security."
+    ],
+    "gherkin_feature": "Feature: Data Export\n  As a member\n  I want to export my data\n  So that I can use it externally\n\n  @review_required\n  Scenario Outline: Export data in supported formats\n    Given I am a logged in member\n    When I request an export in <format>\n    Then I should receive a file containing my profile and transaction data in <format>\n\n    Examples:\n      | format |\n      | CSV    |\n      | JSON   |",
+    "summary": "The requirement is highly ambiguous regarding the definition of 'convenient format' and lacks details on data scope, security, and performance constraints.",
+    "coverage_notes": [
+      "Functional scope: Export feature identified.",
+      "Missing coverage: Performance requirements (time to generate), error handling (empty data), and security (authorization checks) are currently undefined."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a member I want to export my data in a convenient format.",
+        "proposed": "As a member, I want to export my personal profile information and transaction history in CSV or JSON format.",
+        "reason": "Defines the scope of data and specifies technical formats to ensure testability.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify successful CSV export",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in and has transaction history.",
+        "data": "Format: CSV",
+        "steps": [
+          "Navigate to profile settings",
+          "Click 'Export Data'",
+          "Select 'CSV' format",
+          "Confirm download"
+        ],
+        "expected": "File is downloaded and contains correct user data in CSV structure."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify unauthorized data access",
+        "category": "permission",
+        "priority": "P1",
+        "preconditions": "User A is logged in.",
+        "data": "User B's ID",
+        "steps": [
+          "Attempt to trigger export for User B's data via API"
+        ],
+        "expected": "System returns 403 Forbidden error."
+      }
+    ],
+    "testability_score": 13
+  },
+  "durationMs": 3040
+}

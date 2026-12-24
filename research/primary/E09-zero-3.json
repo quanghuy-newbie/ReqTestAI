@@ -1,0 +1,128 @@
+{
+  "id": "E09",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:34:19.191Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:34:31.610Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking details on data sources, error handling, UI/UX expectations, and system integration.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"track shipments\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify where the tracking link originates, how it is retrieved, or the format of the data.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the integration without knowing the API or data source for carrier links.\",\n      \"question\": \"Is the tracking link provided by the carrier via webhook, or must the system poll an external API?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"carrier link\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"It is unclear if the system should redirect the user to an external site or embed the tracking information within the application.\",\n      \"severity\": \"medium\",\n      \"impact\": \"UI/UX design is blocked.\",\n      \"question\": \"Should the link open in a new tab or display tracking details via an iframe/API integration?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 2,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"Upon the 'Dispatched' status update of an order, the system shall provide the buyer with a clickable tracking URL retrieved from the integrated carrier service. The buyer shall be able to access this link from the 'Order Details' page. If the carrier link is unavailable, the system shall display a 'Tracking information pending' status.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want to track shipments using the carrier link after dispatch.\",\n      \"proposed\": \"As a buyer, I want to access a tracking link in my order details after the order is dispatched so that I can monitor the delivery status.\",\n      \"reason\": \"Adds context (where to find the link) and defines the trigger (order dispatch).\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Tracking link is visible only after order status changes to 'Dispatched'.\",\n    \"Clicking the link redirects the user to the carrier's official tracking page.\",\n    \"System handles cases where the carrier link is null or invalid gracefully.\"\n  ],\n  \"assumptions\": [\n    \"The system has an existing integration with shipping carriers.\",\n    \"The 'Dispatched' status is triggered by an external warehouse management system.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Missing: Error handling for expired links or API downtime (requires further input).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify tracking link visibility after dispatch\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Dispatched' and carrier link is provided.\",\n      \"data\": \"Order ID: 123, Carrier Link: https://carrier.com/track/123\",\n      \"steps\": [\n        \"Navigate to Order Details page for Order 123\",\n        \"Locate tracking section\"\n      ],\n      \"expected\": \"Tracking link is displayed and clickable.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify tracking link is hidden before dispatch\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Order status is 'Processing'.\",\n      \"data\": \"Order ID: 124\",\n      \"steps\": [\n        \"Navigate to Order Details page for Order 124\"\n      ],\n      \"expected\": \"Tracking link is not visible.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Shipment Tracking\\n  As a buyer\\n  I want to track my shipment\\n  So that I know the delivery status\\n\\n  @review_required\\n  Scenario: Access tracking link after dispatch\\n    Given an order is in 'Dispatched' status\\n    When I view the 'Order Details' page\\n    Then I should see a valid tracking link\\n    And clicking the link should redirect me to the carrier website\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vQ+klG14iGwv5xw/1R6Y0aHJeGWL5GXduBbI57uFus+MojDDKDpO339Z9n569H64LeVO+hbmLmrf9iwlycJ2jsYSzyIeMhGN4TE7CrPIlnNLqjHPCXvYrwXDUaEOvFCvuOO8BSYisNLq6GD2jRssjQwLsEWrggXj04Ms4KPL7t7yMzlArjeoQAbFD+8agoOXU4n9aWqeRKenZasJLLM4LhtcpiAz1NftKv1T63FkMS"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1131,
+      "candidatesTokenCount": 1078,
+      "totalTokenCount": 2209,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1131
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "xnMta7a6NpuK4t4P5pe7oQ4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "track shipments",
+        "explanation": "The requirement does not specify where the tracking link originates, how it is retrieved, or the format of the data.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the integration without knowing the API or data source for carrier links.",
+        "question": "Is the tracking link provided by the carrier via webhook, or must the system poll an external API?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "carrier link",
+        "explanation": "It is unclear if the system should redirect the user to an external site or embed the tracking information within the application.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "UI/UX design is blocked.",
+        "question": "Should the link open in a new tab or display tracking details via an iframe/API integration?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 3,
+      "measurability": 2,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "Upon the 'Dispatched' status update of an order, the system shall provide the buyer with a clickable tracking URL retrieved from the integrated carrier service. The buyer shall be able to access this link from the 'Order Details' page. If the carrier link is unavailable, the system shall display a 'Tracking information pending' status.",
+    "acceptance_criteria": [
+      "Tracking link is visible only after order status changes to 'Dispatched'.",
+      "Clicking the link redirects the user to the carrier's official tracking page.",
+      "System handles cases where the carrier link is null or invalid gracefully."
+    ],
+    "assumptions": [
+      "The system has an existing integration with shipping carriers.",
+      "The 'Dispatched' status is triggered by an external warehouse management system."
+    ],
+    "gherkin_feature": "Feature: Shipment Tracking\n  As a buyer\n  I want to track my shipment\n  So that I know the delivery status\n\n  @review_required\n  Scenario: Access tracking link after dispatch\n    Given an order is in 'Dispatched' status\n    When I view the 'Order Details' page\n    Then I should see a valid tracking link\n    And clicking the link should redirect me to the carrier website",
+    "summary": "The requirement is highly underspecified, lacking details on data sources, error handling, UI/UX expectations, and system integration.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Missing: Error handling for expired links or API downtime (requires further input)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want to track shipments using the carrier link after dispatch.",
+        "proposed": "As a buyer, I want to access a tracking link in my order details after the order is dispatched so that I can monitor the delivery status.",
+        "reason": "Adds context (where to find the link) and defines the trigger (order dispatch).",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify tracking link visibility after dispatch",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Order status is 'Dispatched' and carrier link is provided.",
+        "data": "Order ID: 123, Carrier Link: https://carrier.com/track/123",
+        "steps": [
+          "Navigate to Order Details page for Order 123",
+          "Locate tracking section"
+        ],
+        "expected": "Tracking link is displayed and clickable."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify tracking link is hidden before dispatch",
+        "category": "negative",
+        "priority": "P2",
+        "preconditions": "Order status is 'Processing'.",
+        "data": "Order ID: 124",
+        "steps": [
+          "Navigate to Order Details page for Order 124"
+        ],
+        "expected": "Tracking link is not visible."
+      }
+    ],
+    "testability_score": 20
+  },
+  "durationMs": 16291
+}

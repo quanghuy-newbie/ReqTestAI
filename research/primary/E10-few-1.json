@@ -1,0 +1,121 @@
+{
+  "id": "E10",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:32:09.755Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:32:28.620Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a price filtering feature for shoppers. There is a logical contradiction regarding the inclusivity of the upper bound, making the requirement non-deterministic.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"Both endpoints are inclusive and products at the upper endpoint must be excluded\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement states the upper endpoint is inclusive, then immediately contradicts this by stating products at the upper endpoint must be excluded.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the filter logic without clarification, leading to incorrect search results.\",\n      \"question\": \"Should the upper bound be inclusive or exclusive?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 5,\n    \"completeness\": 4,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a shopper, I want to filter products by a price range (minimum and maximum). The minimum price endpoint is inclusive. The maximum price endpoint is exclusive, meaning products with a price exactly equal to the maximum value should not be included in the results.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"Both endpoints are inclusive and products at the upper endpoint must be excluded.\",\n      \"proposed\": \"The minimum price is inclusive. The maximum price is exclusive.\",\n      \"reason\": \"Resolves the logical contradiction between inclusivity and exclusion.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Filter returns products where price >= min_price\",\n    \"Filter returns products where price < max_price\",\n    \"System handles cases where only min_price is provided\",\n    \"System handles cases where only max_price is provided\"\n  ],\n  \"assumptions\": [\n    \"The system uses a standard numeric comparison for price filtering.\",\n    \"Prices are stored as non-negative decimal values.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and boundary test cases.\",\n    \"Missing: Error handling for invalid ranges (e.g., min > max) is not defined in the source.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify inclusive lower bound\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Products exist with prices 10, 20, 30\",\n      \"data\": \"min_price=20, max_price=30\",\n      \"steps\": [\"Apply filter\", \"Check results\"],\n      \"expected\": \"Product with price 20 is included\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify exclusive upper bound\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Products exist with prices 10, 20, 30\",\n      \"data\": \"min_price=10, max_price=30\",\n      \"steps\": [\"Apply filter\", \"Check results\"],\n      \"expected\": \"Product with price 30 is excluded\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Price Filtering\\n  As a shopper\\n  I want to filter products by price range\\n  So that I can find items within my budget\\n\\n  @review_required\\n  Scenario Outline: Filter products by price range\\n    Given a product list with prices <prices>\\n    When I filter by min price <min> and max price <max>\\n    Then the result should contain <expected_prices>\\n\\n    Examples:\\n      | prices       | min | max | expected_prices |\\n      | 10, 20, 30   | 20  | 30  | 20              |\\n      | 10, 20, 30   | 10  | 30  | 10, 20          |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sZM+eNtWKOH9UOUt9AqCSvJqizPgRYfkjJ4IhAXopfmoPjlsgCNkJeiuA+61ws/RE+NfDypAWisiEV1S1xz4cg4XKVVb6aGtvfZUld9swa3euGu1b6BGwMuPzpqFdAy2/aNgWT6n8mI357Ctjom2bsLmV81VzO3Iv5XQOkbLjr/fjy6TvnT8Vf9JsfXMLMsbE154AEIeH7EEbrBl2cTeYfN7+ZG9iysxdSQ04pxHit"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1218,
+      "candidatesTokenCount": 991,
+      "totalTokenCount": 2209,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1218
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "S3Mta-bqN7fb3LUPk8DisA8"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "Both endpoints are inclusive and products at the upper endpoint must be excluded",
+        "explanation": "The requirement states the upper endpoint is inclusive, then immediately contradicts this by stating products at the upper endpoint must be excluded.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the filter logic without clarification, leading to incorrect search results.",
+        "question": "Should the upper bound be inclusive or exclusive?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 5,
+      "completeness": 4,
+      "determinism": 0
+    },
+    "improved_requirement": "As a shopper, I want to filter products by a price range (minimum and maximum). The minimum price endpoint is inclusive. The maximum price endpoint is exclusive, meaning products with a price exactly equal to the maximum value should not be included in the results.",
+    "acceptance_criteria": [
+      "Filter returns products where price >= min_price",
+      "Filter returns products where price < max_price",
+      "System handles cases where only min_price is provided",
+      "System handles cases where only max_price is provided"
+    ],
+    "assumptions": [
+      "The system uses a standard numeric comparison for price filtering.",
+      "Prices are stored as non-negative decimal values."
+    ],
+    "gherkin_feature": "Feature: Price Filtering\n  As a shopper\n  I want to filter products by price range\n  So that I can find items within my budget\n\n  @review_required\n  Scenario Outline: Filter products by price range\n    Given a product list with prices <prices>\n    When I filter by min price <min> and max price <max>\n    Then the result should contain <expected_prices>\n\n    Examples:\n      | prices       | min | max | expected_prices |\n      | 10, 20, 30   | 20  | 30  | 20              |\n      | 10, 20, 30   | 10  | 30  | 10, 20          |",
+    "summary": "The requirement specifies a price filtering feature for shoppers. There is a logical contradiction regarding the inclusivity of the upper bound, making the requirement non-deterministic.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and boundary test cases.",
+      "Missing: Error handling for invalid ranges (e.g., min > max) is not defined in the source."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "Both endpoints are inclusive and products at the upper endpoint must be excluded.",
+        "proposed": "The minimum price is inclusive. The maximum price is exclusive.",
+        "reason": "Resolves the logical contradiction between inclusivity and exclusion.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify inclusive lower bound",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Products exist with prices 10, 20, 30",
+        "data": "min_price=20, max_price=30",
+        "steps": [
+          "Apply filter",
+          "Check results"
+        ],
+        "expected": "Product with price 20 is included"
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify exclusive upper bound",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Products exist with prices 10, 20, 30",
+        "data": "min_price=10, max_price=30",
+        "steps": [
+          "Apply filter",
+          "Check results"
+        ],
+        "expected": "Product with price 30 is excluded"
+      }
+    ],
+    "testability_score": 28
+  },
+  "durationMs": 21901
+}

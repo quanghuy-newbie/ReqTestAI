@@ -1,0 +1,151 @@
+{
+  "id": "B01",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:33:16.430Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:33:34.210Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement defines a basic hotel search functionality for guests, including a validation rule for check-in and check-out dates. The scope is limited and lacks details regarding search result display, error handling, and date format standards.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"search hotels\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify what criteria define a successful search or what information should be returned (e.g., price, availability, hotel name).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Developers may implement incomplete search results, leading to poor user experience.\",\n      \"question\": \"What specific hotel attributes must be returned in the search results?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"dates\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The format of the dates (e.g., DD/MM/YYYY vs YYYY-MM-DD) and the timezone context are not specified.\",\n      \"severity\": \"low\",\n      \"impact\": \"Potential integration issues between frontend input and backend processing.\",\n      \"question\": \"What is the required date format and timezone for the search request?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 7,\n    \"measurability\": 8,\n    \"completeness\": 4,\n    \"determinism\": 6\n  },\n  \"improved_requirement\": \"As a guest, I want to search for available hotels by specifying a destination city, a check-in date, and a check-out date. The system must validate that the check-out date is strictly after the check-in date. If the check-out date is on or before the check-in date, the system must reject the request and display an error message.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"Reject check-out dates on or before check-in.\",\n      \"proposed\": \"The system must reject search requests where the check-out date is less than or equal to the check-in date and provide a clear validation error to the user.\",\n      \"reason\": \"Clarifies that the system must provide feedback to the user, not just silently reject the request.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System accepts search requests with valid city and date range.\",\n    \"System rejects search requests where check-out date equals check-in date.\",\n    \"System rejects search requests where check-out date is before check-in date.\",\n    \"System displays an error message upon invalid date selection.\"\n  ],\n  \"assumptions\": [\n    \"The system has a pre-existing database of hotels mapped to cities.\",\n    \"The search is performed for a single room by default.\",\n    \"The system uses the server's current date as the baseline for validation.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic search functionality and date validation logic.\",\n    \"Not covered: UI/UX design, error message content, search result sorting/filtering, and performance requirements.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful hotel search with valid dates\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Hotels exist in the specified city.\",\n      \"data\": \"City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-05'\",\n      \"steps\": [\"Enter city\", \"Select check-in date\", \"Select check-out date\", \"Submit search\"],\n      \"expected\": \"System displays a list of available hotels.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject search when check-out equals check-in\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"None\",\n      \"data\": \"City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-01'\",\n      \"steps\": [\"Enter city\", \"Select check-in date\", \"Select check-out date\", \"Submit search\"],\n      \"expected\": \"System rejects request and displays error message.\"\n    },\n    {\n      \"id\": \"TC-003\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject search when check-out is before check-in\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"None\",\n      \"data\": \"City: 'Hanoi', Check-in: '2023-12-05', Check-out: '2023-12-01'\",\n      \"steps\": [\"Enter city\", \"Select check-in date\", \"Select check-out date\", \"Submit search\"],\n      \"expected\": \"System rejects request and displays error message.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Hotel Search\\n  As a guest\\n  I want to search for hotels by city and dates\\n  So that I can find accommodation\\n\\n  Scenario: Successful search with valid dates\\n    Given I am on the hotel search page\\n    When I search for hotels in \\\"Hanoi\\\" from \\\"2023-12-01\\\" to \\\"2023-12-05\\\"\\n    Then I should see a list of available hotels\\n\\n  Scenario Outline: Invalid date range\\n    Given I am on the hotel search page\\n    When I search for hotels in \\\"Hanoi\\\" from \\\"<check_in>\\\" to \\\"<check_out>\\\"\\n    Then I should see an error message indicating invalid dates\\n\\n    Examples:\\n      | check_in   | check_out  |\\n      | 2023-12-01 | 2023-12-01 |\\n      | 2023-12-05 | 2023-12-01 |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3se4sDnReJact+S+azmKaBzG7WnZNjUJRkdVG47JZ3x8YG/7ywleWSpi/vxs0EmEMJ54mKwjU6dUIS7ONVeBsily0J11qmz4/XndwTiY6BX57pwK2U5kZ+4i+Hm2F29eVF+OLH+T3mzgixevvgfaZ9bngAy+ww6apCYaheGNlBcnmHKFmJwM4aRXQr+u2y4i/SH4iuoY2d7ruEHbsxZ0HCis/4LirAnRUn+I7X82Xqz"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1141,
+      "candidatesTokenCount": 1488,
+      "totalTokenCount": 2629,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1141
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "jXMta76rHry14t4P_dGb-Ao"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "search hotels",
+        "explanation": "The requirement does not specify what criteria define a successful search or what information should be returned (e.g., price, availability, hotel name).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Developers may implement incomplete search results, leading to poor user experience.",
+        "question": "What specific hotel attributes must be returned in the search results?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "dates",
+        "explanation": "The format of the dates (e.g., DD/MM/YYYY vs YYYY-MM-DD) and the timezone context are not specified.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Potential integration issues between frontend input and backend processing.",
+        "question": "What is the required date format and timezone for the search request?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 7,
+      "measurability": 8,
+      "completeness": 4,
+      "determinism": 6
+    },
+    "improved_requirement": "As a guest, I want to search for available hotels by specifying a destination city, a check-in date, and a check-out date. The system must validate that the check-out date is strictly after the check-in date. If the check-out date is on or before the check-in date, the system must reject the request and display an error message.",
+    "acceptance_criteria": [
+      "System accepts search requests with valid city and date range.",
+      "System rejects search requests where check-out date equals check-in date.",
+      "System rejects search requests where check-out date is before check-in date.",
+      "System displays an error message upon invalid date selection."
+    ],
+    "assumptions": [
+      "The system has a pre-existing database of hotels mapped to cities.",
+      "The search is performed for a single room by default.",
+      "The system uses the server's current date as the baseline for validation."
+    ],
+    "gherkin_feature": "Feature: Hotel Search\n  As a guest\n  I want to search for hotels by city and dates\n  So that I can find accommodation\n\n  Scenario: Successful search with valid dates\n    Given I am on the hotel search page\n    When I search for hotels in \"Hanoi\" from \"2023-12-01\" to \"2023-12-05\"\n    Then I should see a list of available hotels\n\n  Scenario Outline: Invalid date range\n    Given I am on the hotel search page\n    When I search for hotels in \"Hanoi\" from \"<check_in>\" to \"<check_out>\"\n    Then I should see an error message indicating invalid dates\n\n    Examples:\n      | check_in   | check_out  |\n      | 2023-12-01 | 2023-12-01 |\n      | 2023-12-05 | 2023-12-01 |",
+    "summary": "The requirement defines a basic hotel search functionality for guests, including a validation rule for check-in and check-out dates. The scope is limited and lacks details regarding search result display, error handling, and date format standards.",
+    "coverage_notes": [
+      "Covered: Basic search functionality and date validation logic.",
+      "Not covered: UI/UX design, error message content, search result sorting/filtering, and performance requirements."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "Reject check-out dates on or before check-in.",
+        "proposed": "The system must reject search requests where the check-out date is less than or equal to the check-in date and provide a clear validation error to the user.",
+        "reason": "Clarifies that the system must provide feedback to the user, not just silently reject the request.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful hotel search with valid dates",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Hotels exist in the specified city.",
+        "data": "City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-05'",
+        "steps": [
+          "Enter city",
+          "Select check-in date",
+          "Select check-out date",
+          "Submit search"
+        ],
+        "expected": "System displays a list of available hotels."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Reject search when check-out equals check-in",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "None",
+        "data": "City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-01'",
+        "steps": [
+          "Enter city",
+          "Select check-in date",
+          "Select check-out date",
+          "Submit search"
+        ],
+        "expected": "System rejects request and displays error message."
+      },
+      {
+        "id": "TC-003",
+        "requirement_id": "REQ-001",
+        "title": "Reject search when check-out is before check-in",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "None",
+        "data": "City: 'Hanoi', Check-in: '2023-12-05', Check-out: '2023-12-01'",
+        "steps": [
+          "Enter city",
+          "Select check-in date",
+          "Select check-out date",
+          "Submit search"
+        ],
+        "expected": "System rejects request and displays error message."
+      }
+    ],
+    "testability_score": 63
+  },
+  "durationMs": 22225
+}

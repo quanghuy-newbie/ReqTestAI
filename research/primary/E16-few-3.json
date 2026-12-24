@@ -1,0 +1,120 @@
+{
+  "id": "E16",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:25:58.761Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:26:15.512Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a direct logical contradiction regarding the cancellation of paid orders, making it impossible to implement or test.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"All such cancellations must succeed. Paid orders can never be cancelled.\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement states that paid orders must be cancellable before dispatch, but immediately contradicts this by stating paid orders can never be cancelled.\",\n      \"severity\": \"high\",\n      \"impact\": \"The system behavior is undefined; developers cannot implement the cancellation logic.\",\n      \"question\": \"Are paid orders allowed to be cancelled before dispatch or not?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a customer, I want to cancel my paid order before it is dispatched so that I can receive a refund. The system must allow cancellation of paid orders only if the order status is 'Pending' or 'Processing' and has not yet reached the 'Dispatched' state.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"All such cancellations must succeed. Paid orders can never be cancelled.\",\n      \"proposed\": \"Paid orders may be cancelled provided the order status is not 'Dispatched'.\",\n      \"reason\": \"Resolves the logical contradiction and defines the business rule for cancellation eligibility.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System allows cancellation for paid orders with status 'Pending'.\",\n    \"System prevents cancellation for paid orders with status 'Dispatched'.\",\n    \"System confirms successful cancellation request for eligible orders.\"\n  ],\n  \"assumptions\": [\n    \"The term 'dispatch' refers to a specific order status in the system.\",\n    \"There is a mechanism to handle refunds for cancelled paid orders.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Conflict prevents full coverage. Test cases are drafted based on the assumption that cancellation is permitted before dispatch.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify successful cancellation of paid order before dispatch\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order is paid and status is 'Pending'.\",\n      \"data\": \"Order ID: ORD-123\",\n      \"steps\": [\n        \"Navigate to order details\",\n        \"Click 'Cancel Order'\",\n        \"Confirm cancellation\"\n      ],\n      \"expected\": \"Order status updates to 'Cancelled' and refund process is initiated.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify rejection of cancellation for dispatched order\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order is paid and status is 'Dispatched'.\",\n      \"data\": \"Order ID: ORD-456\",\n      \"steps\": [\n        \"Navigate to order details\",\n        \"Attempt to click 'Cancel Order'\"\n      ],\n      \"expected\": \"Cancel button is disabled or error message 'Cannot cancel dispatched order' is displayed.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Order Cancellation\\n  As a customer\\n  I want to cancel my paid order before dispatch\\n  So that I can manage my purchases\\n\\n  @review_required\\n  Scenario: Successful cancellation of paid order\\n    Given a paid order with status \\\"Pending\\\"\\n    When I request to cancel the order\\n    Then the order should be marked as \\\"Cancelled\\\"\\n\\n  @review_required\\n  Scenario: Prevent cancellation of dispatched order\\n    Given a paid order with status \\\"Dispatched\\\"\\n    When I attempt to cancel the order\\n    Then the system should deny the request\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vOArpjsfIQUPVCccbJ1n+nztMPcP+FbvYC6zsrfHmxzCfFZ/SWf9K0rytapPpxXrToLDpGnHXVliVM2jOhAz7i1P4uZ7TEnZXvnGlnigd388Mfe2sNmFuafDmjGF154a5zDHVHeXmnKGhR4fZcZ/vYg8VYqEWwzrhChUrt4THQBoG5ibqm6JACJh8ArRtmJ13XphPnP4HzAGxNTVidjPc9x+26PIGDvRHzPPGQo03r"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1219,
+      "candidatesTokenCount": 963,
+      "totalTokenCount": 2182,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1219
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "1nEta-esMbyY4t4PmJGP2Qw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "All such cancellations must succeed. Paid orders can never be cancelled.",
+        "explanation": "The requirement states that paid orders must be cancellable before dispatch, but immediately contradicts this by stating paid orders can never be cancelled.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "The system behavior is undefined; developers cannot implement the cancellation logic.",
+        "question": "Are paid orders allowed to be cancelled before dispatch or not?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a customer, I want to cancel my paid order before it is dispatched so that I can receive a refund. The system must allow cancellation of paid orders only if the order status is 'Pending' or 'Processing' and has not yet reached the 'Dispatched' state.",
+    "acceptance_criteria": [
+      "System allows cancellation for paid orders with status 'Pending'.",
+      "System prevents cancellation for paid orders with status 'Dispatched'.",
+      "System confirms successful cancellation request for eligible orders."
+    ],
+    "assumptions": [
+      "The term 'dispatch' refers to a specific order status in the system.",
+      "There is a mechanism to handle refunds for cancelled paid orders."
+    ],
+    "gherkin_feature": "Feature: Order Cancellation\n  As a customer\n  I want to cancel my paid order before dispatch\n  So that I can manage my purchases\n\n  @review_required\n  Scenario: Successful cancellation of paid order\n    Given a paid order with status \"Pending\"\n    When I request to cancel the order\n    Then the order should be marked as \"Cancelled\"\n\n  @review_required\n  Scenario: Prevent cancellation of dispatched order\n    Given a paid order with status \"Dispatched\"\n    When I attempt to cancel the order\n    Then the system should deny the request",
+    "summary": "The requirement contains a direct logical contradiction regarding the cancellation of paid orders, making it impossible to implement or test.",
+    "coverage_notes": [
+      "REQ-001: Conflict prevents full coverage. Test cases are drafted based on the assumption that cancellation is permitted before dispatch."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "All such cancellations must succeed. Paid orders can never be cancelled.",
+        "proposed": "Paid orders may be cancelled provided the order status is not 'Dispatched'.",
+        "reason": "Resolves the logical contradiction and defines the business rule for cancellation eligibility.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify successful cancellation of paid order before dispatch",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Order is paid and status is 'Pending'.",
+        "data": "Order ID: ORD-123",
+        "steps": [
+          "Navigate to order details",
+          "Click 'Cancel Order'",
+          "Confirm cancellation"
+        ],
+        "expected": "Order status updates to 'Cancelled' and refund process is initiated."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify rejection of cancellation for dispatched order",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Order is paid and status is 'Dispatched'.",
+        "data": "Order ID: ORD-456",
+        "steps": [
+          "Navigate to order details",
+          "Attempt to click 'Cancel Order'"
+        ],
+        "expected": "Cancel button is disabled or error message 'Cannot cancel dispatched order' is displayed."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 19863
+}

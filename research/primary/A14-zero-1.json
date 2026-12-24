@@ -1,0 +1,50 @@
+{
+  "id": "A14",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:40:39.972Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:40:44.733Z",
+      "reason": "TimeoutError"
+    },
+    {
+      "date": "2026-12-24T19:42:47.756Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a critical logical contradiction regarding data deletion and profile retention. It mandates immediate erasure of all data upon confirmation while simultaneously requiring the profile to be kept for 30 days, creating an ambiguity regarding what constitutes 'data' versus 'profile'.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement demands immediate data erasure but also mandates profile retention for 30 days. It is unclear if 'profile' is excluded from 'all my data' or if the system must perform a partial deletion.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the deletion logic without knowing which fields are 'data' and which are 'profile'.\",\n      \"question\": \"Does 'all my data' include the profile information, or is the profile data exempted from the immediate deletion policy?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"delete my account\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the state of the account during the 30-day retention period (e.g., is it 'suspended', 'deactivated', or 'hidden'?).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent user experience and potential security/privacy compliance risks.\",\n      \"question\": \"What is the status of the account during the 30-day retention period?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 5,\n    \"completeness\": 3,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a user, I want to request account deletion. Upon confirmation, the system shall immediately deactivate the account and restrict access. Personal data (excluding core profile identifiers required for the 30-day recovery window) shall be purged. After 30 days of inactivity, the profile and all remaining associated data shall be permanently and irrecoverably deleted.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"proposed\": \"deactivate the account immediately and permanently delete all associated data after a 30-day retention period.\",\n      \"reason\": \"Resolves the logical conflict between immediate deletion and 30-day retention.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"User can trigger account deletion via a confirmation dialog.\",\n    \"Account access is revoked immediately upon confirmation.\",\n    \"System retains profile data for a period of 30 days.\",\n    \"System permanently deletes all data after the 30-day period expires.\"\n  ],\n  \"assumptions\": [\n    \"The 'profile' is considered a subset of 'all data'.\",\n    \"The 30-day period is for user recovery or legal compliance.\",\n    \"No automated notification or email is required as part of this story.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional requirement for deletion triggered: Covered.\",\n    \"Immediate erasure vs 30-day retention: Conflict identified and flagged.\",\n    \"Account state during retention: Not covered (requires clarification).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify immediate account deactivation\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Valid user credentials.\",\n      \"steps\": [\n        \"Navigate to account settings.\",\n        \"Select delete account.\",\n        \"Confirm deletion.\",\n        \"Attempt to log in again.\"\n      ],\n      \"expected\": \"Login is denied; account is deactivated.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify data persistence during 30-day window\",\n      \"category\": \"boundary\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Account was deleted 15 days ago.\",\n      \"data\": \"Database record for user profile.\",\n      \"steps\": [\n        \"Query database for user profile record.\"\n      ],\n      \"expected\": \"Profile record exists in the database.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Account Deletion\\n  Scenario: User requests account deletion\\n    Given I am a logged in user\\n    When I confirm the account deletion\\n    Then my account should be deactivated immediately\\n    And my profile data should be retained for 30 days\\n    @review_required\\n    And all other personal data should be purged immediately\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3shNsXgpCCUgKLDPK/6h+2LY4RNFFxFxDtBn9WZFScxY4hpNyrdL5R5sko9h1i3VrVrUY8VGjHytgeHZiPTLIWx3yCNoAEcknDU+jK9Og/erRyn0TO6WQ5o3yh5t298B7KXt3rJZDmUkIYdr9IDlVhKE8ewVnVx+hKwjy6EKLCTHcdDBDnCu4cXdy7vbjM01aUX7V51AEsxQPvbqigybrYURsHxrVFaF708zh5v7M0="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1143,
+      "candidatesTokenCount": 1147,
+      "totalTokenCount": 2290,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1143
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "t3Uta-2XCvy34t4Prpvf0Ao"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 131676
+}

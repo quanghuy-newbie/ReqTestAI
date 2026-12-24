@@ -1,0 +1,107 @@
+{
+  "id": "E11",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:32:27.757Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:32:40.921Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks measurable performance criteria, making it impossible to verify through testing.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"quickly\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'quickly' is subjective and lacks a defined performance metric (e.g., Time to Interactive, Largest Contentful Paint).\",\n      \"severity\": \"high\",\n      \"impact\": \"QA cannot determine if the requirement is met, leading to potential disputes during UAT.\",\n      \"question\": \"What is the specific maximum load time threshold in milliseconds for mobile devices under standard network conditions?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a buyer, I want the checkout page to load within 2 seconds on mobile devices over a 4G network, measured from the initial request to the page becoming fully interactive.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want checkout to load quickly on mobile.\",\n      \"proposed\": \"As a buyer, I want the checkout page to load within 2 seconds on mobile devices over a 4G network, measured from the initial request to the page becoming fully interactive.\",\n      \"reason\": \"Provides a measurable performance target and defines the environment/context for testing.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"The checkout page must reach a 'fully interactive' state within 2 seconds.\",\n    \"Testing must be performed on a standard mobile device emulator or physical device.\",\n    \"Network conditions must be throttled to 4G speeds during performance testing.\"\n  ],\n  \"assumptions\": [\n    \"The client has a defined performance budget for mobile web applications.\",\n    \"The checkout page content is static enough to allow for a 2-second load time.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by performance test case TC-001.\",\n    \"No other functional requirements provided in the input.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify checkout page load time on mobile\",\n      \"category\": \"nonfunctional\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Device is connected to a 4G throttled network.\",\n      \"data\": \"URL: /checkout\",\n      \"steps\": [\n        \"Clear browser cache.\",\n        \"Navigate to the checkout page.\",\n        \"Measure time until the page is fully interactive.\"\n      ],\n      \"expected\": \"The page becomes fully interactive in 2 seconds or less.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Checkout Performance\\n  @review_required\\n  Scenario: Checkout page loads within performance budget\\n    Given the user is on a mobile device\\n    And the network is throttled to 4G\\n    When the user navigates to the checkout page\\n    Then the page should be fully interactive within 2 seconds\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3uHbqat9v7NsbZ34kem6UvgC9tHt19HSu7fTE/prv5eMOqz35fe8JUCUNzlGFbBMUEQaDpkRH/ZvOK6+bZqtSow9D4NUyqoKOlGUNNtu61xDC+mvUJtwAliqxKDmyKb+UyiRyqU8ApbFroNKEvKmTy1Z8HnCwns2AWYsc9bM51ruPrHA7bLdlH77nmUj57KOew/tbG84sYi3Ltt9wPBiAnYi7E5vTIU1eDhjAxl2zw="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1206,
+      "candidatesTokenCount": 775,
+      "totalTokenCount": 1981,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1206
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "WHMta8LGDIDfg8UP492l-Q8"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "quickly",
+        "explanation": "The term 'quickly' is subjective and lacks a defined performance metric (e.g., Time to Interactive, Largest Contentful Paint).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "QA cannot determine if the requirement is met, leading to potential disputes during UAT.",
+        "question": "What is the specific maximum load time threshold in milliseconds for mobile devices under standard network conditions?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a buyer, I want the checkout page to load within 2 seconds on mobile devices over a 4G network, measured from the initial request to the page becoming fully interactive.",
+    "acceptance_criteria": [
+      "The checkout page must reach a 'fully interactive' state within 2 seconds.",
+      "Testing must be performed on a standard mobile device emulator or physical device.",
+      "Network conditions must be throttled to 4G speeds during performance testing."
+    ],
+    "assumptions": [
+      "The client has a defined performance budget for mobile web applications.",
+      "The checkout page content is static enough to allow for a 2-second load time."
+    ],
+    "gherkin_feature": "Feature: Checkout Performance\n  @review_required\n  Scenario: Checkout page loads within performance budget\n    Given the user is on a mobile device\n    And the network is throttled to 4G\n    When the user navigates to the checkout page\n    Then the page should be fully interactive within 2 seconds",
+    "summary": "The requirement is highly ambiguous and lacks measurable performance criteria, making it impossible to verify through testing.",
+    "coverage_notes": [
+      "REQ-001: Covered by performance test case TC-001.",
+      "No other functional requirements provided in the input."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want checkout to load quickly on mobile.",
+        "proposed": "As a buyer, I want the checkout page to load within 2 seconds on mobile devices over a 4G network, measured from the initial request to the page becoming fully interactive.",
+        "reason": "Provides a measurable performance target and defines the environment/context for testing.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify checkout page load time on mobile",
+        "category": "nonfunctional",
+        "priority": "P1",
+        "preconditions": "Device is connected to a 4G throttled network.",
+        "data": "URL: /checkout",
+        "steps": [
+          "Clear browser cache.",
+          "Navigate to the checkout page.",
+          "Measure time until the page is fully interactive."
+        ],
+        "expected": "The page becomes fully interactive in 2 seconds or less."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 15798
+}

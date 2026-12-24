@@ -1,0 +1,130 @@
+{
+  "id": "A12",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:18:45.732Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:18:45.732Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified. It lacks definition of the session duration, the timing of the warning, the mechanism of the warning (UI/UX), and the behavior upon expiration.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"warning\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify how the warning is presented (e.g., modal, toast, redirect) or how long before expiration it should appear.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the UI/UX, and testers cannot verify the trigger point.\",\n      \"question\": \"What is the session timeout duration, and how many minutes/seconds before expiration should the warning appear?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"session\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of the session (e.g., inactivity timeout vs. absolute timeout) is not defined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Ambiguity in test coverage regarding what triggers the session expiry.\",\n      \"question\": \"Is the session based on inactivity or a fixed absolute time?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered user, I want to receive a visual warning notification [X] minutes before my session expires due to inactivity, so that I can choose to extend my session and avoid data loss. The system must provide an option to 'Extend Session' within the warning notification.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a user I want a warning before my session expires.\",\n      \"proposed\": \"As a registered user, I want to receive a visual warning notification [X] minutes before my session expires due to inactivity, allowing me to extend the session.\",\n      \"reason\": \"Adds necessary context regarding the trigger (inactivity) and the expected user action (extension).\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Warning notification appears [X] minutes before session timeout.\",\n    \"Warning contains an 'Extend Session' button.\",\n    \"Clicking 'Extend Session' resets the inactivity timer.\",\n    \"If no action is taken, the session expires and the user is redirected to the login page.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined inactivity timeout period.\",\n    \"The session management mechanism supports extending the session without requiring re-authentication.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for warning trigger, extension action, and expiration flow.\",\n    \"Missing: Specific timeout values and UI design specifications are currently placeholders.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify warning appears before session expiry\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Timeout = 30m, Warning = 5m before expiry.\",\n      \"steps\": [\n        \"Wait for 25 minutes of inactivity.\",\n        \"Observe UI.\"\n      ],\n      \"expected\": \"Warning notification is displayed to the user.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify session extension\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Warning notification is visible.\",\n      \"data\": \"N/A\",\n      \"steps\": [\n        \"Click 'Extend Session' button.\",\n        \"Wait for the original expiry time.\"\n      ],\n      \"expected\": \"Session remains active; user is not logged out.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Session Expiry Warning\\n\\n  @review_required\\n  Scenario Outline: User receives warning before session timeout\\n    Given the user is logged in\\n    When the user has been inactive for <inactive_time> minutes\\n    Then a warning notification should be displayed\\n\\n    Examples:\\n      | inactive_time |\\n      | 25            |\\n\\n  Scenario: User extends session\\n    Given a warning notification is displayed\\n    When the user clicks 'Extend Session'\\n    Then the session timer should be reset\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3tAakticWtzO9Xc8k6mWWZ8g5WZiNrRvNcDlTMkmTgweoNYeoeqXpYR28CJDVAt8ZXthBpmH7laZ/VigHmQ3Z+iu0s63MZC8KI3Rrc2llpHepgsvPbUDVHcmqJtQDk1ad+TG1XyvszWEhjkR7p83KhNoAWTbSNpd60wBQ6B/oI8u7O2ClGflhJKymcOlY77ARF3GKQM/WUEgmb4c+g5oUC2J1GKzZbwBjIGQBAJZx8="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 1096,
+      "totalTokenCount": 2224,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "FXAta6jwDeaj694PkJzDoQw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "warning",
+        "explanation": "The requirement does not specify how the warning is presented (e.g., modal, toast, redirect) or how long before expiration it should appear.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the UI/UX, and testers cannot verify the trigger point.",
+        "question": "What is the session timeout duration, and how many minutes/seconds before expiration should the warning appear?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "session",
+        "explanation": "The scope of the session (e.g., inactivity timeout vs. absolute timeout) is not defined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in test coverage regarding what triggers the session expiry.",
+        "question": "Is the session based on inactivity or a fixed absolute time?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered user, I want to receive a visual warning notification [X] minutes before my session expires due to inactivity, so that I can choose to extend my session and avoid data loss. The system must provide an option to 'Extend Session' within the warning notification.",
+    "acceptance_criteria": [
+      "Warning notification appears [X] minutes before session timeout.",
+      "Warning contains an 'Extend Session' button.",
+      "Clicking 'Extend Session' resets the inactivity timer.",
+      "If no action is taken, the session expires and the user is redirected to the login page."
+    ],
+    "assumptions": [
+      "The system has a defined inactivity timeout period.",
+      "The session management mechanism supports extending the session without requiring re-authentication."
+    ],
+    "gherkin_feature": "Feature: Session Expiry Warning\n\n  @review_required\n  Scenario Outline: User receives warning before session timeout\n    Given the user is logged in\n    When the user has been inactive for <inactive_time> minutes\n    Then a warning notification should be displayed\n\n    Examples:\n      | inactive_time |\n      | 25            |\n\n  Scenario: User extends session\n    Given a warning notification is displayed\n    When the user clicks 'Extend Session'\n    Then the session timer should be reset",
+    "summary": "The requirement is critically underspecified. It lacks definition of the session duration, the timing of the warning, the mechanism of the warning (UI/UX), and the behavior upon expiration.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for warning trigger, extension action, and expiration flow.",
+      "Missing: Specific timeout values and UI design specifications are currently placeholders."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a user I want a warning before my session expires.",
+        "proposed": "As a registered user, I want to receive a visual warning notification [X] minutes before my session expires due to inactivity, allowing me to extend the session.",
+        "reason": "Adds necessary context regarding the trigger (inactivity) and the expected user action (extension).",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify warning appears before session expiry",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in.",
+        "data": "Timeout = 30m, Warning = 5m before expiry.",
+        "steps": [
+          "Wait for 25 minutes of inactivity.",
+          "Observe UI."
+        ],
+        "expected": "Warning notification is displayed to the user."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify session extension",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Warning notification is visible.",
+        "data": "N/A",
+        "steps": [
+          "Click 'Extend Session' button.",
+          "Wait for the original expiry time."
+        ],
+        "expected": "Session remains active; user is not logged out."
+      }
+    ],
+    "testability_score": 13
+  },
+  "durationMs": 3520
+}

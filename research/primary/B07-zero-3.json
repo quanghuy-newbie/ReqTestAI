@@ -1,0 +1,116 @@
+{
+  "id": "B07",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:31:58.136Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:32:12.212Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement describes a basic rescheduling flow for a patient. It lacks details regarding system state, notification protocols, and potential concurrency issues.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"reschedule\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the original booking is locked during the rescheduling process, which could lead to race conditions.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential for double-booking or data inconsistency if two users attempt to book the same slot simultaneously.\",\n      \"question\": \"Should the original slot be released only after the new slot is successfully confirmed?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"Slot unavailable\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define the UI/UX behavior or the specific error message format for the 'Slot unavailable' state.\",\n      \"severity\": \"low\",\n      \"impact\": \"Inconsistent implementation across different UI components.\",\n      \"question\": \"Is there a specific error code or message template required for the 'Slot unavailable' notification?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 7,\n    \"measurability\": 8,\n    \"completeness\": 4,\n    \"determinism\": 6\n  },\n  \"improved_requirement\": \"As a patient, I want to reschedule my existing visit to a new time slot. If the selected new slot is already occupied, the system must retain the original booking and display a 'Slot unavailable' error message to the user. The system must ensure that the original booking remains active and unchanged until the new slot is successfully validated and reserved.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"If the new slot is occupied, keep the original booking and show Slot unavailable.\",\n      \"proposed\": \"If the new slot is occupied, the system shall maintain the original booking status and display a 'Slot unavailable' notification. The original booking must not be released or modified.\",\n      \"reason\": \"Clarifies that the original booking must remain active and defines the system's state clearly.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify that the original booking remains unchanged when a new slot is occupied.\",\n    \"Verify that the 'Slot unavailable' message is displayed upon selecting an occupied slot.\",\n    \"Verify that the user remains on the rescheduling screen after an unsuccessful attempt.\"\n  ],\n  \"assumptions\": [\n    \"The system has a unique identifier for each visit.\",\n    \"The system checks slot availability in real-time at the moment of the 'Confirm' action.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covers the core rescheduling logic.\",\n    \"Missing coverage: Concurrency handling (two users booking same slot), notification of successful rescheduling, and audit logging.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Attempt to reschedule to an occupied slot\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Patient has an existing booking. Target slot is already booked by another user.\",\n      \"data\": \"Target slot ID: 123 (Occupied)\",\n      \"steps\": [\n        \"Navigate to existing booking\",\n        \"Select new slot 123\",\n        \"Click Confirm\"\n      ],\n      \"expected\": \"System displays 'Slot unavailable' and original booking remains active.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Reschedule Visit\\n\\n  Scenario: Attempt to reschedule to an occupied slot\\n    Given a patient has an existing visit booking\\n    When the patient attempts to reschedule to an occupied slot\\n    Then the system should keep the original booking\\n    And the system should display 'Slot unavailable' error message\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3tU7QXiiv29lm6a/UUzRJ/kNcPVjMhkQwP+LN1k77hUO4s9PhDtHvFS2iLqOuCCrdYvV02H15nDiHQnXwV3RrKufqR4zn1sGIUFtcrRUy5yAM5yPBAcJ3stQu9uX9Y6JHH7xeAAwmyNOyiV4AzCbUnNCHQgkTwHh0khT8I5Kt4KnuqcdjMKfym7chTBhf4S6NY81bKOfYF+12VuOAkD00mj8FyRO9DxZItKsOwN+ClI"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1142,
+      "candidatesTokenCount": 935,
+      "totalTokenCount": 2077,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1142
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "O3Mta43xHb6ug8UPme6eyAI"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "reschedule",
+        "explanation": "The requirement does not specify if the original booking is locked during the rescheduling process, which could lead to race conditions.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for double-booking or data inconsistency if two users attempt to book the same slot simultaneously.",
+        "question": "Should the original slot be released only after the new slot is successfully confirmed?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "Slot unavailable",
+        "explanation": "The requirement does not define the UI/UX behavior or the specific error message format for the 'Slot unavailable' state.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent implementation across different UI components.",
+        "question": "Is there a specific error code or message template required for the 'Slot unavailable' notification?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 7,
+      "measurability": 8,
+      "completeness": 4,
+      "determinism": 6
+    },
+    "improved_requirement": "As a patient, I want to reschedule my existing visit to a new time slot. If the selected new slot is already occupied, the system must retain the original booking and display a 'Slot unavailable' error message to the user. The system must ensure that the original booking remains active and unchanged until the new slot is successfully validated and reserved.",
+    "acceptance_criteria": [
+      "Verify that the original booking remains unchanged when a new slot is occupied.",
+      "Verify that the 'Slot unavailable' message is displayed upon selecting an occupied slot.",
+      "Verify that the user remains on the rescheduling screen after an unsuccessful attempt."
+    ],
+    "assumptions": [
+      "The system has a unique identifier for each visit.",
+      "The system checks slot availability in real-time at the moment of the 'Confirm' action."
+    ],
+    "gherkin_feature": "Feature: Reschedule Visit\n\n  Scenario: Attempt to reschedule to an occupied slot\n    Given a patient has an existing visit booking\n    When the patient attempts to reschedule to an occupied slot\n    Then the system should keep the original booking\n    And the system should display 'Slot unavailable' error message",
+    "summary": "The requirement describes a basic rescheduling flow for a patient. It lacks details regarding system state, notification protocols, and potential concurrency issues.",
+    "coverage_notes": [
+      "REQ-001 covers the core rescheduling logic.",
+      "Missing coverage: Concurrency handling (two users booking same slot), notification of successful rescheduling, and audit logging."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "If the new slot is occupied, keep the original booking and show Slot unavailable.",
+        "proposed": "If the new slot is occupied, the system shall maintain the original booking status and display a 'Slot unavailable' notification. The original booking must not be released or modified.",
+        "reason": "Clarifies that the original booking must remain active and defines the system's state clearly.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Attempt to reschedule to an occupied slot",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Patient has an existing booking. Target slot is already booked by another user.",
+        "data": "Target slot ID: 123 (Occupied)",
+        "steps": [
+          "Navigate to existing booking",
+          "Select new slot 123",
+          "Click Confirm"
+        ],
+        "expected": "System displays 'Slot unavailable' and original booking remains active."
+      }
+    ],
+    "testability_score": 63
+  },
+  "durationMs": 68666
+}

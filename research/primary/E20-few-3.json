@@ -1,0 +1,54 @@
+{
+  "id": "E20",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:20:06.774Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:20:06.774Z",
+      "status": 429,
+      "reason": "RESOURCE_EXHAUSTED",
+      "quota": [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+      ]
+    },
+    {
+      "date": "2026-12-24T19:21:11.889Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is a single user story regarding the filtering of unavailable items in a shopping interface. It lacks technical definitions for 'unavailable' and the scope of the 'In stock only' toggle.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"unavailable\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'unavailable' is not defined. Does it mean zero stock, discontinued, or items restricted by region/user status?\",\n      \"severity\": \"medium\",\n      \"impact\": \"Developers may implement logic based on stock count while business expects logic based on availability status flags.\",\n      \"question\": \"What is the precise technical definition of an 'unavailable' item?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"hidden\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the filter applies to search results, category pages, or the cart, nor if it persists across sessions.\",\n      \"severity\": \"low\",\n      \"impact\": \"Inconsistent user experience across different parts of the application.\",\n      \"question\": \"Does this filter apply globally to all product listing pages and search results?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 5,\n    \"completeness\": 3,\n    \"determinism\": 4\n  },\n  \"improved_requirement\": \"As a shopper, I want to filter out products with zero inventory from search results and category pages when the 'In stock only' toggle is enabled, so that I only see items available for immediate purchase.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want unavailable items hidden when I turn on In stock only.\",\n      \"proposed\": \"As a shopper, I want to filter out products with zero inventory from search results and category pages when the 'In stock only' toggle is enabled.\",\n      \"reason\": \"Clarifies the definition of 'unavailable' as 'zero inventory' and specifies the scope of the filter.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify that items with stock quantity > 0 remain visible when 'In stock only' is enabled.\",\n    \"Verify that items with stock quantity = 0 are hidden when 'In stock only' is enabled.\",\n    \"Verify that all items are visible when 'In stock only' is disabled.\",\n    \"Verify that the toggle state is reflected in the URL or session state.\"\n  ],\n  \"assumptions\": [\n    \"Inventory data is updated in real-time.\",\n    \"The 'In stock only' toggle is a client-side filter that triggers a re-fetch or re-render of the product list.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic filtering logic for stock status.\",\n    \"Missing: Performance impact on large catalogs, behavior for items with 'pre-order' status, and persistence of the toggle state.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify hiding of out-of-stock items\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on a category page with mixed stock items.\",\n      \"data\": \"Toggle: 'In stock only' = ON\",\n      \"steps\": [\n        \"Navigate to category page\",\n        \"Enable 'In stock only' toggle\",\n        \"Observe product list\"\n      ],\n      \"expected\": \"Only items with stock > 0 are displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify visibility of all items when toggle is off\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on a category page with mixed stock items.\",\n      \"data\": \"Toggle: 'In stock only' = OFF\",\n      \"steps\": [\n        \"Navigate to category page\",\n        \"Ensure 'In stock only' toggle is disabled\",\n        \"Observe product list\"\n      ],\n      \"expected\": \"All items are displayed regardless of stock status.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: In stock filtering\\n\\n  Scenario: Hide unavailable items\\n    Given I am on the product listing page\\n    And there are items with zero stock\\n    When I enable the 'In stock only' toggle\\n    Then I should not see any items with zero stock\\n\\n  Scenario: Show all items\\n    Given I am on the product listing page\\n    And the 'In stock only' toggle is disabled\\n    Then I should see all items regardless of their stock status\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uHIeENfatR2JrwOsy43FY1pPLmPeuWOybwq2PRlHBO6RNb6f84qh/V01fcqGJDOql8ZveajmOJrFuPIgXyqfNR6CBeyfUpKawCVGr5t6muHt+XjzjJex3JwEMNcJ+uE+nhhy+jLRzMDMcKz7hK++iHFvwxpstLKmZLS879dt33OUPpqyn/q2VrH1aaiiYdy+EZXccQjcNCpBGrQOLEXhdYSMmW5OAzg8GFFiyHjYXJ"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1210,
+      "candidatesTokenCount": 1146,
+      "totalTokenCount": 2356,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1210
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "p3Ata8auEryY4t4PmJGP2Qw"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 68639
+}

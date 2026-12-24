@@ -1,0 +1,133 @@
+{
+  "id": "E19",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:40:27.612Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:40:28.330Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'allowed period', the mechanism for address validation, and the state constraints for when an address change is permitted.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"allowed period\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The time window during which a customer can change their address is not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement validation logic or test the boundary conditions for address updates.\",\n      \"question\": \"What is the specific time window (e.g., before order processing, within 1 hour of placement)?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"change\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the address change is restricted by order status (e.g., 'Shipped' vs 'Pending').\",\n      \"severity\": \"high\",\n      \"impact\": \"Risk of allowing address changes for orders already in transit.\",\n      \"question\": \"Which order statuses allow an address change?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a customer, I want to update the delivery address of my order before the order status changes to 'Processing', so that my package is delivered to the correct location.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to change my delivery address within the allowed period.\",\n      \"proposed\": \"As a customer, I want to update the delivery address of my order provided the order status is 'Pending' and the order has not yet been handed over to the courier.\",\n      \"reason\": \"Defines the business constraint (order status) to ensure the system behaves deterministically.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify that the 'Change Address' option is visible only for orders with 'Pending' status.\",\n    \"Verify that the system prevents address updates once the order status is 'Processing' or 'Shipped'.\",\n    \"Verify that the user receives a confirmation message after a successful address update.\",\n    \"Verify that the updated address is correctly reflected in the order details.\"\n  ],\n  \"assumptions\": [\n    \"The system has an order status workflow.\",\n    \"Address validation (e.g., postal code check) is handled by a separate service.\",\n    \"The customer is authenticated.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Missing: Business rules for address validation logic (e.g., restricted regions).\",\n    \"Missing: Notification requirements for the warehouse team upon address change.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Change address for Pending order\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Pending'\",\n      \"data\": \"New valid address\",\n      \"steps\": [\"Navigate to Order Details\", \"Click 'Change Address'\", \"Enter new address\", \"Submit\"],\n      \"expected\": \"Address is updated successfully and confirmation is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Prevent address change for Shipped order\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Shipped'\",\n      \"data\": \"New valid address\",\n      \"steps\": [\"Navigate to Order Details\"],\n      \"expected\": \"'Change Address' button is hidden or disabled.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Update Delivery Address\\n\\n  @review_required\\n  Scenario Outline: Customer updates address for pending order\\n    Given a customer has an order with status <status>\\n    When the customer attempts to change the delivery address\\n    Then the system should <result> the update\\n\\n    Examples:\\n      | status    | result    |\\n      | Pending   | allow     |\\n      | Shipped   | prevent   |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3tO9pVzsbbggFjyP5qRmGoKvA9yyZQyC6zMPF145ScLDdMoNRJrKioRIWiPNNji9GnE0tKuUGOSt8oOTYmoSNYD0kPs7iqlq5OZIFv7vkbXyP4RNtD/bzC0bz7MqHQfQdSkWAkWEAOQE9+EWc5gJmUUDw3YfaVka42oCAEx+qZV9nNdYuVOF+JITGa9NtjuwHo5YtqZhzaMuUILticbhVy5loq4ugvI+2+pre/AZwSH"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1209,
+      "candidatesTokenCount": 1052,
+      "totalTokenCount": 2261,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1209
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "K3Uta5LcJZ70694PksTfwA4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "allowed period",
+        "explanation": "The time window during which a customer can change their address is not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement validation logic or test the boundary conditions for address updates.",
+        "question": "What is the specific time window (e.g., before order processing, within 1 hour of placement)?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "change",
+        "explanation": "The requirement does not specify if the address change is restricted by order status (e.g., 'Shipped' vs 'Pending').",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Risk of allowing address changes for orders already in transit.",
+        "question": "Which order statuses allow an address change?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a customer, I want to update the delivery address of my order before the order status changes to 'Processing', so that my package is delivered to the correct location.",
+    "acceptance_criteria": [
+      "Verify that the 'Change Address' option is visible only for orders with 'Pending' status.",
+      "Verify that the system prevents address updates once the order status is 'Processing' or 'Shipped'.",
+      "Verify that the user receives a confirmation message after a successful address update.",
+      "Verify that the updated address is correctly reflected in the order details."
+    ],
+    "assumptions": [
+      "The system has an order status workflow.",
+      "Address validation (e.g., postal code check) is handled by a separate service.",
+      "The customer is authenticated."
+    ],
+    "gherkin_feature": "Feature: Update Delivery Address\n\n  @review_required\n  Scenario Outline: Customer updates address for pending order\n    Given a customer has an order with status <status>\n    When the customer attempts to change the delivery address\n    Then the system should <result> the update\n\n    Examples:\n      | status    | result    |\n      | Pending   | allow     |\n      | Shipped   | prevent   |",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'allowed period', the mechanism for address validation, and the state constraints for when an address change is permitted.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Missing: Business rules for address validation logic (e.g., restricted regions).",
+      "Missing: Notification requirements for the warehouse team upon address change."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to change my delivery address within the allowed period.",
+        "proposed": "As a customer, I want to update the delivery address of my order provided the order status is 'Pending' and the order has not yet been handed over to the courier.",
+        "reason": "Defines the business constraint (order status) to ensure the system behaves deterministically.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Change address for Pending order",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Order status is 'Pending'",
+        "data": "New valid address",
+        "steps": [
+          "Navigate to Order Details",
+          "Click 'Change Address'",
+          "Enter new address",
+          "Submit"
+        ],
+        "expected": "Address is updated successfully and confirmation is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Prevent address change for Shipped order",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Order status is 'Shipped'",
+        "data": "New valid address",
+        "steps": [
+          "Navigate to Order Details"
+        ],
+        "expected": "'Change Address' button is hidden or disabled."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 3609
+}

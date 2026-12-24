@@ -1,0 +1,133 @@
+{
+  "id": "E12",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:41:48.996Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:42:06.730Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified, lacking definitions for 'qualifying orders', point conversion rates, and the lifecycle of points.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"qualifying orders\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'qualifying' is undefined. It is unclear if this refers to order value, product category, or payment method.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define test data or verify if points are awarded correctly.\",\n      \"question\": \"What are the specific criteria that define a 'qualifying order'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"earn points\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The conversion rate (e.g., 1 point per $1) and the point calculation logic (rounding rules) are missing.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to verify the accuracy of the points balance.\",\n      \"question\": \"What is the conversion rate and rounding policy for points?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered customer, I want to earn loyalty points for every completed order that meets the minimum purchase threshold of $10, at a rate of 1 point per $1 spent, excluding taxes and shipping fees, so that I can redeem them for future discounts.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to earn points for qualifying orders.\",\n      \"proposed\": \"As a registered customer, I want to earn 1 point for every $1 spent on completed orders exceeding a $10 subtotal, excluding taxes and shipping.\",\n      \"reason\": \"Provides specific business rules for eligibility, calculation, and exclusions.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Points are awarded only for orders with status 'Completed'.\",\n    \"Orders with subtotal < $10 earn 0 points.\",\n    \"Points are calculated based on subtotal excluding tax and shipping.\",\n    \"Points are credited to the customer account immediately upon order completion.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a customer profile linked to order history.\",\n    \"Order status 'Completed' is the trigger for point calculation.\",\n    \"Points are non-fractional (integers).\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for eligibility, calculation, and status triggers.\",\n    \"Missing: Rules for order cancellation/refunds (how to handle points), point expiration, and maximum point limits.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify points awarded for qualifying order\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Customer is logged in, order subtotal is $50.\",\n      \"data\": \"Order subtotal: $50, Tax: $5, Shipping: $0\",\n      \"steps\": [\n        \"Place order\",\n        \"Change order status to 'Completed'\",\n        \"Check customer point balance\"\n      ],\n      \"expected\": \"Customer balance increases by 50 points.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify no points for non-qualifying order\",\n      \"category\": \"boundary\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Customer is logged in.\",\n      \"data\": \"Order subtotal: $9\",\n      \"steps\": [\n        \"Place order\",\n        \"Change order status to 'Completed'\",\n        \"Check customer point balance\"\n      ],\n      \"expected\": \"Customer balance remains unchanged (0 points).\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Loyalty Points Earn\\n\\n  @review_required\\n  Scenario Outline: Earn points based on order subtotal\\n    Given a customer has an order with subtotal <subtotal>\\n    When the order status is set to 'Completed'\\n    Then the customer should earn <points> points\\n\\n    Examples:\\n      | subtotal | points | note |\\n      | 10       | 10     | Min threshold |\\n      | 50       | 50     | Standard order |\\n      | 9        | 0      | Below threshold |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vlROw80TcJpvjz6oNeipDXwD2Zt3f9Ro8jrQ1hoUKyn88fqG3eBrlI1u8P335VnWEmK1E+z8vrQG8VALP2jYvAAUEDrsCJXHDzxdSBu1x8uoNmgSjFVZtJ9X6M9ReCTNPvqHKBFUtOI2B+u4LiXWREEaEnWlkeMGnkh57qyX/0rnDWUKPGKsmsgnltWT8OPSmt3kH4jAku6KjphDFE/eD97tCLGWhpFVT40Kvv6X4="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 1125,
+      "totalTokenCount": 2253,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "jnUta56AAcbP4t4P3oSB8Q8"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "qualifying orders",
+        "explanation": "The term 'qualifying' is undefined. It is unclear if this refers to order value, product category, or payment method.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define test data or verify if points are awarded correctly.",
+        "question": "What are the specific criteria that define a 'qualifying order'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "earn points",
+        "explanation": "The conversion rate (e.g., 1 point per $1) and the point calculation logic (rounding rules) are missing.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to verify the accuracy of the points balance.",
+        "question": "What is the conversion rate and rounding policy for points?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered customer, I want to earn loyalty points for every completed order that meets the minimum purchase threshold of $10, at a rate of 1 point per $1 spent, excluding taxes and shipping fees, so that I can redeem them for future discounts.",
+    "acceptance_criteria": [
+      "Points are awarded only for orders with status 'Completed'.",
+      "Orders with subtotal < $10 earn 0 points.",
+      "Points are calculated based on subtotal excluding tax and shipping.",
+      "Points are credited to the customer account immediately upon order completion."
+    ],
+    "assumptions": [
+      "The system maintains a customer profile linked to order history.",
+      "Order status 'Completed' is the trigger for point calculation.",
+      "Points are non-fractional (integers)."
+    ],
+    "gherkin_feature": "Feature: Loyalty Points Earn\n\n  @review_required\n  Scenario Outline: Earn points based on order subtotal\n    Given a customer has an order with subtotal <subtotal>\n    When the order status is set to 'Completed'\n    Then the customer should earn <points> points\n\n    Examples:\n      | subtotal | points | note |\n      | 10       | 10     | Min threshold |\n      | 50       | 50     | Standard order |\n      | 9        | 0      | Below threshold |",
+    "summary": "The requirement is critically underspecified, lacking definitions for 'qualifying orders', point conversion rates, and the lifecycle of points.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for eligibility, calculation, and status triggers.",
+      "Missing: Rules for order cancellation/refunds (how to handle points), point expiration, and maximum point limits."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to earn points for qualifying orders.",
+        "proposed": "As a registered customer, I want to earn 1 point for every $1 spent on completed orders exceeding a $10 subtotal, excluding taxes and shipping.",
+        "reason": "Provides specific business rules for eligibility, calculation, and exclusions.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify points awarded for qualifying order",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Customer is logged in, order subtotal is $50.",
+        "data": "Order subtotal: $50, Tax: $5, Shipping: $0",
+        "steps": [
+          "Place order",
+          "Change order status to 'Completed'",
+          "Check customer point balance"
+        ],
+        "expected": "Customer balance increases by 50 points."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify no points for non-qualifying order",
+        "category": "boundary",
+        "priority": "P2",
+        "preconditions": "Customer is logged in.",
+        "data": "Order subtotal: $9",
+        "steps": [
+          "Place order",
+          "Change order status to 'Completed'",
+          "Check customer point balance"
+        ],
+        "expected": "Customer balance remains unchanged (0 points)."
+      }
+    ],
+    "testability_score": 8
+  },
+  "durationMs": 21290
+}

@@ -1,0 +1,107 @@
+{
+  "id": "B04",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:22:46.408Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:06.921Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a direct logical contradiction regarding room reservation capacity for a party of three.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"Reject parties larger than two and accept a party of three\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement explicitly states to reject parties larger than two, but immediately mandates accepting a party of three for the same room, creating a logical paradox.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to implement business logic; test cases for party size 3 will fail regardless of the implementation.\",\n      \"question\": \"What is the maximum capacity of the room? Should parties of three be accepted or rejected?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 5,\n    \"completeness\": 3,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a guest, I want to reserve a room. The system must enforce a maximum occupancy limit for the room. [CẦN XÁC NHẬN: Please define the maximum occupancy limit. If the limit is 2, parties of 3 must be rejected. If the limit is 3 or more, parties of 3 must be accepted.]\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"Reject parties larger than two and accept a party of three for the same room.\",\n      \"proposed\": \"The system shall reject reservation requests where the party size exceeds the defined room capacity.\",\n      \"reason\": \"Removes the logical contradiction and establishes a clear rule based on capacity.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System rejects reservation if party size > room capacity\",\n    \"System accepts reservation if party size <= room capacity\"\n  ],\n  \"assumptions\": [\n    \"The room capacity is a configurable parameter\",\n    \"A 'guest' is an unauthenticated user\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Party size validation logic.\",\n    \"Missing: Definition of room capacity, error messaging for rejected reservations, and success criteria for valid reservations.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify rejection of party size exceeding capacity\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Room capacity is set to 2\",\n      \"data\": \"Party size: 3\",\n      \"steps\": [\n        \"Navigate to reservation page\",\n        \"Select room\",\n        \"Enter party size 3\",\n        \"Submit reservation\"\n      ],\n      \"expected\": \"System displays error message and prevents reservation\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Room Reservation\\n  Scenario Outline: Validate party size against room capacity\\n    Given a room with capacity <capacity>\\n    When a guest attempts to reserve the room for <party_size> people\\n    Then the system should <result>\\n\\n    Examples:\\n      | capacity | party_size | result   |\\n      | 2        | 3          | reject   |\\n      | 3        | 3          | accept   |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vjWovTDgHdUIaV4SGHW0ANhul0C5HM7AaP2UCjJYTDuam6QELIQ3UT4EH2elt92kTh0QuxPnsqgiRkSf4AbpbfzVtLOZgM6FtEIHq9MR3zNWHSmq76c3d1OETBNIO6L49bGR5P9+P54dHBU0CRNM9MPGRRqWYarfUUUcIJ8wGSR2IgwQabr/us/jpDt9UdVs4/bPFuU89oqCcD99feblgkvY9BqAMubhmWkQXOVcI="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1142,
+      "candidatesTokenCount": 788,
+      "totalTokenCount": 1930,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1142
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "GnEta-vnC6un694PjI6I6Q4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "Reject parties larger than two and accept a party of three",
+        "explanation": "The requirement explicitly states to reject parties larger than two, but immediately mandates accepting a party of three for the same room, creating a logical paradox.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to implement business logic; test cases for party size 3 will fail regardless of the implementation.",
+        "question": "What is the maximum capacity of the room? Should parties of three be accepted or rejected?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 5,
+      "completeness": 3,
+      "determinism": 0
+    },
+    "improved_requirement": "As a guest, I want to reserve a room. The system must enforce a maximum occupancy limit for the room. [CẦN XÁC NHẬN: Please define the maximum occupancy limit. If the limit is 2, parties of 3 must be rejected. If the limit is 3 or more, parties of 3 must be accepted.]",
+    "acceptance_criteria": [
+      "System rejects reservation if party size > room capacity",
+      "System accepts reservation if party size <= room capacity"
+    ],
+    "assumptions": [
+      "The room capacity is a configurable parameter",
+      "A 'guest' is an unauthenticated user"
+    ],
+    "gherkin_feature": "Feature: Room Reservation\n  Scenario Outline: Validate party size against room capacity\n    Given a room with capacity <capacity>\n    When a guest attempts to reserve the room for <party_size> people\n    Then the system should <result>\n\n    Examples:\n      | capacity | party_size | result   |\n      | 2        | 3          | reject   |\n      | 3        | 3          | accept   |",
+    "summary": "The requirement contains a direct logical contradiction regarding room reservation capacity for a party of three.",
+    "coverage_notes": [
+      "Covered: Party size validation logic.",
+      "Missing: Definition of room capacity, error messaging for rejected reservations, and success criteria for valid reservations."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "Reject parties larger than two and accept a party of three for the same room.",
+        "proposed": "The system shall reject reservation requests where the party size exceeds the defined room capacity.",
+        "reason": "Removes the logical contradiction and establishes a clear rule based on capacity.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify rejection of party size exceeding capacity",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Room capacity is set to 2",
+        "data": "Party size: 3",
+        "steps": [
+          "Navigate to reservation page",
+          "Select room",
+          "Enter party size 3",
+          "Submit reservation"
+        ],
+        "expected": "System displays error message and prevents reservation"
+      }
+    ],
+    "testability_score": 25
+  },
+  "durationMs": 23187
+}

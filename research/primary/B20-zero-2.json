@@ -1,0 +1,140 @@
+{
+  "id": "B20",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:22:46.408Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:02.824Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'guest', 'stay', 'review', and the mechanism for verifying check-out status. It is currently untestable due to missing business rules regarding authentication, data validation, and state transitions.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"guest\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'guest' is undefined. It is unclear if this refers to an unauthenticated user, a registered user, or a user with a specific booking ID.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot determine authentication requirements or authorization logic for the review submission.\",\n      \"question\": \"Is the user required to be logged in to submit a review, or is it based on a booking reference number?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"review\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The structure and constraints of a 'review' are not defined (e.g., character limits, rating scale, mandatory fields).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Developers cannot build the UI or database schema for the review entity.\",\n      \"question\": \"What are the fields, data types, and validation rules for a review?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"check-out\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The system lacks a defined state for 'check-out'. It is unclear how the system verifies if a stay has concluded.\",\n      \"severity\": \"high\",\n      \"impact\": \"The core business rule 'Reject reviews before check-out' cannot be implemented without a defined state transition.\",\n      \"question\": \"How does the system determine the check-out status? Is it via a timestamp, a manual update, or an automated integration?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 1,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered user who has completed a stay, I want to submit a review (rating 1-5 stars and optional text comment) for that stay, so that I can share my experience. The system must validate that the booking status is 'Checked-Out' before allowing the review submission. If the booking status is 'Booked', 'Checked-In', or 'Cancelled', the system must reject the review submission and display an error message.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to review a stay. Reject reviews before check-out.\",\n      \"proposed\": \"As a registered user, I want to submit a review for a completed stay. The system shall reject any review submission if the associated booking status is not 'Checked-Out'.\",\n      \"reason\": \"Clarifies user role, defines the action, and establishes a clear condition for rejection.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System rejects review submission if booking status is 'Checked-In'.\",\n    \"System accepts review submission if booking status is 'Checked-Out'.\",\n    \"System displays an error message when a review is rejected due to invalid status.\",\n    \"Review must contain a rating between 1 and 5.\"\n  ],\n  \"assumptions\": [\n    \"A 'stay' is uniquely identified by a Booking ID.\",\n    \"The system maintains a 'Booking Status' field that updates to 'Checked-Out' upon completion.\",\n    \"Only registered users can submit reviews.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic rejection logic based on status.\",\n    \"Not covered: UI/UX requirements, data validation for review content, authentication flow, and error message specifications.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject review for active booking\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in, Booking status is 'Checked-In'\",\n      \"data\": \"Rating: 5, Comment: 'Great stay'\",\n      \"steps\": [\"Navigate to review page\", \"Submit review\"],\n      \"expected\": \"System rejects submission and displays error message\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Accept review for completed booking\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in, Booking status is 'Checked-Out'\",\n      \"data\": \"Rating: 5, Comment: 'Great stay'\",\n      \"steps\": [\"Navigate to review page\", \"Submit review\"],\n      \"expected\": \"System saves review successfully\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Review Submission\\n  As a registered user\\n  I want to review my stay\\n  So that I can provide feedback\\n\\n  Scenario: Reject review before check-out\\n    Given a user has a booking with status \\\"Checked-In\\\"\\n    When the user attempts to submit a review\\n    Then the system should reject the submission\\n    And an error message should be displayed\\n\\n  Scenario: Accept review after check-out\\n    Given a user has a booking with status \\\"Checked-Out\\\"\\n    When the user submits a valid review\\n    Then the system should save the review successfully\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3th5MxhB1FCSOlgYqxkNYt4gebAlWGHRoDzXg66MGzIvkA48k1l14hae1/pW1XSfnvKADDdifPH/8Upk6cd8XWYmibS+9aS6GuWYVFMnqmtbTcT+Js1AMYaCiiZYXEbu6l1vtXbrkJmxQopVtn1FOVI2ALMWHfWoWJ2iDZo3wqLj/z9SBhw2mQPbb+MrCVcfasZLZOnzCnOjzQWRLe/QUiuz/Vo6Ly0SLSKK00v3OA="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1133,
+      "candidatesTokenCount": 1327,
+      "totalTokenCount": 2460,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1133
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "FnEta7vyB66-4t4Pwc7IUA"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "guest",
+        "explanation": "The term 'guest' is undefined. It is unclear if this refers to an unauthenticated user, a registered user, or a user with a specific booking ID.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot determine authentication requirements or authorization logic for the review submission.",
+        "question": "Is the user required to be logged in to submit a review, or is it based on a booking reference number?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "review",
+        "explanation": "The structure and constraints of a 'review' are not defined (e.g., character limits, rating scale, mandatory fields).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot build the UI or database schema for the review entity.",
+        "question": "What are the fields, data types, and validation rules for a review?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "check-out",
+        "explanation": "The system lacks a defined state for 'check-out'. It is unclear how the system verifies if a stay has concluded.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "The core business rule 'Reject reviews before check-out' cannot be implemented without a defined state transition.",
+        "question": "How does the system determine the check-out status? Is it via a timestamp, a manual update, or an automated integration?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 1,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered user who has completed a stay, I want to submit a review (rating 1-5 stars and optional text comment) for that stay, so that I can share my experience. The system must validate that the booking status is 'Checked-Out' before allowing the review submission. If the booking status is 'Booked', 'Checked-In', or 'Cancelled', the system must reject the review submission and display an error message.",
+    "acceptance_criteria": [
+      "System rejects review submission if booking status is 'Checked-In'.",
+      "System accepts review submission if booking status is 'Checked-Out'.",
+      "System displays an error message when a review is rejected due to invalid status.",
+      "Review must contain a rating between 1 and 5."
+    ],
+    "assumptions": [
+      "A 'stay' is uniquely identified by a Booking ID.",
+      "The system maintains a 'Booking Status' field that updates to 'Checked-Out' upon completion.",
+      "Only registered users can submit reviews."
+    ],
+    "gherkin_feature": "Feature: Review Submission\n  As a registered user\n  I want to review my stay\n  So that I can provide feedback\n\n  Scenario: Reject review before check-out\n    Given a user has a booking with status \"Checked-In\"\n    When the user attempts to submit a review\n    Then the system should reject the submission\n    And an error message should be displayed\n\n  Scenario: Accept review after check-out\n    Given a user has a booking with status \"Checked-Out\"\n    When the user submits a valid review\n    Then the system should save the review successfully",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'guest', 'stay', 'review', and the mechanism for verifying check-out status. It is currently untestable due to missing business rules regarding authentication, data validation, and state transitions.",
+    "coverage_notes": [
+      "Covered: Basic rejection logic based on status.",
+      "Not covered: UI/UX requirements, data validation for review content, authentication flow, and error message specifications."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to review a stay. Reject reviews before check-out.",
+        "proposed": "As a registered user, I want to submit a review for a completed stay. The system shall reject any review submission if the associated booking status is not 'Checked-Out'.",
+        "reason": "Clarifies user role, defines the action, and establishes a clear condition for rejection.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Reject review for active booking",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "User is logged in, Booking status is 'Checked-In'",
+        "data": "Rating: 5, Comment: 'Great stay'",
+        "steps": [
+          "Navigate to review page",
+          "Submit review"
+        ],
+        "expected": "System rejects submission and displays error message"
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Accept review for completed booking",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in, Booking status is 'Checked-Out'",
+        "data": "Rating: 5, Comment: 'Great stay'",
+        "steps": [
+          "Navigate to review page",
+          "Submit review"
+        ],
+        "expected": "System saves review successfully"
+      }
+    ],
+    "testability_score": 15
+  },
+  "durationMs": 20286
+}

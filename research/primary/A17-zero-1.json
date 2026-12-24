@@ -1,0 +1,125 @@
+{
+  "id": "A17",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:26:35.560Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:26:56.519Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a single-use constraint for backup codes with a mandatory error message upon reuse. The requirement is clear but lacks technical context regarding the storage mechanism and the specific state transition of the code.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"backup code\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define the lifecycle of the backup code (e.g., expiration time, total number of codes per user, or if the code is deleted or flagged as 'used' in the database).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Testing cannot verify the persistence layer or the cleanup process after the code is consumed.\",\n      \"question\": \"What is the storage duration of a backup code, and does it expire if not used?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 9,\n    \"measurability\": 8,\n    \"completeness\": 5,\n    \"determinism\": 9\n  },\n  \"improved_requirement\": \"As a registered member, I want each backup code to be valid for exactly one successful authentication attempt. Upon the first successful use, the system must immediately invalidate the code. Any subsequent attempt to use the same code must be rejected, and the system must display the error message: 'Code already used'.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a member I want each backup code to work exactly once. Reuse must display Code already used.\",\n      \"proposed\": \"As a registered member, I want each backup code to be valid for exactly one successful authentication attempt. Upon the first successful use, the system must immediately invalidate the code. Any subsequent attempt to use the same code must be rejected, and the system must display the error message: 'Code already used'.\",\n      \"reason\": \"Clarifies the trigger for invalidation and ensures the error message is explicitly defined as a system response.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Backup code is accepted on the first attempt.\",\n    \"Backup code is rejected on the second attempt.\",\n    \"System displays 'Code already used' when a used code is submitted.\",\n    \"The code status is updated to 'used' in the database immediately after the first successful login.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a database record for each backup code with a status flag.\",\n    \"The 'Code already used' message is a user-facing UI notification.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covers the single-use logic and error handling.\",\n    \"Missing coverage: Security implications of brute-forcing backup codes (rate limiting) and the generation process of these codes.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify successful use of a fresh backup code\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a valid, unused backup code.\",\n      \"data\": \"Backup code: 'ABC12345'\",\n      \"steps\": [\n        \"Navigate to login page\",\n        \"Enter credentials\",\n        \"Enter backup code 'ABC12345'\",\n        \"Submit\"\n      ],\n      \"expected\": \"Login is successful and the code 'ABC12345' is marked as used in the database.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify rejection of a previously used backup code\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a backup code 'ABC12345' that has already been used.\",\n      \"data\": \"Backup code: 'ABC12345'\",\n      \"steps\": [\n        \"Navigate to login page\",\n        \"Enter credentials\",\n        \"Enter backup code 'ABC12345'\",\n        \"Submit\"\n      ],\n      \"expected\": \"Login is denied and the system displays the error message 'Code already used'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Backup Code Usage\\n  As a member\\n  I want to use backup codes for authentication\\n  So that I can access my account securely\\n\\n  Scenario: Successfully use a backup code\\n    Given I have a valid unused backup code \\\"ABC12345\\\"\\n    When I submit the backup code \\\"ABC12345\\\"\\n    Then I should be logged into my account\\n    And the code \\\"ABC12345\\\" should be marked as used\\n\\n  Scenario: Attempt to reuse a used backup code\\n    Given I have a backup code \\\"ABC12345\\\" that has been used\\n    When I submit the backup code \\\"ABC12345\\\"\\n    Then I should see the error message \\\"Code already used\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uLlBKDX3QqjPYF0M1G6kOfLuplavhM7bcpA/DgOA5VeUfLMCVJTjQjgI58B6wLciVtzYO3Ovf2szQRXYGlIbPQeuBc+e3akuNS1pgXDZeW0AwSWslyBJkSiiVD9brR9JZfqd+RL+1UR+q9ExXZN6UT5p1kqhWXlySv2BpBNbQdUMnmDgTujmAGImrLZ6tKSEmUIOC43prwVZIjd5FwSdO1L1JA8CLeMhfy0Z8BWdxg"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1136,
+      "candidatesTokenCount": 1186,
+      "totalTokenCount": 2322,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1136
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "_3Eta9q2MfzSqfkPw8r0oQ0"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "backup code",
+        "explanation": "The requirement does not define the lifecycle of the backup code (e.g., expiration time, total number of codes per user, or if the code is deleted or flagged as 'used' in the database).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Testing cannot verify the persistence layer or the cleanup process after the code is consumed.",
+        "question": "What is the storage duration of a backup code, and does it expire if not used?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 9,
+      "measurability": 8,
+      "completeness": 5,
+      "determinism": 9
+    },
+    "improved_requirement": "As a registered member, I want each backup code to be valid for exactly one successful authentication attempt. Upon the first successful use, the system must immediately invalidate the code. Any subsequent attempt to use the same code must be rejected, and the system must display the error message: 'Code already used'.",
+    "acceptance_criteria": [
+      "Backup code is accepted on the first attempt.",
+      "Backup code is rejected on the second attempt.",
+      "System displays 'Code already used' when a used code is submitted.",
+      "The code status is updated to 'used' in the database immediately after the first successful login."
+    ],
+    "assumptions": [
+      "The system maintains a database record for each backup code with a status flag.",
+      "The 'Code already used' message is a user-facing UI notification."
+    ],
+    "gherkin_feature": "Feature: Backup Code Usage\n  As a member\n  I want to use backup codes for authentication\n  So that I can access my account securely\n\n  Scenario: Successfully use a backup code\n    Given I have a valid unused backup code \"ABC12345\"\n    When I submit the backup code \"ABC12345\"\n    Then I should be logged into my account\n    And the code \"ABC12345\" should be marked as used\n\n  Scenario: Attempt to reuse a used backup code\n    Given I have a backup code \"ABC12345\" that has been used\n    When I submit the backup code \"ABC12345\"\n    Then I should see the error message \"Code already used\"",
+    "summary": "The requirement specifies a single-use constraint for backup codes with a mandatory error message upon reuse. The requirement is clear but lacks technical context regarding the storage mechanism and the specific state transition of the code.",
+    "coverage_notes": [
+      "REQ-001 covers the single-use logic and error handling.",
+      "Missing coverage: Security implications of brute-forcing backup codes (rate limiting) and the generation process of these codes."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a member I want each backup code to work exactly once. Reuse must display Code already used.",
+        "proposed": "As a registered member, I want each backup code to be valid for exactly one successful authentication attempt. Upon the first successful use, the system must immediately invalidate the code. Any subsequent attempt to use the same code must be rejected, and the system must display the error message: 'Code already used'.",
+        "reason": "Clarifies the trigger for invalidation and ensures the error message is explicitly defined as a system response.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify successful use of a fresh backup code",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has a valid, unused backup code.",
+        "data": "Backup code: 'ABC12345'",
+        "steps": [
+          "Navigate to login page",
+          "Enter credentials",
+          "Enter backup code 'ABC12345'",
+          "Submit"
+        ],
+        "expected": "Login is successful and the code 'ABC12345' is marked as used in the database."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify rejection of a previously used backup code",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "User has a backup code 'ABC12345' that has already been used.",
+        "data": "Backup code: 'ABC12345'",
+        "steps": [
+          "Navigate to login page",
+          "Enter credentials",
+          "Enter backup code 'ABC12345'",
+          "Submit"
+        ],
+        "expected": "Login is denied and the system displays the error message 'Code already used'."
+      }
+    ],
+    "testability_score": 78
+  },
+  "durationMs": 24919
+}

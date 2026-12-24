@@ -1,0 +1,132 @@
+{
+  "id": "B03",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:26:26.100Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:26:48.312Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'deadline', 'booking', and the process for cancellation.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"deadline\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The specific time or condition defining the 'deadline' is missing.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement validation logic or business rules for cancellation eligibility.\",\n      \"question\": \"What is the specific time frame or condition that constitutes the cancellation deadline?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"cancel\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The system behavior upon cancellation (e.g., refund policy, status update, notification) is undefined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent implementation of the cancellation workflow.\",\n      \"question\": \"What are the expected system outcomes (refunds, status changes) when a cancellation is successful?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 1\n  },\n  \"improved_requirement\": \"As a guest, I want to cancel my booking via the system interface before the defined deadline (e.g., 24 hours prior to check-in) to receive a refund according to the booking policy.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to cancel a booking before the deadline.\",\n      \"proposed\": \"As a guest, I want to cancel a booking before the deadline to trigger a refund process and update the booking status to 'Cancelled'.\",\n      \"reason\": \"Defines the outcome of the action and clarifies the business intent.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System validates if the current time is before the defined deadline.\",\n    \"System updates booking status to 'Cancelled' upon successful request.\",\n    \"System triggers a refund process based on the specific booking policy.\",\n    \"System sends a confirmation notification to the guest.\"\n  ],\n  \"assumptions\": [\n    \"There is a pre-defined deadline stored in the booking record.\",\n    \"The system has a mechanism to process refunds.\",\n    \"The guest is authenticated or provides a valid booking reference.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by basic positive and negative test cases.\",\n    \"Missing coverage: Refund calculation logic, notification templates, and error handling for expired deadlines.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful cancellation before deadline\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Booking exists and current time is before deadline.\",\n      \"data\": \"BookingID: 123\",\n      \"steps\": [\"Navigate to booking\", \"Click cancel\", \"Confirm action\"],\n      \"expected\": \"Booking status updated to 'Cancelled' and refund initiated.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Failed cancellation after deadline\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Booking exists and current time is after deadline.\",\n      \"data\": \"BookingID: 123\",\n      \"steps\": [\"Navigate to booking\", \"Click cancel\"],\n      \"expected\": \"System displays error message: 'Cancellation deadline has passed'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Booking Cancellation\\n  As a guest\\n  I want to cancel my booking before the deadline\\n  So that I can manage my travel plans\\n\\n  Scenario: Successful cancellation\\n    Given a booking exists for the guest\\n    And the current time is before the cancellation deadline\\n    When the guest requests to cancel the booking\\n    Then the booking status should be 'Cancelled'\\n    And a refund process should be initiated\\n\\n  Scenario: Failed cancellation after deadline\\n    Given a booking exists for the guest\\n    And the current time is after the cancellation deadline\\n    When the guest requests to cancel the booking\\n    Then the system should deny the request\\n    And an error message should be displayed\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sQRpl2InAEJ+8OovEcriItovvjXK+aPlmofpAFc9H+MIhJ3zU2/hB3+tZZ7lobn50RZE1pXXF1egHbqbxMJP+gAxfFrOXUptvsWtcoXMEW2E44GKLDQib33HPbaZ7EVpoYgsoDGwzb/64BMK6TkmvXCTyqHVcg++MJei8J097f7f6Fw9gfW3qPMXase6ih/uLPqkGvZNhuPVXvRMHH2dfCoqoL9gzkKAM031WzOUEj"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1207,
+      "candidatesTokenCount": 1063,
+      "totalTokenCount": 2270,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1207
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "93Eta9X2K4ul694Pn9GR2Ag"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "deadline",
+        "explanation": "The specific time or condition defining the 'deadline' is missing.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement validation logic or business rules for cancellation eligibility.",
+        "question": "What is the specific time frame or condition that constitutes the cancellation deadline?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "cancel",
+        "explanation": "The system behavior upon cancellation (e.g., refund policy, status update, notification) is undefined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent implementation of the cancellation workflow.",
+        "question": "What are the expected system outcomes (refunds, status changes) when a cancellation is successful?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 1
+    },
+    "improved_requirement": "As a guest, I want to cancel my booking via the system interface before the defined deadline (e.g., 24 hours prior to check-in) to receive a refund according to the booking policy.",
+    "acceptance_criteria": [
+      "System validates if the current time is before the defined deadline.",
+      "System updates booking status to 'Cancelled' upon successful request.",
+      "System triggers a refund process based on the specific booking policy.",
+      "System sends a confirmation notification to the guest."
+    ],
+    "assumptions": [
+      "There is a pre-defined deadline stored in the booking record.",
+      "The system has a mechanism to process refunds.",
+      "The guest is authenticated or provides a valid booking reference."
+    ],
+    "gherkin_feature": "Feature: Booking Cancellation\n  As a guest\n  I want to cancel my booking before the deadline\n  So that I can manage my travel plans\n\n  Scenario: Successful cancellation\n    Given a booking exists for the guest\n    And the current time is before the cancellation deadline\n    When the guest requests to cancel the booking\n    Then the booking status should be 'Cancelled'\n    And a refund process should be initiated\n\n  Scenario: Failed cancellation after deadline\n    Given a booking exists for the guest\n    And the current time is after the cancellation deadline\n    When the guest requests to cancel the booking\n    Then the system should deny the request\n    And an error message should be displayed",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'deadline', 'booking', and the process for cancellation.",
+    "coverage_notes": [
+      "REQ-001: Covered by basic positive and negative test cases.",
+      "Missing coverage: Refund calculation logic, notification templates, and error handling for expired deadlines."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to cancel a booking before the deadline.",
+        "proposed": "As a guest, I want to cancel a booking before the deadline to trigger a refund process and update the booking status to 'Cancelled'.",
+        "reason": "Defines the outcome of the action and clarifies the business intent.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful cancellation before deadline",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Booking exists and current time is before deadline.",
+        "data": "BookingID: 123",
+        "steps": [
+          "Navigate to booking",
+          "Click cancel",
+          "Confirm action"
+        ],
+        "expected": "Booking status updated to 'Cancelled' and refund initiated."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Failed cancellation after deadline",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Booking exists and current time is after deadline.",
+        "data": "BookingID: 123",
+        "steps": [
+          "Navigate to booking",
+          "Click cancel"
+        ],
+        "expected": "System displays error message: 'Cancellation deadline has passed'."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 25421
+}

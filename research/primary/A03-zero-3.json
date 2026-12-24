@@ -1,0 +1,118 @@
+{
+  "id": "A03",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:21:00.986Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:21:00.986Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified, lacking definitions for 'short time', the mechanism for link generation, security validation, and the user experience for expired links.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"short time\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The duration for link expiration is not defined, making it impossible to implement or test.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the expiration logic; testers cannot verify the boundary condition.\",\n      \"question\": \"What is the exact duration (e.g., 15 minutes, 1 hour) for the password reset link to expire?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"password reset link\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The delivery method (email, SMS) and the security constraints (one-time use, token format) are missing.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Risk of insecure implementation or inconsistent user experience.\",\n      \"question\": \"How is the link delivered and is it strictly a one-time use token?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered member, I want to receive a secure, one-time use password reset link via my registered email address. This link must expire [CẦN XÁC NHẬN: e.g., 30 minutes] after generation. Upon clicking an expired link, the system must inform the user that the link is no longer valid and offer a way to request a new one.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"expires after a short time\",\n      \"proposed\": \"expires after [CẦN XÁC NHẬN: duration] minutes and is invalidated immediately upon successful password reset.\",\n      \"reason\": \"Provides a measurable time constraint and defines the invalidation trigger.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System generates a unique, cryptographically secure token for password reset.\",\n    \"Link is sent to the user's registered email address.\",\n    \"Link expires exactly after the defined duration.\",\n    \"System displays an error message when an expired link is accessed.\",\n    \"System allows the user to request a new link if the previous one has expired.\"\n  ],\n  \"assumptions\": [\n    \"The user has a valid, verified email address in the system.\",\n    \"The system has an existing email service integration.\",\n    \"Password reset tokens are stored in a database with a timestamp.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Token generation, expiration logic, and error handling.\",\n    \"Not covered: Email delivery infrastructure, security against brute-force attacks, and password complexity requirements.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify password reset link expiration\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has requested a password reset.\",\n      \"data\": \"Token generated at T=0, Expiration=30 mins\",\n      \"steps\": [\n        \"Wait for 31 minutes\",\n        \"Click the link in the email\"\n      ],\n      \"expected\": \"System displays 'Link expired' message and provides a link to request a new one.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Password Reset\\n  As a member\\n  I want a password reset link to expire after a set time\\n  So that my account remains secure\\n\\n  @review_required\\n  Scenario: Accessing an expired password reset link\\n    Given a user has requested a password reset\\n    And the reset link has been generated more than [CẦN XÁC NHẬN] minutes ago\\n    When the user clicks the reset link\\n    Then the system should show an error message indicating the link has expired\\n    And the system should provide an option to request a new reset link\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3un6CkRo5SHo2b75m58so+pOkGC9QQFYqWM0k5LVs+GR7tugb6u2k8mfRocrQ4I0pAszYo2xsCtG1EDCE3Z+37jxmemhW32FH/a412HGujmfur/AqIYzB1M4hWokNw74JJSvEffD0B6SXDY6+Zeu0q7c9UiFeAli7FWTKan8c7g9FZtgB1AXpcUXui8hufTFKM6Illy2WFcn28GAQe8o4DG03wOi61vhgRqKSNTk+sb"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1132,
+      "candidatesTokenCount": 1018,
+      "totalTokenCount": 2150,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1132
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "nHAta-OCEOzD694Pydm28A0"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "short time",
+        "explanation": "The duration for link expiration is not defined, making it impossible to implement or test.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the expiration logic; testers cannot verify the boundary condition.",
+        "question": "What is the exact duration (e.g., 15 minutes, 1 hour) for the password reset link to expire?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "password reset link",
+        "explanation": "The delivery method (email, SMS) and the security constraints (one-time use, token format) are missing.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Risk of insecure implementation or inconsistent user experience.",
+        "question": "How is the link delivered and is it strictly a one-time use token?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered member, I want to receive a secure, one-time use password reset link via my registered email address. This link must expire [CẦN XÁC NHẬN: e.g., 30 minutes] after generation. Upon clicking an expired link, the system must inform the user that the link is no longer valid and offer a way to request a new one.",
+    "acceptance_criteria": [
+      "System generates a unique, cryptographically secure token for password reset.",
+      "Link is sent to the user's registered email address.",
+      "Link expires exactly after the defined duration.",
+      "System displays an error message when an expired link is accessed.",
+      "System allows the user to request a new link if the previous one has expired."
+    ],
+    "assumptions": [
+      "The user has a valid, verified email address in the system.",
+      "The system has an existing email service integration.",
+      "Password reset tokens are stored in a database with a timestamp."
+    ],
+    "gherkin_feature": "Feature: Password Reset\n  As a member\n  I want a password reset link to expire after a set time\n  So that my account remains secure\n\n  @review_required\n  Scenario: Accessing an expired password reset link\n    Given a user has requested a password reset\n    And the reset link has been generated more than [CẦN XÁC NHẬN] minutes ago\n    When the user clicks the reset link\n    Then the system should show an error message indicating the link has expired\n    And the system should provide an option to request a new reset link",
+    "summary": "The requirement is critically underspecified, lacking definitions for 'short time', the mechanism for link generation, security validation, and the user experience for expired links.",
+    "coverage_notes": [
+      "Covered: Token generation, expiration logic, and error handling.",
+      "Not covered: Email delivery infrastructure, security against brute-force attacks, and password complexity requirements."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "expires after a short time",
+        "proposed": "expires after [CẦN XÁC NHẬN: duration] minutes and is invalidated immediately upon successful password reset.",
+        "reason": "Provides a measurable time constraint and defines the invalidation trigger.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify password reset link expiration",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User has requested a password reset.",
+        "data": "Token generated at T=0, Expiration=30 mins",
+        "steps": [
+          "Wait for 31 minutes",
+          "Click the link in the email"
+        ],
+        "expected": "System displays 'Link expired' message and provides a link to request a new one."
+      }
+    ],
+    "testability_score": 13
+  },
+  "durationMs": 3534
+}

@@ -1,0 +1,46 @@
+{
+  "id": "B13",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:38:08.157Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:38:29.468Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a functional expectation for an automated email notification following a booking confirmation. It lacks definitions for the 'confirmation' trigger event and the system behavior if the email delivery fails.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"confirmation\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'confirmation' is used twice: once as the trigger event and once as the time reference. It is unclear if this refers to the user clicking a button or the system successfully persisting the booking in the database.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Test cases cannot be accurately timed without a clear definition of the start point for the 5-minute SLA.\",\n      \"question\": \"Does 'confirmation' refer to the user's request submission or the system's successful database commit?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"within five minutes\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the behavior if the email service is down or if the email fails to send within the 5-minute window.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Lack of error handling requirements leads to undefined system behavior during service outages.\",\n      \"question\": \"What is the expected system behavior if the email delivery fails or exceeds the 5-minute threshold?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 8,\n    \"completeness\": 4,\n    \"determinism\": 5\n  },\n  \"improved_requirement\": \"Upon successful creation of a booking in the system, the application shall trigger an automated email to the customer. This email must contain the unique Booking ID and the scheduled Start Time. The email delivery process must be initiated such that the email is received by the mail server within 5 minutes of the booking record being persisted in the database.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want a confirmation email with booking ID and start time within five minutes of confirmation.\",\n      \"proposed\": \"Upon successful booking persistence, the system shall send a confirmation email containing the Booking ID and Start Time within 5 minutes of the transaction completion.\",\n      \"reason\": \"Clarifies the trigger event (persistence) and ensures the requirement is testable against a specific system state.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Email is sent after booking is saved in the database.\",\n    \"Email contains the correct Booking ID.\",\n    \"Email contains the correct Start Time.\",\n    \"Email is dispatched within 5 minutes of the booking event.\"\n  ],\n  \"assumptions\": [\n    \"The system has access to a functional SMTP or email service provider.\",\n    \"The customer has a valid email address associated with their account.\",\n    \"The 5-minute window refers to the time taken for the system to hand off the email to the mail server.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covers the happy path for email notification.\",\n    \"Missing coverage for email delivery failure scenarios (e.g., SMTP timeout, invalid recipient).\",\n    \"Missing coverage for system performance under high load affecting the 5-minute SLA.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify email delivery upon successful booking\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in and has a valid email address.\",\n      \"data\": \"Booking details: {start_time: '2023-12-01 10:00'}\",\n      \"steps\": [\n        \"Submit a new booking request.\",\n        \"Verify booking is saved in database.\",\n        \"Monitor email inbox for the next 5 minutes.\"\n      ],\n      \"expected\": \"Email received containing correct Booking ID and Start Time within 5 minutes.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Booking Confirmation Email\\n\\n  Scenario: Customer receives booking confirmation email\\n    Given a customer has successfully created a booking\\n    When the booking is persisted in the database\\n    Then an email containing the Booking ID and Start Time should be sent within 5 minutes\\n    @review_required\\n    And the system should log the email dispatch time for audit purposes\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3un9fDeERVaGHXTw/drkRF6qxrNo2Lal3tymRY0xhCCnmGRCfs0mjwY2XkLQwcY9rDN1jaHmY5+GODrDZ+HxjH3sI8Btt2qMeeOiXqZdTmFI4Wf0f00QW4jAdckuBfsTaUOEK9bQR0LOzsGY9h9pBAg/xyMX1YdbfMb7d1BC223HSYvbaynsitH11soQ49AupxLTBcQDe32vbdmmBcE8F/NObLqmQEmXxAe85gN7MFV"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1214,
+      "candidatesTokenCount": 1055,
+      "totalTokenCount": 2269,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1214
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "tHQta6DQL-OjqfkPwNaKQQ"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 25139
+}

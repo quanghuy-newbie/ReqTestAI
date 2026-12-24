@@ -1,0 +1,132 @@
+{
+  "id": "A03",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:29:31.695Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:29:44.612Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified regarding the definition of 'short time', the delivery mechanism, and the security constraints for the password reset process.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"short time\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'short time' is subjective and cannot be measured or implemented without a specific duration (e.g., 15 minutes, 1 hour).\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the expiration logic, and testers cannot verify the pass/fail criteria.\",\n      \"question\": \"What is the exact duration in minutes or hours for the password reset link expiration?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"N/A\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement lacks information on the delivery method (email vs. SMS) and the security validation (e.g., one-time use, token invalidation after successful reset).\",\n      \"severity\": \"high\",\n      \"impact\": \"Incomplete security implementation and inability to define end-to-end test scenarios.\",\n      \"question\": \"What is the delivery channel for the link, and should the link be invalidated immediately after a successful password change?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered member, I want to receive a password reset link via my registered email address that remains valid for [CẦN XÁC NHẬN: e.g., 30 minutes] from the time of generation. The link must be a one-time use token that expires immediately upon successful password update or upon the expiration of the defined duration.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"expires after a short time\",\n      \"proposed\": \"expires [CẦN XÁC NHẬN: e.g., 30 minutes] after the request is generated\",\n      \"reason\": \"Provides a measurable and testable time constraint.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"The system generates a unique, secure token for password reset.\",\n    \"The reset link is sent to the user's registered email.\",\n    \"The link expires exactly after the defined duration.\",\n    \"The link becomes invalid after one successful use.\",\n    \"The system displays an error message if the user attempts to use an expired or already used link.\"\n  ],\n  \"assumptions\": [\n    \"The user has a valid, verified email address in the system.\",\n    \"The system has an SMTP server configured for email delivery.\",\n    \"The token is stored securely in the database with an associated timestamp.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional coverage: Password reset request flow (REQ-001).\",\n    \"Missing coverage: Security protocols (rate limiting), UI/UX feedback for expired links, and account lockout policies after multiple failed reset attempts.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify password reset link expiration\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has requested a password reset.\",\n      \"data\": \"Link generated at T=0, current time T=31 minutes (assuming 30m limit).\",\n      \"steps\": [\n        \"Wait for 31 minutes.\",\n        \"Click the password reset link.\"\n      ],\n      \"expected\": \"System displays an 'Expired Link' error message and denies access to the reset form.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify one-time use of reset link\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a valid reset link.\",\n      \"data\": \"Valid token.\",\n      \"steps\": [\n        \"Use the link to reset the password successfully.\",\n        \"Attempt to use the same link again.\"\n      ],\n      \"expected\": \"System denies access to the reset form on the second attempt.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Password Reset\\n  As a member\\n  I want a password reset link that expires after a set time\\n  So that my account remains secure\\n\\n  @review_required\\n  Scenario Outline: Password reset link expiration\\n    Given a member has requested a password reset\\n    When the member clicks the link after <time_elapsed>\\n    Then the system should <access_result>\\n\\n    Examples:\\n      | time_elapsed | access_result |\\n      | 10 minutes   | grant access  |\\n      | 31 minutes   | deny access   |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3sMHwBdx5yMD+0yt33Z/oI0vvSX26Q4j2s5v1nTLUm3vrqRugIAQrPUB2wwfYlIyz8ryRaCq+g6k7M/s9AAhqKlPmZh1qcJusd23WiqyLOHPKoXXVJZnV2kRN7CpeeUuMpcEvnMpmyz9i/1SamVyrru59lrP7kEUvEsodW46+/8u0jWOIxJzsFxIR6SboWVEMAruByFq8FoRBUrYWWsNvCTuJZI+8d+Bk6G3hMFsUc="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1210,
+      "candidatesTokenCount": 1197,
+      "totalTokenCount": 2407,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1210
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "qHIta7uAA4nf694Pkt_wkQ8"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "short time",
+        "explanation": "The term 'short time' is subjective and cannot be measured or implemented without a specific duration (e.g., 15 minutes, 1 hour).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the expiration logic, and testers cannot verify the pass/fail criteria.",
+        "question": "What is the exact duration in minutes or hours for the password reset link expiration?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "N/A",
+        "explanation": "The requirement lacks information on the delivery method (email vs. SMS) and the security validation (e.g., one-time use, token invalidation after successful reset).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Incomplete security implementation and inability to define end-to-end test scenarios.",
+        "question": "What is the delivery channel for the link, and should the link be invalidated immediately after a successful password change?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered member, I want to receive a password reset link via my registered email address that remains valid for [CẦN XÁC NHẬN: e.g., 30 minutes] from the time of generation. The link must be a one-time use token that expires immediately upon successful password update or upon the expiration of the defined duration.",
+    "acceptance_criteria": [
+      "The system generates a unique, secure token for password reset.",
+      "The reset link is sent to the user's registered email.",
+      "The link expires exactly after the defined duration.",
+      "The link becomes invalid after one successful use.",
+      "The system displays an error message if the user attempts to use an expired or already used link."
+    ],
+    "assumptions": [
+      "The user has a valid, verified email address in the system.",
+      "The system has an SMTP server configured for email delivery.",
+      "The token is stored securely in the database with an associated timestamp."
+    ],
+    "gherkin_feature": "Feature: Password Reset\n  As a member\n  I want a password reset link that expires after a set time\n  So that my account remains secure\n\n  @review_required\n  Scenario Outline: Password reset link expiration\n    Given a member has requested a password reset\n    When the member clicks the link after <time_elapsed>\n    Then the system should <access_result>\n\n    Examples:\n      | time_elapsed | access_result |\n      | 10 minutes   | grant access  |\n      | 31 minutes   | deny access   |",
+    "summary": "The requirement is critically underspecified regarding the definition of 'short time', the delivery mechanism, and the security constraints for the password reset process.",
+    "coverage_notes": [
+      "Functional coverage: Password reset request flow (REQ-001).",
+      "Missing coverage: Security protocols (rate limiting), UI/UX feedback for expired links, and account lockout policies after multiple failed reset attempts."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "expires after a short time",
+        "proposed": "expires [CẦN XÁC NHẬN: e.g., 30 minutes] after the request is generated",
+        "reason": "Provides a measurable and testable time constraint.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify password reset link expiration",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User has requested a password reset.",
+        "data": "Link generated at T=0, current time T=31 minutes (assuming 30m limit).",
+        "steps": [
+          "Wait for 31 minutes.",
+          "Click the password reset link."
+        ],
+        "expected": "System displays an 'Expired Link' error message and denies access to the reset form."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify one-time use of reset link",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has a valid reset link.",
+        "data": "Valid token.",
+        "steps": [
+          "Use the link to reset the password successfully.",
+          "Attempt to use the same link again."
+        ],
+        "expected": "System denies access to the reset form on the second attempt."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 16671
+}

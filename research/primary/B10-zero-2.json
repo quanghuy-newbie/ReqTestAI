@@ -1,0 +1,105 @@
+{
+  "id": "B10",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:17:23.562Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:17:23.562Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a logical contradiction regarding the deposit percentage, making it impossible to implement or test as stated.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"exactly 10% and exactly 20%\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement states the deposit must be both 10% and 20% of the same total simultaneously, which is mathematically impossible for any nonzero total.\",\n      \"severity\": \"high\",\n      \"impact\": \"Development cannot proceed as the business rule is logically inconsistent.\",\n      \"question\": \"Should the deposit be 10%, 20%, or is there a specific condition (e.g., user role or booking type) that determines which percentage applies?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a guest, I want to pay a deposit for my booking. The system shall calculate the deposit as [X]% of the total booking amount, where the total amount is a nonzero value.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"The deposit must be exactly 10% and exactly 20% of the same nonzero total.\",\n      \"proposed\": \"The deposit must be exactly [10/20]% of the total booking amount.\",\n      \"reason\": \"Resolves the logical contradiction by requiring a single, defined percentage.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System rejects deposit payment if the amount is not equal to the defined percentage of the total.\",\n    \"System prevents payment processing if the total booking amount is zero or negative.\"\n  ],\n  \"assumptions\": [\n    \"The total booking amount is provided by the system prior to the deposit calculation.\",\n    \"The deposit percentage is a fixed business rule rather than a user-selectable option.\"\n  ],\n  \"coverage_notes\": [\n    \"Coverage is currently blocked due to the logical conflict in REQ-001.\",\n    \"No test cases can be executed until the percentage rule is clarified.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify deposit calculation logic\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Booking exists with a nonzero total.\",\n      \"data\": \"Total: 1000, Expected Deposit: [CẦN XÁC NHẬN]\",\n      \"steps\": [\n        \"Initiate payment process\",\n        \"Observe calculated deposit amount\"\n      ],\n      \"expected\": \"Deposit amount matches the confirmed percentage of the total.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Deposit Payment\\n  As a guest\\n  I want to pay a deposit\\n  So that I can secure my booking\\n\\n  @review_required\\n  Scenario Outline: Calculate deposit amount\\n    Given a booking with a total of <total>\\n    When I initiate the payment\\n    Then the system should request a deposit of <expected_deposit>\\n\\n    Examples:\\n      | total | expected_deposit |\\n      | 100   | [TBD]            |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vhPfKtfnYhy0szQ6GD/msktp8RkQ5wYrN6ty4Wc1KPHh8PBdgoNE5Gtd5Hk2xJPjeEqUFYIaQhvpiBiYHrzF+WOzoOfx/kyx6LMnXv/WKXYp7qbwpplTAx6/vss1sGE/nhK8AA9l9aSaiq3GBOOoI3po049b92krWuEC5tNVXSt3Dv/teI1uWYjCMSplVZNI+hcZtTXcNOmnMNuCa/rU2gTckzbT6frgTpReLYp43N"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1147,
+      "candidatesTokenCount": 814,
+      "totalTokenCount": 1961,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1147
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "w28ta7XCEtqh4t4P6pf8sAc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "exactly 10% and exactly 20%",
+        "explanation": "The requirement states the deposit must be both 10% and 20% of the same total simultaneously, which is mathematically impossible for any nonzero total.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Development cannot proceed as the business rule is logically inconsistent.",
+        "question": "Should the deposit be 10%, 20%, or is there a specific condition (e.g., user role or booking type) that determines which percentage applies?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a guest, I want to pay a deposit for my booking. The system shall calculate the deposit as [X]% of the total booking amount, where the total amount is a nonzero value.",
+    "acceptance_criteria": [
+      "System rejects deposit payment if the amount is not equal to the defined percentage of the total.",
+      "System prevents payment processing if the total booking amount is zero or negative."
+    ],
+    "assumptions": [
+      "The total booking amount is provided by the system prior to the deposit calculation.",
+      "The deposit percentage is a fixed business rule rather than a user-selectable option."
+    ],
+    "gherkin_feature": "Feature: Deposit Payment\n  As a guest\n  I want to pay a deposit\n  So that I can secure my booking\n\n  @review_required\n  Scenario Outline: Calculate deposit amount\n    Given a booking with a total of <total>\n    When I initiate the payment\n    Then the system should request a deposit of <expected_deposit>\n\n    Examples:\n      | total | expected_deposit |\n      | 100   | [TBD]            |",
+    "summary": "The requirement contains a logical contradiction regarding the deposit percentage, making it impossible to implement or test as stated.",
+    "coverage_notes": [
+      "Coverage is currently blocked due to the logical conflict in REQ-001.",
+      "No test cases can be executed until the percentage rule is clarified."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "The deposit must be exactly 10% and exactly 20% of the same nonzero total.",
+        "proposed": "The deposit must be exactly [10/20]% of the total booking amount.",
+        "reason": "Resolves the logical contradiction by requiring a single, defined percentage.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify deposit calculation logic",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Booking exists with a nonzero total.",
+        "data": "Total: 1000, Expected Deposit: [CẦN XÁC NHẬN]",
+        "steps": [
+          "Initiate payment process",
+          "Observe calculated deposit amount"
+        ],
+        "expected": "Deposit amount matches the confirmed percentage of the total."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 3462
+}

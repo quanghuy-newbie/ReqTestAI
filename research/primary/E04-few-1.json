@@ -1,0 +1,106 @@
+{
+  "id": "E04",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:21:25.785Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:21:25.785Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a direct logical contradiction regarding the maximum number of coupons allowed per order.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"two valid coupons together and must accept at most one\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement states that an order must accept two coupons simultaneously while also stating it must accept at most one coupon.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to implement business logic; developers cannot determine the coupon limit.\",\n      \"question\": \"What is the exact maximum number of coupons allowed per order (1 or 2)?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 5,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a buyer, I want to apply coupons to my order. The system shall allow a maximum of [N] valid coupons per order, where [N] is a configurable business rule.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"Each order must accept two valid coupons together and must accept at most one coupon.\",\n      \"proposed\": \"Each order must accept a maximum of [N] valid coupons.\",\n      \"reason\": \"Resolves the logical contradiction between 'two' and 'at most one'.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System validates coupon eligibility before application.\",\n    \"System prevents application of coupons exceeding the defined maximum limit.\",\n    \"System displays an error message when the coupon limit is reached.\"\n  ],\n  \"assumptions\": [\n    \"The term 'valid' implies checking for expiration dates and usage limits.\",\n    \"The system will provide a clear error message when a coupon is rejected due to limit constraints.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Coverage is currently blocked due to the logical conflict in the requirement.\",\n    \"No test cases can be executed until the maximum coupon limit is clarified.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify coupon limit enforcement\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has an active cart and at least two valid coupons.\",\n      \"data\": \"Coupon A, Coupon B\",\n      \"steps\": [\n        \"Apply Coupon A\",\n        \"Apply Coupon B\"\n      ],\n      \"expected\": \"[CẦN XÁC NHẬN] System should either accept both or reject the second based on the confirmed business rule.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Coupon Application\\n  @review_required\\n  Scenario: Apply multiple coupons to an order\\n    Given a buyer has items in the cart\\n    When the buyer attempts to apply multiple coupons\\n    Then the system should enforce the maximum allowed coupon limit\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3ub1MM1BgtL1rob3nh8bQ+NApNp8XVm+4bypliM9jkwqd/HmjWUX2AgwNIrwnvVxY6fuAXSyhYtQXPWwTW3fg4Zmya6l35u4AcwxV0oVC2LObds/B4liGsXfxE9SqfPG8IYpMkjKWl3yIT6T2+k0V9YqATCd+1gdUt05H3T0UO2qKvI+nKSYD3NQyb7iXGiG63n0e5ji5pcAVzgTR93/oKqvDnRrKqj9n0eEThAbmY="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1219,
+      "candidatesTokenCount": 730,
+      "totalTokenCount": 1949,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1219
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "tXAta_S0BKDbg8UPoYuoqQs"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "two valid coupons together and must accept at most one",
+        "explanation": "The requirement states that an order must accept two coupons simultaneously while also stating it must accept at most one coupon.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to implement business logic; developers cannot determine the coupon limit.",
+        "question": "What is the exact maximum number of coupons allowed per order (1 or 2)?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 5,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a buyer, I want to apply coupons to my order. The system shall allow a maximum of [N] valid coupons per order, where [N] is a configurable business rule.",
+    "acceptance_criteria": [
+      "System validates coupon eligibility before application.",
+      "System prevents application of coupons exceeding the defined maximum limit.",
+      "System displays an error message when the coupon limit is reached."
+    ],
+    "assumptions": [
+      "The term 'valid' implies checking for expiration dates and usage limits.",
+      "The system will provide a clear error message when a coupon is rejected due to limit constraints."
+    ],
+    "gherkin_feature": "Feature: Coupon Application\n  @review_required\n  Scenario: Apply multiple coupons to an order\n    Given a buyer has items in the cart\n    When the buyer attempts to apply multiple coupons\n    Then the system should enforce the maximum allowed coupon limit",
+    "summary": "The requirement contains a direct logical contradiction regarding the maximum number of coupons allowed per order.",
+    "coverage_notes": [
+      "REQ-001: Coverage is currently blocked due to the logical conflict in the requirement.",
+      "No test cases can be executed until the maximum coupon limit is clarified."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "Each order must accept two valid coupons together and must accept at most one coupon.",
+        "proposed": "Each order must accept a maximum of [N] valid coupons.",
+        "reason": "Resolves the logical contradiction between 'two' and 'at most one'.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify coupon limit enforcement",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User has an active cart and at least two valid coupons.",
+        "data": "Coupon A, Coupon B",
+        "steps": [
+          "Apply Coupon A",
+          "Apply Coupon B"
+        ],
+        "expected": "[CẦN XÁC NHẬN] System should either accept both or reject the second based on the confirmed business rule."
+      }
+    ],
+    "testability_score": 23
+  },
+  "durationMs": 2331
+}

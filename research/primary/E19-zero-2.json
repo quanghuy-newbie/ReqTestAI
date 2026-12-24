@@ -1,0 +1,46 @@
+{
+  "id": "E19",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:23:43.385Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:24:00.216Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'allowed period', validation rules, and system behavior during address updates.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"allowed period\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'allowed period' is not defined. It is unclear if this is based on order status, time elapsed since placement, or a specific business cutoff.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to implement validation logic or write accurate test cases for boundary conditions.\",\n      \"question\": \"What is the specific business rule or status constraint that defines the 'allowed period' for changing a delivery address?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"change\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the change triggers re-calculation of shipping costs, tax, or delivery estimates.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential financial discrepancies if the new address falls into a different shipping zone.\",\n      \"question\": \"Does an address change trigger a recalculation of shipping fees or delivery dates?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"A customer can update the delivery address for an existing order provided the order status is 'Pending' and the delivery has not yet been dispatched. The system must validate the new address format and recalculate any applicable shipping fees or taxes before confirming the change.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to change my delivery address within the allowed period.\",\n      \"proposed\": \"As a customer, I want to update my delivery address for orders in 'Pending' status, provided the order has not been dispatched, to ensure accurate delivery.\",\n      \"reason\": \"Replaces vague 'allowed period' with concrete status-based constraints.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System prevents address change if order status is 'Dispatched' or 'Delivered'.\",\n    \"System validates the new address format against supported regions.\",\n    \"System displays updated shipping costs if the new address changes the delivery zone.\",\n    \"Customer receives a confirmation notification after a successful address update.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains an order status workflow.\",\n    \"The system has a defined list of deliverable regions/zones.\",\n    \"Address validation is performed via an integrated service.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for status validation and boundary conditions.\",\n    \"Missing: Integration logic for shipping cost recalculation is currently out of scope due to lack of business rules.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful address update for Pending order\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Pending'.\",\n      \"data\": \"New valid address: 123 Maple St, Springfield.\",\n      \"steps\": [\"Navigate to Order Details\", \"Select 'Change Address'\", \"Enter new address\", \"Submit\"],\n      \"expected\": \"Address is updated successfully and confirmation message is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Prevent address update for Dispatched order\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Dispatched'.\",\n      \"data\": \"New valid address: 456 Oak St, Springfield.\",\n      \"steps\": [\"Navigate to Order Details\"],\n      \"expected\": \"The 'Change Address' option is hidden or disabled.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Update Delivery Address\\n  As a customer\\n  I want to update my delivery address\\n  So that my order arrives at the correct location\\n\\n  @review_required\\n  Scenario: Successfully update address for pending order\\n    Given an order exists with status 'Pending'\\n    When I request to change the delivery address to '123 Maple St'\\n    Then the address should be updated successfully\\n\\n  Scenario: Cannot update address for dispatched order\\n    Given an order exists with status 'Dispatched'\\n    Then the 'Change Address' option should not be available\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vPzwAN5L/pxVauoDB3xi1Pt+oRMNqA8Dbrvm2TiqMGuji5xyj8GIKD3GIbvyYk/9KUteWahBaV78ak3SW684+TiQmcqp+nX8dL85iuEnCc9UWLjdD/hiWsQ6NNhUpV5DbMo32bY2TFL4o4Lc98AQTcAXLBms7Q73cKrccg4at3KzZ5HvjCMnbIQBL7CQsdGVpfFu1kGYDnyFeYsYzrgsuvfrjdJcqYW9TN1KutMGo5"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1131,
+      "candidatesTokenCount": 1110,
+      "totalTokenCount": 2241,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1131
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "T3Eta_ibH_fa3LUP0dzjgQg"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 20795
+}

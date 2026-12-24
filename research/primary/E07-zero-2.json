@@ -1,0 +1,46 @@
+{
+  "id": "E07",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:37:34.940Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:37:56.609Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified. It lacks definition of what constitutes a 'special deal', the visual representation, the scope of products, and the user experience for interaction.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"clear indication\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'clear indication' is subjective and lacks UI/UX standards or accessibility requirements.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers and designers may implement inconsistent UI patterns, leading to poor user experience.\",\n      \"question\": \"What specific UI elements (e.g., badges, banners, color coding) define a 'clear indication'?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"special deals\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The business logic defining a 'special deal' is missing (e.g., percentage discount, BOGO, clearance).\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot verify if the system correctly identifies and displays the correct items.\",\n      \"question\": \"What are the business criteria for an item to be flagged as a 'special deal'?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 1\n  },\n  \"improved_requirement\": \"The system shall display a visual indicator (e.g., a 'Sale' badge) on all product cards that meet the current promotional criteria defined in the backend. The indicator must be visible in both search results and product detail pages. The system must ensure that the indicator is accessible to screen readers and clearly distinguishes discounted prices from original prices.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want a clear indication of special deals.\",\n      \"proposed\": \"As a shopper, I want to see a 'Sale' badge on product cards for items with active discounts so that I can identify savings.\",\n      \"reason\": \"Provides specific user intent and defines the expected UI element.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Product cards for items with active discounts display a 'Sale' badge.\",\n    \"The 'Sale' badge is visible on both search result pages and product detail pages.\",\n    \"The original price is struck through and the discounted price is displayed prominently.\",\n    \"The system does not display 'Sale' badges for items without active discounts.\"\n  ],\n  \"assumptions\": [\n    \"The system has an existing backend service to determine if a product is on sale.\",\n    \"The UI design system includes a standard 'Sale' badge component.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic visibility of deal indicators.\",\n    \"Not covered: Definition of 'special deal' logic, accessibility standards, and mobile vs desktop responsiveness.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify 'Sale' badge appears on discounted product\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Product X has an active discount in the database.\",\n      \"data\": \"Product ID: X\",\n      \"steps\": [\n        \"Navigate to the product listing page.\",\n        \"Locate Product X.\"\n      ],\n      \"expected\": \"A 'Sale' badge is displayed on the product card for Product X.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify no 'Sale' badge on non-discounted product\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Product Y has no active discount.\",\n      \"data\": \"Product ID: Y\",\n      \"steps\": [\n        \"Navigate to the product listing page.\",\n        \"Locate Product Y.\"\n      ],\n      \"expected\": \"No 'Sale' badge is displayed on the product card for Product Y.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Special Deal Indicators\\n  As a shopper\\n  I want to see clear indicators for special deals\\n  So that I can identify discounted items easily\\n\\n  @review_required\\n  Scenario: Displaying a sale badge on a discounted item\\n    Given I am on the product listing page\\n    And there is a product with an active discount\\n    Then I should see a 'Sale' badge on the product card\\n    And the original price should be struck through\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3ubRtdy73E2IPiv6YUjHGVdFEjXPqs715MlftVDQEYsOpF/58Uj9glROvXDTucQrKc3FdJ9zqQ1p6TG1laW30bBDVEFV7Ajs6pzfqBW5OMv/iApRX1G0B+CwIE4IwFi1QzLBz6kdQDql326yj6ZKg1XHP75HzTnhfwwHRZqj3oKkeQ5SG3J/bCuUw1Z1b4TDPbCazRfJmlQ5hIiJBAnaGXLG+Pslk4SnHlCoriZ4UPs"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 1113,
+      "totalTokenCount": 2241,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "k3Qta8n3OOqi4t4Phrui-Q4"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 28214
+}

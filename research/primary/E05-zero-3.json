@@ -1,0 +1,120 @@
+{
+  "id": "E05",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:17:23.561Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:17:23.561Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a sorting logic for a shopper's item list, requiring a primary sort by price (ascending) and a secondary sort by product ID (ascending) for ties.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"items\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'items' is undefined. It is unclear if this applies to the entire catalog, search results, or a specific category view.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Testing cannot determine the specific UI component or API endpoint to validate.\",\n      \"question\": \"Does this sorting apply to all item listings across the platform or a specific view?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 8,\n    \"measurability\": 10,\n    \"completeness\": 5,\n    \"determinism\": 10\n  },\n  \"improved_requirement\": \"As a shopper, I want the item list to be sorted by price in ascending order. If two or more items have the same price, they must be sorted by product ID in ascending order.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want items sorted by ascending price with ties ordered by product ID.\",\n      \"proposed\": \"As a shopper, I want the item list to be sorted by price in ascending order. If two or more items have the same price, they must be sorted by product ID in ascending order.\",\n      \"reason\": \"Improves readability and explicitly defines the secondary sorting criteria for clarity in implementation.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Items with lower prices appear before items with higher prices.\",\n    \"Items with identical prices are ordered by product ID in ascending order.\",\n    \"The sorting logic is applied consistently across the requested view.\"\n  ],\n  \"assumptions\": [\n    \"Product ID is a unique identifier for each item.\",\n    \"Price is a numerical value that supports comparison.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for basic sorting and tie-breaking logic.\",\n    \"Missing: Scope of the 'items' list (e.g., search results vs. category page) remains unverified.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify ascending price sorting\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Multiple items exist with different prices.\",\n      \"data\": \"Item A: $10, Item B: $20, Item C: $5\",\n      \"steps\": [\n        \"Navigate to the item list\",\n        \"Observe the order of items\"\n      ],\n      \"expected\": \"Items are displayed in order: Item C ($5), Item A ($10), Item B ($20).\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify tie-breaking by product ID\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Multiple items exist with the same price.\",\n      \"data\": \"Item A: $10 (ID: 102), Item B: $10 (ID: 101)\",\n      \"steps\": [\n        \"Navigate to the item list\",\n        \"Observe the order of items with identical prices\"\n      ],\n      \"expected\": \"Item B (ID: 101) appears before Item A (ID: 102).\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Item Sorting\\n  As a shopper\\n  I want to sort items by price\\n  So that I can find the most affordable options\\n\\n  Scenario: Sort items by price and resolve ties by ID\\n    Given the following items exist:\\n      | id  | price |\\n      | 102 | 10    |\\n      | 101 | 10    |\\n      | 103 | 5     |\\n    When I view the item list\\n    Then the items should be ordered as follows:\\n      | id  | price |\\n      | 103 | 5     |\\n      | 101 | 10    |\\n      | 102 | 10    |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vSZo1vzuhQTTWbH78vDGtDPSdfWr06VwFNGk4ecehloafNT1RqBkTn5H8HdLcfuq8lmljxDAA20Rg2ZA92yFlvi47T8R9277EE+6vszsIsZzZmxRaM2rm4v5Z+9i0EwpdOU26q/NgKQcjLRMU5K98ubc8nwrBWL4Mj+dwkLmjmC9ALAtZaEZK09DS7xVyXChiyquAyXBg33k80yYsLSGk0Mfp6sdMa+QKVDuRE/ds="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1133,
+      "candidatesTokenCount": 1071,
+      "totalTokenCount": 2204,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1133
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "w28ta_2KB570694PksTfwA4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "items",
+        "explanation": "The scope of 'items' is undefined. It is unclear if this applies to the entire catalog, search results, or a specific category view.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Testing cannot determine the specific UI component or API endpoint to validate.",
+        "question": "Does this sorting apply to all item listings across the platform or a specific view?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 8,
+      "measurability": 10,
+      "completeness": 5,
+      "determinism": 10
+    },
+    "improved_requirement": "As a shopper, I want the item list to be sorted by price in ascending order. If two or more items have the same price, they must be sorted by product ID in ascending order.",
+    "acceptance_criteria": [
+      "Items with lower prices appear before items with higher prices.",
+      "Items with identical prices are ordered by product ID in ascending order.",
+      "The sorting logic is applied consistently across the requested view."
+    ],
+    "assumptions": [
+      "Product ID is a unique identifier for each item.",
+      "Price is a numerical value that supports comparison."
+    ],
+    "gherkin_feature": "Feature: Item Sorting\n  As a shopper\n  I want to sort items by price\n  So that I can find the most affordable options\n\n  Scenario: Sort items by price and resolve ties by ID\n    Given the following items exist:\n      | id  | price |\n      | 102 | 10    |\n      | 101 | 10    |\n      | 103 | 5     |\n    When I view the item list\n    Then the items should be ordered as follows:\n      | id  | price |\n      | 103 | 5     |\n      | 101 | 10    |\n      | 102 | 10    |",
+    "summary": "The requirement specifies a sorting logic for a shopper's item list, requiring a primary sort by price (ascending) and a secondary sort by product ID (ascending) for ties.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for basic sorting and tie-breaking logic.",
+      "Missing: Scope of the 'items' list (e.g., search results vs. category page) remains unverified."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a shopper I want items sorted by ascending price with ties ordered by product ID.",
+        "proposed": "As a shopper, I want the item list to be sorted by price in ascending order. If two or more items have the same price, they must be sorted by product ID in ascending order.",
+        "reason": "Improves readability and explicitly defines the secondary sorting criteria for clarity in implementation.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify ascending price sorting",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Multiple items exist with different prices.",
+        "data": "Item A: $10, Item B: $20, Item C: $5",
+        "steps": [
+          "Navigate to the item list",
+          "Observe the order of items"
+        ],
+        "expected": "Items are displayed in order: Item C ($5), Item A ($10), Item B ($20)."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify tie-breaking by product ID",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Multiple items exist with the same price.",
+        "data": "Item A: $10 (ID: 102), Item B: $10 (ID: 101)",
+        "steps": [
+          "Navigate to the item list",
+          "Observe the order of items with identical prices"
+        ],
+        "expected": "Item B (ID: 101) appears before Item A (ID: 102)."
+      }
+    ],
+    "testability_score": 83
+  },
+  "durationMs": 3030
+}

@@ -1,0 +1,134 @@
+{
+  "id": "B01",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:38:48.410Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:39:02.214Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement defines a hotel search function based on city and date range, with a specific validation rule for check-out dates. The requirement is clear but lacks details regarding date format, time zones, and handling of past dates.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"dates\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if past dates are allowed or if there is a maximum booking window.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential for invalid search queries or system errors if users select dates in the past.\",\n      \"question\": \"Should the system restrict search dates to 'today' or future dates only?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"city\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The input format for 'city' is not defined (e.g., free text, dropdown, or autocomplete).\",\n      \"severity\": \"low\",\n      \"impact\": \"Inconsistent UI implementation and potential for search failures due to invalid city names.\",\n      \"question\": \"Is the city selection based on a predefined list or free-text input?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 8,\n    \"measurability\": 9,\n    \"completeness\": 6,\n    \"determinism\": 7\n  },\n  \"improved_requirement\": \"As a guest, I want to search for hotels by selecting a city from a predefined list and specifying a check-in and check-out date. The system must reject any search where the check-out date is on or before the check-in date. The system shall only allow selection of dates from today onwards.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to search hotels by city and dates.\",\n      \"proposed\": \"As a guest, I want to search for hotels by selecting a city from a predefined list and specifying a check-in and check-out date.\",\n      \"reason\": \"Clarifies input method for city to ensure data integrity.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System displays an error message if check-out date <= check-in date.\",\n    \"Search results are filtered by the selected city.\",\n    \"System prevents selection of past dates.\"\n  ],\n  \"assumptions\": [\n    \"The system uses a standard calendar picker UI.\",\n    \"The city list is managed by the backend.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered search functionality and date validation logic.\",\n    \"Missing: Error message content for invalid dates.\",\n    \"Missing: Handling of empty search results.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Search with valid date range\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on the search page.\",\n      \"data\": \"City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-05'\",\n      \"steps\": [\"Enter city\", \"Select check-in\", \"Select check-out\", \"Click search\"],\n      \"expected\": \"System displays available hotels for the selected city and dates.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Search with check-out equal to check-in\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on the search page.\",\n      \"data\": \"City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-01'\",\n      \"steps\": [\"Enter city\", \"Select check-in\", \"Select check-out\", \"Click search\"],\n      \"expected\": \"System rejects search and displays error message.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Hotel Search\\n  As a guest\\n  I want to search for hotels by city and dates\\n  So that I can find available accommodation\\n\\n  Scenario: Invalid date range\\n    Given I am on the search page\\n    When I select a city 'Hanoi'\\n    And I select check-in date '2023-12-05'\\n    And I select check-out date '2023-12-01'\\n    Then the system should reject the search\\n    And an error message should be displayed\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vLgClBgHt8CURPKQKaszS066i4SrTwWxwBnRpvza/GxruEswXLsMQ3D0jrdCjKWPViX2L0Vwz3OnHYvYh3axUrWCJx9pxGYsCw+Eup0Wx8aU2GKLlDp2wet+13wI4c0qH8z7novKshy0+4rs/o78qG4iWH3sFXh3aW0O5gcWT1nlV/svOynu8h0WlPr+PY1+/Po8hzcgFKCtoYYTG1qxx9VL7UapFXaiXWNqItZUO4"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1219,
+      "candidatesTokenCount": 1137,
+      "totalTokenCount": 2356,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1219
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "1XQta7edH9Wk694Pq6SNkAc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "dates",
+        "explanation": "The requirement does not specify if past dates are allowed or if there is a maximum booking window.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for invalid search queries or system errors if users select dates in the past.",
+        "question": "Should the system restrict search dates to 'today' or future dates only?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "city",
+        "explanation": "The input format for 'city' is not defined (e.g., free text, dropdown, or autocomplete).",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent UI implementation and potential for search failures due to invalid city names.",
+        "question": "Is the city selection based on a predefined list or free-text input?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 8,
+      "measurability": 9,
+      "completeness": 6,
+      "determinism": 7
+    },
+    "improved_requirement": "As a guest, I want to search for hotels by selecting a city from a predefined list and specifying a check-in and check-out date. The system must reject any search where the check-out date is on or before the check-in date. The system shall only allow selection of dates from today onwards.",
+    "acceptance_criteria": [
+      "System displays an error message if check-out date <= check-in date.",
+      "Search results are filtered by the selected city.",
+      "System prevents selection of past dates."
+    ],
+    "assumptions": [
+      "The system uses a standard calendar picker UI.",
+      "The city list is managed by the backend."
+    ],
+    "gherkin_feature": "Feature: Hotel Search\n  As a guest\n  I want to search for hotels by city and dates\n  So that I can find available accommodation\n\n  Scenario: Invalid date range\n    Given I am on the search page\n    When I select a city 'Hanoi'\n    And I select check-in date '2023-12-05'\n    And I select check-out date '2023-12-01'\n    Then the system should reject the search\n    And an error message should be displayed",
+    "summary": "The requirement defines a hotel search function based on city and date range, with a specific validation rule for check-out dates. The requirement is clear but lacks details regarding date format, time zones, and handling of past dates.",
+    "coverage_notes": [
+      "REQ-001: Covered search functionality and date validation logic.",
+      "Missing: Error message content for invalid dates.",
+      "Missing: Handling of empty search results."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to search hotels by city and dates.",
+        "proposed": "As a guest, I want to search for hotels by selecting a city from a predefined list and specifying a check-in and check-out date.",
+        "reason": "Clarifies input method for city to ensure data integrity.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Search with valid date range",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is on the search page.",
+        "data": "City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-05'",
+        "steps": [
+          "Enter city",
+          "Select check-in",
+          "Select check-out",
+          "Click search"
+        ],
+        "expected": "System displays available hotels for the selected city and dates."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Search with check-out equal to check-in",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User is on the search page.",
+        "data": "City: 'Hanoi', Check-in: '2023-12-01', Check-out: '2023-12-01'",
+        "steps": [
+          "Enter city",
+          "Select check-in",
+          "Select check-out",
+          "Click search"
+        ],
+        "expected": "System rejects search and displays error message."
+      }
+    ],
+    "testability_score": 75
+  },
+  "durationMs": 17036
+}

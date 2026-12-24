@@ -1,0 +1,130 @@
+{
+  "id": "B14",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:30:04.497Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:30:21.521Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement allows a host to block specific dates. It lacks definitions for the scope of 'close a date', handling of pending requests, and system feedback for users.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"close a date\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if this applies to a single day, a range, or recurring dates, nor does it define the UI/API behavior for guests.\",\n      \"severity\": \"high\",\n      \"impact\": \"Ambiguity in implementation scope leads to potential UI/UX inconsistencies and backend logic errors.\",\n      \"question\": \"Does 'close a date' support date ranges and recurring availability patterns?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"Reject new bookings\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"Missing definition of the status for rejected bookings and whether the host receives a notification or the guest receives an automated message.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent guest communication and lack of audit trail for rejected bookings.\",\n      \"question\": \"What is the specific system status for a booking rejected due to a host-closed date?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 4,\n    \"completeness\": 3,\n    \"determinism\": 5\n  },\n  \"improved_requirement\": \"As a host, I want to mark specific dates as unavailable so that the system automatically rejects new booking requests for those dates while maintaining the status of existing confirmed bookings.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a host I want to close a date. Reject new bookings on that date and preserve existing bookings.\",\n      \"proposed\": \"As a host, I want to mark specific dates or date ranges as unavailable. The system shall reject any new booking requests for these dates and ensure existing confirmed bookings remain unaffected.\",\n      \"reason\": \"Clarifies scope (ranges) and ensures explicit distinction between new and existing bookings.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Host can select a single date or date range to close.\",\n    \"System prevents new bookings from being created on closed dates.\",\n    \"Existing confirmed bookings on closed dates are not cancelled or modified.\",\n    \"System displays 'Unavailable' status to guests for closed dates.\"\n  ],\n  \"assumptions\": [\n    \"The system has an existing booking status model (e.g., Confirmed, Pending, Rejected).\",\n    \"The host has the necessary permissions to modify availability for their listings.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional coverage: Date blocking logic (REQ-001) is addressed.\",\n    \"Missing coverage: Notification logic for guests and hosts, and handling of 'Pending' requests that overlap with a newly closed date.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify new booking rejection on closed date\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Host has closed date 2023-12-25.\",\n      \"data\": \"Booking request for 2023-12-25\",\n      \"steps\": [\n        \"Guest attempts to book 2023-12-25\",\n        \"System processes request\"\n      ],\n      \"expected\": \"System rejects the booking request and displays an unavailability message.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify existing booking preservation\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Confirmed booking exists for 2023-12-25.\",\n      \"data\": \"Host closes 2023-12-25\",\n      \"steps\": [\n        \"Host marks 2023-12-25 as closed\",\n        \"Check status of existing booking\"\n      ],\n      \"expected\": \"Existing booking remains in 'Confirmed' status.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Host Date Management\\n  Scenario: Host closes a date to prevent new bookings\\n    Given a host has a listing with available dates\\n    When the host marks '2023-12-25' as closed\\n    Then the system should reject any new booking requests for '2023-12-25'\\n    And existing confirmed bookings for '2023-12-25' should remain unchanged\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sBnHYfwWc84O1M+ejQ1E6oWKc50neownaH2a+vapYBwbSRRnvUj9roAaiwpte5v5wGRey+q3zV0SDFVkN4boDSfV2PvaUSukZH/2E8UxdL1jaW08rO2e+Lj67Fu7w8TiptvOgzakY4HNh/iZODa+fa4RT/D7ExPyojsbuHfKCg5aDA4PWU9b3iNR5lAFTkEznADEcsJXBeKloCoTF6ENZ+hoEnnVH/G604F4LwS2U2"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1215,
+      "candidatesTokenCount": 1132,
+      "totalTokenCount": 2347,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1215
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "zHIta6TaN47O4t4P_YOeyQw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "close a date",
+        "explanation": "The requirement does not specify if this applies to a single day, a range, or recurring dates, nor does it define the UI/API behavior for guests.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in implementation scope leads to potential UI/UX inconsistencies and backend logic errors.",
+        "question": "Does 'close a date' support date ranges and recurring availability patterns?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "Reject new bookings",
+        "explanation": "Missing definition of the status for rejected bookings and whether the host receives a notification or the guest receives an automated message.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent guest communication and lack of audit trail for rejected bookings.",
+        "question": "What is the specific system status for a booking rejected due to a host-closed date?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 5,
+      "measurability": 4,
+      "completeness": 3,
+      "determinism": 5
+    },
+    "improved_requirement": "As a host, I want to mark specific dates as unavailable so that the system automatically rejects new booking requests for those dates while maintaining the status of existing confirmed bookings.",
+    "acceptance_criteria": [
+      "Host can select a single date or date range to close.",
+      "System prevents new bookings from being created on closed dates.",
+      "Existing confirmed bookings on closed dates are not cancelled or modified.",
+      "System displays 'Unavailable' status to guests for closed dates."
+    ],
+    "assumptions": [
+      "The system has an existing booking status model (e.g., Confirmed, Pending, Rejected).",
+      "The host has the necessary permissions to modify availability for their listings."
+    ],
+    "gherkin_feature": "Feature: Host Date Management\n  Scenario: Host closes a date to prevent new bookings\n    Given a host has a listing with available dates\n    When the host marks '2023-12-25' as closed\n    Then the system should reject any new booking requests for '2023-12-25'\n    And existing confirmed bookings for '2023-12-25' should remain unchanged",
+    "summary": "The requirement allows a host to block specific dates. It lacks definitions for the scope of 'close a date', handling of pending requests, and system feedback for users.",
+    "coverage_notes": [
+      "Functional coverage: Date blocking logic (REQ-001) is addressed.",
+      "Missing coverage: Notification logic for guests and hosts, and handling of 'Pending' requests that overlap with a newly closed date."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a host I want to close a date. Reject new bookings on that date and preserve existing bookings.",
+        "proposed": "As a host, I want to mark specific dates or date ranges as unavailable. The system shall reject any new booking requests for these dates and ensure existing confirmed bookings remain unaffected.",
+        "reason": "Clarifies scope (ranges) and ensures explicit distinction between new and existing bookings.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify new booking rejection on closed date",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Host has closed date 2023-12-25.",
+        "data": "Booking request for 2023-12-25",
+        "steps": [
+          "Guest attempts to book 2023-12-25",
+          "System processes request"
+        ],
+        "expected": "System rejects the booking request and displays an unavailability message."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify existing booking preservation",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Confirmed booking exists for 2023-12-25.",
+        "data": "Host closes 2023-12-25",
+        "steps": [
+          "Host marks 2023-12-25 as closed",
+          "Check status of existing booking"
+        ],
+        "expected": "Existing booking remains in 'Confirmed' status."
+      }
+    ],
+    "testability_score": 43
+  },
+  "durationMs": 20328
+}

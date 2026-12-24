@@ -1,0 +1,115 @@
+{
+  "id": "E11",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:39:47.065Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:39:47.310Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is a non-functional performance goal lacking specific metrics, baseline, or technical context, making it untestable as written.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"quickly\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'quickly' is subjective and lacks a quantifiable performance metric (e.g., Largest Contentful Paint, Time to Interactive).\",\n      \"severity\": \"high\",\n      \"impact\": \"QA cannot verify compliance; developers lack a target to optimize against.\",\n      \"question\": \"What is the specific target load time in seconds for the checkout page on mobile devices?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"mobile\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the mobile environment (e.g., network speed, device type, browser).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Performance testing results will vary significantly based on the testing environment.\",\n      \"question\": \"What are the target network conditions (e.g., 4G, 3G) and device profiles for this requirement?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"The checkout page shall achieve a Largest Contentful Paint (LCP) of 2.5 seconds or less on mobile devices under 4G network conditions, as measured by standard browser performance APIs.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want checkout to load quickly on mobile.\",\n      \"proposed\": \"As a buyer, I want the checkout page to load within 2.5 seconds on mobile devices so that I can complete my purchase without delay.\",\n      \"reason\": \"Provides a measurable performance threshold to allow for objective verification.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Checkout page LCP is <= 2.5 seconds on mobile devices.\",\n    \"Performance is tested on 4G network simulation.\",\n    \"Performance is tested on standard mobile browser viewport.\"\n  ],\n  \"assumptions\": [\n    \"The client has defined 'mobile' as standard smartphone viewports.\",\n    \"The performance metric used for 'load' is Largest Contentful Paint (LCP).\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Performance testing coverage is currently blocked pending confirmation of specific load time metrics and network conditions.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify checkout page load time under 4G conditions\",\n      \"category\": \"nonfunctional\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Mobile device emulator set to 4G network profile.\",\n      \"data\": \"URL: /checkout\",\n      \"steps\": [\n        \"Open browser on mobile emulator\",\n        \"Navigate to checkout page\",\n        \"Measure LCP using performance monitoring tool\"\n      ],\n      \"expected\": \"LCP is less than or equal to 2.5 seconds.\"\n    }\n  ],\n  \"gherkin_feature\": \"@review_required\\nFeature: Checkout Performance\\n\\n  Scenario: Checkout page loads within acceptable time on mobile\\n    Given a user is on a mobile device with a 4G connection\\n    When the user navigates to the checkout page\\n    Then the page should load within 2.5 seconds\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3trp3/k1fL9beLWXlPgfXLBKjhRIqAK3O+Oso9COhftxxRatehwraLtJM+Xl0tQgP1qnkp+8/Xz0qCa9qA0scgGTV5x/Hxa8p61vkn+wEl5i1KThYLpR+IKpAAyio5EjIMAIXccSFD3XB17pxjL5YjTJ/926IvPC5LPgNtkSvM4iKS2HCXJWWZwNvYbiytrKtBM6cPcbiAahPzEf+WddDXrx0127h/XOuR+wp24TCGX"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 876,
+      "totalTokenCount": 2004,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "AnUta7mgJI_ZjNAP5tWB4AE"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "quickly",
+        "explanation": "The term 'quickly' is subjective and lacks a quantifiable performance metric (e.g., Largest Contentful Paint, Time to Interactive).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "QA cannot verify compliance; developers lack a target to optimize against.",
+        "question": "What is the specific target load time in seconds for the checkout page on mobile devices?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "mobile",
+        "explanation": "The requirement does not specify the mobile environment (e.g., network speed, device type, browser).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Performance testing results will vary significantly based on the testing environment.",
+        "question": "What are the target network conditions (e.g., 4G, 3G) and device profiles for this requirement?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "The checkout page shall achieve a Largest Contentful Paint (LCP) of 2.5 seconds or less on mobile devices under 4G network conditions, as measured by standard browser performance APIs.",
+    "acceptance_criteria": [
+      "Checkout page LCP is <= 2.5 seconds on mobile devices.",
+      "Performance is tested on 4G network simulation.",
+      "Performance is tested on standard mobile browser viewport."
+    ],
+    "assumptions": [
+      "The client has defined 'mobile' as standard smartphone viewports.",
+      "The performance metric used for 'load' is Largest Contentful Paint (LCP)."
+    ],
+    "gherkin_feature": "@review_required\nFeature: Checkout Performance\n\n  Scenario: Checkout page loads within acceptable time on mobile\n    Given a user is on a mobile device with a 4G connection\n    When the user navigates to the checkout page\n    Then the page should load within 2.5 seconds",
+    "summary": "The requirement is a non-functional performance goal lacking specific metrics, baseline, or technical context, making it untestable as written.",
+    "coverage_notes": [
+      "REQ-001: Performance testing coverage is currently blocked pending confirmation of specific load time metrics and network conditions."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want checkout to load quickly on mobile.",
+        "proposed": "As a buyer, I want the checkout page to load within 2.5 seconds on mobile devices so that I can complete my purchase without delay.",
+        "reason": "Provides a measurable performance threshold to allow for objective verification.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify checkout page load time under 4G conditions",
+        "category": "nonfunctional",
+        "priority": "P1",
+        "preconditions": "Mobile device emulator set to 4G network profile.",
+        "data": "URL: /checkout",
+        "steps": [
+          "Open browser on mobile emulator",
+          "Navigate to checkout page",
+          "Measure LCP using performance monitoring tool"
+        ],
+        "expected": "LCP is less than or equal to 2.5 seconds."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 4015
+}

@@ -1,0 +1,46 @@
+{
+  "id": "A18",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:31:13.598Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:31:23.016Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified. It lacks definitions for 'important account changes', the notification delivery mechanism, and user configuration capabilities.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"important\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'important' is subjective and not defined within the business context.\",\n      \"severity\": \"high\",\n      \"impact\": \"QA cannot determine which events trigger an alert, making it impossible to verify the feature.\",\n      \"question\": \"What specific account events (e.g., password change, email update, login from new device) are classified as 'important'?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"alerts\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The delivery channel (Email, SMS, Push, In-app) and the format of the alert are not specified.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Development and testing cannot verify the integration or the user experience of the notification.\",\n      \"question\": \"Through which channels should these alerts be sent?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"The system shall provide automated notifications to the user for the following account security events: password changes, email address updates, and logins from unrecognized devices. Notifications shall be delivered via the user's primary registered email address within 60 seconds of the event occurrence.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a user I want alerts only for important account changes.\",\n      \"proposed\": \"The system shall send email alerts to the user upon the following events: 1. Password change, 2. Email address change, 3. Login from a new device. Alerts must be sent within 60 seconds of the event.\",\n      \"reason\": \"Defines specific triggers and delivery channels to make the requirement testable.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System sends an email when the password is changed.\",\n    \"System sends an email when the email address is updated.\",\n    \"System sends an email when a login occurs from a new IP address.\",\n    \"No alerts are sent for non-security related account updates (e.g., profile picture change).\",\n    \"Alerts are delivered within 60 seconds.\"\n  ],\n  \"assumptions\": [\n    \"The system has a pre-existing mechanism to identify 'new devices'.\",\n    \"The user has a verified email address on file.\",\n    \"The system has an integrated email service provider.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional coverage: Password change, Email change, New device login.\",\n    \"Missing coverage: User preference settings (e.g., ability to opt-out), multi-channel support, and error handling for failed email delivery.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify alert on password change\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in with a valid email.\",\n      \"data\": \"New password: 'NewPassword123!'\",\n      \"steps\": [\n        \"Navigate to account settings\",\n        \"Update password\",\n        \"Check registered email inbox\"\n      ],\n      \"expected\": \"An email notification regarding the password change is received within 60 seconds.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify no alert on non-important change\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Profile display name: 'NewName'\",\n      \"steps\": [\n        \"Update display name\",\n        \"Check registered email inbox\"\n      ],\n      \"expected\": \"No email notification is received.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Account Security Alerts\\n  As a user\\n  I want to receive alerts for important account changes\\n  So that I can monitor my account security\\n\\n  @review_required\\n  Scenario Outline: Receive alerts for critical account changes\\n    Given the user has performed a <change_type>\\n    Then the system should send an alert to the user's email\\n    And the alert should be delivered within 60 seconds\\n\\n    Examples:\\n      | change_type           |\\n      | password change       |\\n      | email address update  |\\n      | new device login      |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3udeU6VrmQXKUsyOhyx6jKPQeOYUgTubbOmGzHACajP6Nbkl2uW5A45kCnXmIbqc/XreTV0XoRea0bGB+WU26bs5enUikh8Nktpqq9ArxK2GyUp0sFKb8zJ+Mnpz+Des3xDNUO44LYKtfnOylPtjfP+JEVpJI2i82upuYIgUOhPsKdTEYhqyZnq2bMZSGK7Fiqmjkx3XW8s6p8Y9By4IWM2vKmo9Aq2/0SPi0G8UHXc"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 1155,
+      "totalTokenCount": 2283,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "CnMta9-BE-nD4t4P2JDsmA8"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 17682
+}

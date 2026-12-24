@@ -1,0 +1,121 @@
+{
+  "id": "A14",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:24:27.604Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:24:45.315Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a critical logical conflict regarding data retention and deletion policies, making it impossible to implement as stated.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement demands immediate erasure of all data while simultaneously requiring the profile to be kept for 30 days. These two states are mutually exclusive.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define the system state after deletion; data privacy compliance risks.\",\n      \"question\": \"Should the profile be soft-deleted (hidden) for 30 days before permanent erasure, or is 'profile' considered separate from 'all data'?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 5,\n    \"completeness\": 0,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered user, I want to delete my account. Upon confirmation, the system shall initiate a 30-day soft-deletion period where the profile is inaccessible to the user and public, followed by the permanent erasure of all associated personal data.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"proposed\": \"initiate a 30-day soft-deletion period followed by permanent data erasure\",\n      \"reason\": \"Resolves the logical conflict between immediate deletion and the 30-day retention period.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"User can trigger account deletion via confirmation dialog.\",\n    \"System sets account status to 'Pending Deletion' for 30 days.\",\n    \"User profile is hidden from public view immediately after confirmation.\",\n    \"System permanently purges all user data after the 30-day period expires.\"\n  ],\n  \"assumptions\": [\n    \"The 30-day period is a 'soft-delete' state where data is recoverable by admins if requested.\",\n    \"No legal requirement mandates immediate hard-deletion that overrides the 30-day retention.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for trigger, state transition, and purge logic.\",\n    \"Missing: Definition of what constitutes 'all data' (e.g., logs, backups, transaction history).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify account deletion trigger\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Account ID: 123\",\n      \"steps\": [\n        \"Navigate to settings\",\n        \"Click delete account\",\n        \"Confirm deletion\"\n      ],\n      \"expected\": \"Account status changes to 'Pending Deletion' and user is logged out.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify profile visibility during soft-delete\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Account is in 'Pending Deletion' state.\",\n      \"data\": \"Account ID: 123\",\n      \"steps\": [\n        \"Attempt to access profile via public URL\"\n      ],\n      \"expected\": \"System returns 404 Not Found or Access Denied.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Account Deletion\\n  @review_required\\n  Scenario: User confirms account deletion\\n    Given I am a logged in user\\n    When I confirm the account deletion\\n    Then my profile should be hidden from public view\\n    And my data should be permanently erased after 30 days\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sHNTG5eZ1yoRGgnLcPxrwv7nMZj/f5HERxKoFRmBRDw5xiqUS5XYXj5ARwjHSo6l/sbv6dCIaMjbULsd6DMKoUyFDffJjW6ue3NFG56ZyTE8JE0/xWwcuzqz5mwSYar92g+fr+Jh+xA1IMi0SwpAxiQJfD5/a7l+t1my2AfaWuvyNdghiPYcCoG4ElFpgJKHChNdj8eIq5tnCUhE1eUQDard1GAAq4W5wn3EkZrI0V"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1221,
+      "candidatesTokenCount": 957,
+      "totalTokenCount": 2178,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1221
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "fHEta_P4JOj5694PqMLN0Q0"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Conflict",
+        "word": "erase all my data immediately and keep my profile for 30 days",
+        "explanation": "The requirement demands immediate erasure of all data while simultaneously requiring the profile to be kept for 30 days. These two states are mutually exclusive.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define the system state after deletion; data privacy compliance risks.",
+        "question": "Should the profile be soft-deleted (hidden) for 30 days before permanent erasure, or is 'profile' considered separate from 'all data'?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 5,
+      "completeness": 0,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered user, I want to delete my account. Upon confirmation, the system shall initiate a 30-day soft-deletion period where the profile is inaccessible to the user and public, followed by the permanent erasure of all associated personal data.",
+    "acceptance_criteria": [
+      "User can trigger account deletion via confirmation dialog.",
+      "System sets account status to 'Pending Deletion' for 30 days.",
+      "User profile is hidden from public view immediately after confirmation.",
+      "System permanently purges all user data after the 30-day period expires."
+    ],
+    "assumptions": [
+      "The 30-day period is a 'soft-delete' state where data is recoverable by admins if requested.",
+      "No legal requirement mandates immediate hard-deletion that overrides the 30-day retention."
+    ],
+    "gherkin_feature": "Feature: Account Deletion\n  @review_required\n  Scenario: User confirms account deletion\n    Given I am a logged in user\n    When I confirm the account deletion\n    Then my profile should be hidden from public view\n    And my data should be permanently erased after 30 days",
+    "summary": "The requirement contains a critical logical conflict regarding data retention and deletion policies, making it impossible to implement as stated.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for trigger, state transition, and purge logic.",
+      "Missing: Definition of what constitutes 'all data' (e.g., logs, backups, transaction history)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "erase all my data immediately and keep my profile for 30 days",
+        "proposed": "initiate a 30-day soft-deletion period followed by permanent data erasure",
+        "reason": "Resolves the logical conflict between immediate deletion and the 30-day retention period.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify account deletion trigger",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in.",
+        "data": "Account ID: 123",
+        "steps": [
+          "Navigate to settings",
+          "Click delete account",
+          "Confirm deletion"
+        ],
+        "expected": "Account status changes to 'Pending Deletion' and user is logged out."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify profile visibility during soft-delete",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Account is in 'Pending Deletion' state.",
+        "data": "Account ID: 123",
+        "steps": [
+          "Attempt to access profile via public URL"
+        ],
+        "expected": "System returns 404 Not Found or Access Denied."
+      }
+    ],
+    "testability_score": 18
+  },
+  "durationMs": 20683
+}

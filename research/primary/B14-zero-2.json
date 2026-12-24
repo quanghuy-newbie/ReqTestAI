@@ -1,0 +1,122 @@
+{
+  "id": "B14",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:25:21.700Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:25:42.715Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is concise but lacks critical operational details regarding system behavior during the transition of booking status, notification protocols, and conflict resolution for pending requests.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"close a date\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if 'closing' a date is a permanent action or if it can be reverted. It also fails to define the state of 'pending' bookings at the moment of closure.\",\n      \"severity\": \"high\",\n      \"impact\": \"Ambiguity in handling pending bookings may lead to inconsistent data states or customer dissatisfaction.\",\n      \"question\": \"Should pending bookings be automatically rejected, kept as-is, or require manual host intervention upon closing a date?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 6,\n    \"measurability\": 5,\n    \"completeness\": 3,\n    \"determinism\": 4\n  },\n  \"improved_requirement\": \"As a host, I want to mark specific dates as 'Unavailable' to prevent new booking requests. When a date is marked as unavailable: 1. The system must reject all new booking requests for that date. 2. Existing confirmed bookings must remain active and unaffected. 3. Pending booking requests must be [CẦN XÁC NHẬN: automatically rejected/notified to host for manual action]. 4. The host must be able to revert the 'Unavailable' status to 'Available' at any time.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"Reject new bookings on that date and preserve existing bookings.\",\n      \"proposed\": \"Reject new booking requests, maintain existing confirmed bookings, and define handling for pending requests.\",\n      \"reason\": \"Clarifies the scope of booking states to prevent logic errors during implementation.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System successfully blocks new booking requests for the selected date.\",\n    \"Existing confirmed bookings remain visible and active in the host dashboard.\",\n    \"Host can toggle the date status between Available and Unavailable.\",\n    \"System provides feedback to the user when attempting to book a closed date.\"\n  ],\n  \"assumptions\": [\n    \"The system has an existing booking management module.\",\n    \"The 'date' refers to a calendar day in the host's local timezone.\",\n    \"Confirmed bookings are defined by a specific status flag in the database.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covered: New booking rejection, existing booking preservation.\",\n    \"Missing: Handling of pending requests, UI feedback mechanism, and audit logging for status changes.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify new booking rejection for closed date\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Host has closed a specific date.\",\n      \"data\": \"Date: 2023-12-25, Status: Closed\",\n      \"steps\": [\n        \"Navigate to booking page for 2023-12-25\",\n        \"Attempt to submit a new booking request\"\n      ],\n      \"expected\": \"System displays an error message and prevents booking submission.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify existing booking preservation\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"A confirmed booking exists for 2023-12-25.\",\n      \"data\": \"Date: 2023-12-25, BookingID: B123\",\n      \"steps\": [\n        \"Host closes 2023-12-25\",\n        \"Check status of BookingID B123\"\n      ],\n      \"expected\": \"Booking B123 remains in 'Confirmed' status.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Host Date Management\\n\\n  Scenario: Successfully close a date to new bookings\\n    Given a host has a property with available dates\\n    When the host marks '2023-12-25' as closed\\n    Then the system should reject any new booking requests for '2023-12-25'\\n    And existing confirmed bookings for '2023-12-25' should remain active\\n\\n  Scenario Outline: Prevent new bookings on closed dates\\n    Given the date '<date>' is closed by the host\\n    When a guest attempts to book '<date>'\\n    Then the system should show an error 'Date is unavailable'\\n    Examples:\\n      | date       |\\n      | 2023-12-25 |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3sb5paqbD8bA+p4dQY7bYDg+3P+THK5YMW3ACZiJeh8sf3OKX99zLGL7a/H3Fgk4M+VU7X3/Y87Zwynchadafn2dYIC4SjhgT6520+j8MJtlFDesXtPQB8UoenkEe9rhkW7anK0D1IfgWy7EwLeM1hWoDdG/90dPcNRxpYExb4pwaXAYsM3CJdDY9pegCjYMswXndZIWizmQBJqn53Z0SVsVhH+YE3zDuhIFIzn1k4="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1137,
+      "candidatesTokenCount": 1162,
+      "totalTokenCount": 2299,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1137
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "tnEta4W4COyR3LUPkL3SkQ0"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "close a date",
+        "explanation": "The requirement does not specify if 'closing' a date is a permanent action or if it can be reverted. It also fails to define the state of 'pending' bookings at the moment of closure.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in handling pending bookings may lead to inconsistent data states or customer dissatisfaction.",
+        "question": "Should pending bookings be automatically rejected, kept as-is, or require manual host intervention upon closing a date?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 6,
+      "measurability": 5,
+      "completeness": 3,
+      "determinism": 4
+    },
+    "improved_requirement": "As a host, I want to mark specific dates as 'Unavailable' to prevent new booking requests. When a date is marked as unavailable: 1. The system must reject all new booking requests for that date. 2. Existing confirmed bookings must remain active and unaffected. 3. Pending booking requests must be [CẦN XÁC NHẬN: automatically rejected/notified to host for manual action]. 4. The host must be able to revert the 'Unavailable' status to 'Available' at any time.",
+    "acceptance_criteria": [
+      "System successfully blocks new booking requests for the selected date.",
+      "Existing confirmed bookings remain visible and active in the host dashboard.",
+      "Host can toggle the date status between Available and Unavailable.",
+      "System provides feedback to the user when attempting to book a closed date."
+    ],
+    "assumptions": [
+      "The system has an existing booking management module.",
+      "The 'date' refers to a calendar day in the host's local timezone.",
+      "Confirmed bookings are defined by a specific status flag in the database."
+    ],
+    "gherkin_feature": "Feature: Host Date Management\n\n  Scenario: Successfully close a date to new bookings\n    Given a host has a property with available dates\n    When the host marks '2023-12-25' as closed\n    Then the system should reject any new booking requests for '2023-12-25'\n    And existing confirmed bookings for '2023-12-25' should remain active\n\n  Scenario Outline: Prevent new bookings on closed dates\n    Given the date '<date>' is closed by the host\n    When a guest attempts to book '<date>'\n    Then the system should show an error 'Date is unavailable'\n    Examples:\n      | date       |\n      | 2023-12-25 |",
+    "summary": "The requirement is concise but lacks critical operational details regarding system behavior during the transition of booking status, notification protocols, and conflict resolution for pending requests.",
+    "coverage_notes": [
+      "REQ-001 covered: New booking rejection, existing booking preservation.",
+      "Missing: Handling of pending requests, UI feedback mechanism, and audit logging for status changes."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "Reject new bookings on that date and preserve existing bookings.",
+        "proposed": "Reject new booking requests, maintain existing confirmed bookings, and define handling for pending requests.",
+        "reason": "Clarifies the scope of booking states to prevent logic errors during implementation.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify new booking rejection for closed date",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Host has closed a specific date.",
+        "data": "Date: 2023-12-25, Status: Closed",
+        "steps": [
+          "Navigate to booking page for 2023-12-25",
+          "Attempt to submit a new booking request"
+        ],
+        "expected": "System displays an error message and prevents booking submission."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify existing booking preservation",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "A confirmed booking exists for 2023-12-25.",
+        "data": "Date: 2023-12-25, BookingID: B123",
+        "steps": [
+          "Host closes 2023-12-25",
+          "Check status of BookingID B123"
+        ],
+        "expected": "Booking B123 remains in 'Confirmed' status."
+      }
+    ],
+    "testability_score": 45
+  },
+  "durationMs": 24438
+}

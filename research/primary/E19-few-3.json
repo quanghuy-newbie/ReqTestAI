@@ -1,0 +1,132 @@
+{
+  "id": "E19",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:34:28.362Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:34:48.013Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks critical business rules regarding the 'allowed period' and the state of the order during which a change is permitted.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"allowed period\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'allowed period' is not defined. It is unclear if this is a time window (e.g., 30 minutes after order), a status-based window (e.g., before 'Processing'), or a dynamic calculation.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to implement or test the validation logic for address changes.\",\n      \"question\": \"What is the specific definition or business rule for the 'allowed period'?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"change\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if address changes are restricted by geography (e.g., same city/country) or if they trigger recalculations of shipping fees or tax.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential financial loss or logistical errors if address changes are unrestricted.\",\n      \"question\": \"Are there constraints on the new address (e.g., same region) or financial implications for changing the address?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a customer, I want to update my delivery address for an existing order, provided the order status is 'Pending' and the request is made within 60 minutes of order placement, to ensure accurate delivery.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"within the allowed period\",\n      \"proposed\": \"within 60 minutes of order placement and before the order status changes to 'Processing'\",\n      \"reason\": \"Provides a measurable time constraint and a clear state-based boundary for the operation.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify that the address update button is visible only when the order status is 'Pending'.\",\n    \"Verify that the system prevents address changes after 60 minutes from the order timestamp.\",\n    \"Verify that the system validates the new address format.\",\n    \"Verify that the user receives a confirmation notification after a successful address change.\"\n  ],\n  \"assumptions\": [\n    \"The system tracks order status transitions.\",\n    \"The system records the exact timestamp of order placement.\",\n    \"The user has an active account and is authenticated.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for time-based validation and status-based validation.\",\n    \"Missing: Logic for address validation (e.g., service area check) and financial impact handling.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful address change within time limit\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Pending', time elapsed is 30 minutes.\",\n      \"data\": \"New address: 123 New St, City, Country\",\n      \"steps\": [\"Navigate to order details\", \"Click 'Change Address'\", \"Enter new address\", \"Submit\"],\n      \"expected\": \"Address is updated successfully and confirmation is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject address change after time limit\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Pending', time elapsed is 61 minutes.\",\n      \"data\": \"New address: 123 New St, City, Country\",\n      \"steps\": [\"Navigate to order details\"],\n      \"expected\": \"'Change Address' option is disabled or hidden.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Change Delivery Address\\n\\n  @review_required\\n  Scenario Outline: Customer attempts to change delivery address\\n    Given a customer has an order with status \\\"<status>\\\"\\n    And the time elapsed since order placement is <minutes> minutes\\n    When the customer attempts to change the delivery address\\n    Then the system should <result> the change\\n\\n    Examples:\\n      | status  | minutes | result  |\\n      | Pending | 30      | allow   |\\n      | Pending | 61      | reject  |\\n      | Shipped | 10      | reject  |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vYCApNowPP7PEQ8IiwP19S1SX7av9cAvFHXS4Kv+65j8rKzZrAu3ftAcxOr1kvm7n4p/8raK5oQNTBBC81vvtOeHV6NV+0/MkApCp5TPNHqCA31s9Al1PPh7tv8Hs4GMik5hvMRiW9pu8Js17ooc/6t0sajaqhLPeG5GnuvBjECm81pr0zVFHPlTuXoiB6QPfVrgWzLLI4iuwRSIFeL4LUl8WZ/MvWVFANvJQIrsGG"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1209,
+      "candidatesTokenCount": 1135,
+      "totalTokenCount": 2344,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1209
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "13Mta57KErjQg8UPupHvmQI"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "allowed period",
+        "explanation": "The term 'allowed period' is not defined. It is unclear if this is a time window (e.g., 30 minutes after order), a status-based window (e.g., before 'Processing'), or a dynamic calculation.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to implement or test the validation logic for address changes.",
+        "question": "What is the specific definition or business rule for the 'allowed period'?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "change",
+        "explanation": "The requirement does not specify if address changes are restricted by geography (e.g., same city/country) or if they trigger recalculations of shipping fees or tax.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Potential financial loss or logistical errors if address changes are unrestricted.",
+        "question": "Are there constraints on the new address (e.g., same region) or financial implications for changing the address?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a customer, I want to update my delivery address for an existing order, provided the order status is 'Pending' and the request is made within 60 minutes of order placement, to ensure accurate delivery.",
+    "acceptance_criteria": [
+      "Verify that the address update button is visible only when the order status is 'Pending'.",
+      "Verify that the system prevents address changes after 60 minutes from the order timestamp.",
+      "Verify that the system validates the new address format.",
+      "Verify that the user receives a confirmation notification after a successful address change."
+    ],
+    "assumptions": [
+      "The system tracks order status transitions.",
+      "The system records the exact timestamp of order placement.",
+      "The user has an active account and is authenticated."
+    ],
+    "gherkin_feature": "Feature: Change Delivery Address\n\n  @review_required\n  Scenario Outline: Customer attempts to change delivery address\n    Given a customer has an order with status \"<status>\"\n    And the time elapsed since order placement is <minutes> minutes\n    When the customer attempts to change the delivery address\n    Then the system should <result> the change\n\n    Examples:\n      | status  | minutes | result  |\n      | Pending | 30      | allow   |\n      | Pending | 61      | reject  |\n      | Shipped | 10      | reject  |",
+    "summary": "The requirement is highly ambiguous and lacks critical business rules regarding the 'allowed period' and the state of the order during which a change is permitted.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for time-based validation and status-based validation.",
+      "Missing: Logic for address validation (e.g., service area check) and financial impact handling."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "within the allowed period",
+        "proposed": "within 60 minutes of order placement and before the order status changes to 'Processing'",
+        "reason": "Provides a measurable time constraint and a clear state-based boundary for the operation.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful address change within time limit",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Order status is 'Pending', time elapsed is 30 minutes.",
+        "data": "New address: 123 New St, City, Country",
+        "steps": [
+          "Navigate to order details",
+          "Click 'Change Address'",
+          "Enter new address",
+          "Submit"
+        ],
+        "expected": "Address is updated successfully and confirmation is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Reject address change after time limit",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Order status is 'Pending', time elapsed is 61 minutes.",
+        "data": "New address: 123 New St, City, Country",
+        "steps": [
+          "Navigate to order details"
+        ],
+        "expected": "'Change Address' option is disabled or hidden."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 23179
+}

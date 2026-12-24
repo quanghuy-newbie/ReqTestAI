@@ -1,0 +1,136 @@
+{
+  "id": "E07",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:20:06.961Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:20:06.962Z",
+      "status": 429,
+      "reason": "RESOURCE_EXHAUSTED",
+      "quota": [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+      ]
+    },
+    {
+      "date": "2026-12-24T19:21:12.077Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks actionable criteria for implementation or testing. It fails to define what constitutes a 'special deal' or how the 'clear indication' should be presented to the user.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"clear indication\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'clear indication' is subjective and lacks UI/UX specifications (e.g., visual badges, text labels, color coding).\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers and designers cannot implement a consistent feature; testers cannot verify success.\",\n      \"question\": \"What specific UI elements or visual cues constitute a 'clear indication' for a special deal?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"special deals\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'special deals' is undefined. It is unclear if this refers to price discounts, bundle offers, or limited-time promotions.\",\n      \"severity\": \"high\",\n      \"impact\": \"The system cannot identify which products or categories require the indication.\",\n      \"question\": \"What business rules define a product as having a 'special deal'?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 0,\n    \"measurability\": 0,\n    \"completeness\": 0,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a shopper, I want products with active promotional discounts to be marked with a 'Special Deal' badge on the product listing page and product detail page, so that I can easily identify discounted items.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want a clear indication of special deals.\",\n      \"proposed\": \"As a shopper, I want products with active promotional discounts to be marked with a 'Special Deal' badge on the product listing page and product detail page.\",\n      \"reason\": \"Provides specific UI requirements and scope for the feature.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"A 'Special Deal' badge is visible on products with an active discount.\",\n    \"The badge is displayed on both the product listing page and the product detail page.\",\n    \"Products without active discounts do not display the badge.\"\n  ],\n  \"assumptions\": [\n    \"A 'special deal' is defined as any product with an active price reduction.\",\n    \"The system has a backend flag or logic to identify discounted products.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Partially covered by test cases. Missing definition of 'clear indication' and 'special deal' logic.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify badge visibility on discounted product\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Product exists with an active discount.\",\n      \"data\": \"Product ID: 123, Discount: 10%\",\n      \"steps\": [\n        \"Navigate to the product listing page.\",\n        \"Locate product 123.\"\n      ],\n      \"expected\": \"A 'Special Deal' badge is displayed on the product card.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify absence of badge on non-discounted product\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Product exists with no active discount.\",\n      \"data\": \"Product ID: 456, Discount: 0%\",\n      \"steps\": [\n        \"Navigate to the product listing page.\",\n        \"Locate product 456.\"\n      ],\n      \"expected\": \"No 'Special Deal' badge is displayed on the product card.\"\n    }\n  ],\n  \"gherkin_feature\": \"@review_required\\nFeature: Special Deal Indication\\n\\n  Scenario: Display badge for discounted products\\n    Given a shopper is on the product listing page\\n    When there are products with active discounts\\n    Then the shopper should see a 'Special Deal' badge on those products\\n\\n  Scenario: Do not display badge for regular products\\n    Given a shopper is on the product listing page\\n    When there are products without active discounts\\n    Then the shopper should not see a 'Special Deal' badge on those products\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sT7WD7pS5Oxel7dnJM4798aiZwXMk/1dV2ivYPBv3ODhj6bDJejP7ax8gUgpHf/Fi27RZ+Ncc0q5smaMv77pq9Utcupb4gjr4ReF5rutrs8trYQXSTrz7+gNqFV6BJQkdPMmcuNgSc7wjy4/cAvb8F4aOTFBcLzRUg3vd7EhD15LpuS3jR7H1qA10Dioq+vhEYn4s+8WPyaiw1zEPC/rsAJioRwZKkA1ff/lRO5IsY"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1206,
+      "candidatesTokenCount": 1087,
+      "totalTokenCount": 2293,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1206
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "p3Ata-HtG_m_694PrfC5sQw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "clear indication",
+        "explanation": "The term 'clear indication' is subjective and lacks UI/UX specifications (e.g., visual badges, text labels, color coding).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers and designers cannot implement a consistent feature; testers cannot verify success.",
+        "question": "What specific UI elements or visual cues constitute a 'clear indication' for a special deal?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "special deals",
+        "explanation": "The scope of 'special deals' is undefined. It is unclear if this refers to price discounts, bundle offers, or limited-time promotions.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "The system cannot identify which products or categories require the indication.",
+        "question": "What business rules define a product as having a 'special deal'?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 0,
+      "measurability": 0,
+      "completeness": 0,
+      "determinism": 0
+    },
+    "improved_requirement": "As a shopper, I want products with active promotional discounts to be marked with a 'Special Deal' badge on the product listing page and product detail page, so that I can easily identify discounted items.",
+    "acceptance_criteria": [
+      "A 'Special Deal' badge is visible on products with an active discount.",
+      "The badge is displayed on both the product listing page and the product detail page.",
+      "Products without active discounts do not display the badge."
+    ],
+    "assumptions": [
+      "A 'special deal' is defined as any product with an active price reduction.",
+      "The system has a backend flag or logic to identify discounted products."
+    ],
+    "gherkin_feature": "@review_required\nFeature: Special Deal Indication\n\n  Scenario: Display badge for discounted products\n    Given a shopper is on the product listing page\n    When there are products with active discounts\n    Then the shopper should see a 'Special Deal' badge on those products\n\n  Scenario: Do not display badge for regular products\n    Given a shopper is on the product listing page\n    When there are products without active discounts\n    Then the shopper should not see a 'Special Deal' badge on those products",
+    "summary": "The requirement is highly ambiguous and lacks actionable criteria for implementation or testing. It fails to define what constitutes a 'special deal' or how the 'clear indication' should be presented to the user.",
+    "coverage_notes": [
+      "REQ-001: Partially covered by test cases. Missing definition of 'clear indication' and 'special deal' logic."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a shopper I want a clear indication of special deals.",
+        "proposed": "As a shopper, I want products with active promotional discounts to be marked with a 'Special Deal' badge on the product listing page and product detail page.",
+        "reason": "Provides specific UI requirements and scope for the feature.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify badge visibility on discounted product",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Product exists with an active discount.",
+        "data": "Product ID: 123, Discount: 10%",
+        "steps": [
+          "Navigate to the product listing page.",
+          "Locate product 123."
+        ],
+        "expected": "A 'Special Deal' badge is displayed on the product card."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify absence of badge on non-discounted product",
+        "category": "negative",
+        "priority": "P2",
+        "preconditions": "Product exists with no active discount.",
+        "data": "Product ID: 456, Discount: 0%",
+        "steps": [
+          "Navigate to the product listing page.",
+          "Locate product 456."
+        ],
+        "expected": "No 'Special Deal' badge is displayed on the product card."
+      }
+    ],
+    "testability_score": 0
+  },
+  "durationMs": 68777
+}

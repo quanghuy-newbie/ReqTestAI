@@ -1,0 +1,117 @@
+{
+  "id": "E12",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:23:24.284Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:43.815Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified, lacking definitions for 'qualifying orders', point calculation logic, and user eligibility.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"qualifying orders\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'qualifying' is undefined. It is unclear if this refers to order value, product category, or payment method.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot design test cases for eligibility or point calculation.\",\n      \"question\": \"What are the specific criteria that define an order as 'qualifying'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"earn points\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The conversion rate or formula for earning points is missing.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to verify the correctness of the points balance after a transaction.\",\n      \"question\": \"What is the formula or conversion rate for points per currency unit spent?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered customer, I want to earn loyalty points for every completed order that meets the minimum purchase threshold of [CẦN XÁC NHẬN] currency units, excluding tax and shipping fees, at a rate of [CẦN XÁC NHẬN] points per unit of currency spent, so that I can redeem them for future discounts.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to earn points for qualifying orders.\",\n      \"proposed\": \"As a registered customer, I want to earn loyalty points for every completed order that meets the minimum purchase threshold of [CẦN XÁC NHẬN] currency units, excluding tax and shipping fees, at a rate of [CẦN XÁC NHẬN] points per unit of currency spent.\",\n      \"reason\": \"Defines the actor, the specific conditions for qualification, and the need for a calculation formula.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Points are credited only after the order status is 'Completed'.\",\n    \"Points are calculated based on the net order value excluding tax and shipping.\",\n    \"Points are not awarded for orders below the minimum threshold.\",\n    \"Points are reflected in the user's profile balance immediately upon order completion.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a user profile with a points balance.\",\n    \"The system has an order status tracking mechanism.\",\n    \"Points are non-transferable between users.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Partial coverage. Logic for point calculation and qualification criteria is missing and requires business input.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify points are not earned for orders below threshold\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in; Minimum threshold is 10 units.\",\n      \"data\": \"Order value = 5 units\",\n      \"steps\": [\n        \"Place an order for 5 units\",\n        \"Complete the order\",\n        \"Check user points balance\"\n      ],\n      \"expected\": \"Points balance remains unchanged.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Loyalty Points Earn\\n  @review_required\\n  Scenario Outline: Earn points for qualifying orders\\n    Given a customer has placed an order of <amount>\\n    When the order status changes to 'Completed'\\n    Then the customer should receive <points> points\\n\\n    Examples:\\n      | amount | points | note |\\n      | 100    | 10     | [CẦN XÁC NHẬN] |\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3sHemveVol8pUQRjtY/dnZMXWSaJM7Gdkv0sFXyYELna9j3uBUdWgZxLYt2Km7bXgsdKqJtTOpbCFdAAyPUDNHMrsqtYujwCcT8bnk7ElSy0ovQuHrdmKfurLmg52/Xq3zmcu7GAArfIkNBQg74iTo5qk9fpf+C9Re5CJQ1esvrnc0VyjiJrcZuEdYLoojWiJ6wNV2kL6YBlNy3MPRzHqZTXeSBpvIrr9NsoT73H+M="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 973,
+      "totalTokenCount": 2101,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "P3Eta_KEBoSp4t4PnO_TgQc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "qualifying orders",
+        "explanation": "The term 'qualifying' is undefined. It is unclear if this refers to order value, product category, or payment method.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot design test cases for eligibility or point calculation.",
+        "question": "What are the specific criteria that define an order as 'qualifying'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "earn points",
+        "explanation": "The conversion rate or formula for earning points is missing.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to verify the correctness of the points balance after a transaction.",
+        "question": "What is the formula or conversion rate for points per currency unit spent?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered customer, I want to earn loyalty points for every completed order that meets the minimum purchase threshold of [CẦN XÁC NHẬN] currency units, excluding tax and shipping fees, at a rate of [CẦN XÁC NHẬN] points per unit of currency spent, so that I can redeem them for future discounts.",
+    "acceptance_criteria": [
+      "Points are credited only after the order status is 'Completed'.",
+      "Points are calculated based on the net order value excluding tax and shipping.",
+      "Points are not awarded for orders below the minimum threshold.",
+      "Points are reflected in the user's profile balance immediately upon order completion."
+    ],
+    "assumptions": [
+      "The system maintains a user profile with a points balance.",
+      "The system has an order status tracking mechanism.",
+      "Points are non-transferable between users."
+    ],
+    "gherkin_feature": "Feature: Loyalty Points Earn\n  @review_required\n  Scenario Outline: Earn points for qualifying orders\n    Given a customer has placed an order of <amount>\n    When the order status changes to 'Completed'\n    Then the customer should receive <points> points\n\n    Examples:\n      | amount | points | note |\n      | 100    | 10     | [CẦN XÁC NHẬN] |",
+    "summary": "The requirement is critically underspecified, lacking definitions for 'qualifying orders', point calculation logic, and user eligibility.",
+    "coverage_notes": [
+      "REQ-001: Partial coverage. Logic for point calculation and qualification criteria is missing and requires business input."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to earn points for qualifying orders.",
+        "proposed": "As a registered customer, I want to earn loyalty points for every completed order that meets the minimum purchase threshold of [CẦN XÁC NHẬN] currency units, excluding tax and shipping fees, at a rate of [CẦN XÁC NHẬN] points per unit of currency spent.",
+        "reason": "Defines the actor, the specific conditions for qualification, and the need for a calculation formula.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify points are not earned for orders below threshold",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User is logged in; Minimum threshold is 10 units.",
+        "data": "Order value = 5 units",
+        "steps": [
+          "Place an order for 5 units",
+          "Complete the order",
+          "Check user points balance"
+        ],
+        "expected": "Points balance remains unchanged."
+      }
+    ],
+    "testability_score": 8
+  },
+  "durationMs": 47242
+}

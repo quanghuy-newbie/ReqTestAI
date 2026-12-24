@@ -1,0 +1,135 @@
+{
+  "id": "B07",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:22:46.408Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:22:54.615Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement describes a basic rescheduling flow for a patient but lacks critical details regarding state transitions, notification requirements, and validation scope.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"reschedule\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'reschedule' does not define the time window allowed for changes (e.g., can a patient reschedule 5 minutes before the appointment?).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Testing cannot determine if late-stage rescheduling should be blocked.\",\n      \"question\": \"Is there a minimum time notice required before a visit can be rescheduled?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"original booking\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the system should notify the patient via email/SMS or if the original booking status remains 'Confirmed' or 'Active'.\",\n      \"severity\": \"low\",\n      \"impact\": \"Incomplete verification of system state consistency.\",\n      \"question\": \"What is the expected system status of the original booking after a failed reschedule attempt?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 6,\n    \"measurability\": 5,\n    \"completeness\": 4,\n    \"determinism\": 7\n  },\n  \"improved_requirement\": \"As a patient, I want to request a new date and time for an existing visit. If the requested slot is already occupied, the system must retain the original booking details unchanged and display an 'Slot unavailable' error message to the user.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"If the new slot is occupied, keep the original booking and show Slot unavailable.\",\n      \"proposed\": \"If the requested slot is occupied, the system shall maintain the original booking status and display an error message: 'Slot unavailable'.\",\n      \"reason\": \"Clarifies the system action and standardizes the error message format.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System retains original booking when new slot is taken.\",\n    \"System displays 'Slot unavailable' error when new slot is taken.\",\n    \"System updates booking to new slot when slot is available.\"\n  ],\n  \"assumptions\": [\n    \"The patient is already authenticated.\",\n    \"The system has a list of available slots to query.\",\n    \"The 'original booking' refers to a confirmed appointment in the database.\"\n  ],\n  \"coverage_notes\": [\n    \"Positive flow (successful reschedule) covered by test case TC-001.\",\n    \"Negative flow (occupied slot) covered by test case TC-002.\",\n    \"Boundary conditions (e.g., rescheduling to the same slot) are not explicitly defined and require clarification.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful reschedule to available slot\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Patient has an existing booking at 10:00 AM. 11:00 AM is free.\",\n      \"data\": \"New slot: 11:00 AM\",\n      \"steps\": [\n        \"Navigate to booking management\",\n        \"Select existing booking\",\n        \"Request 11:00 AM slot\",\n        \"Submit\"\n      ],\n      \"expected\": \"Booking is updated to 11:00 AM and confirmation is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Failed reschedule to occupied slot\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Patient has an existing booking at 10:00 AM. 11:00 AM is already booked by another patient.\",\n      \"data\": \"New slot: 11:00 AM\",\n      \"steps\": [\n        \"Navigate to booking management\",\n        \"Select existing booking\",\n        \"Request 11:00 AM slot\",\n        \"Submit\"\n      ],\n      \"expected\": \"Original booking remains at 10:00 AM and 'Slot unavailable' error is displayed.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Reschedule Visit\\n  As a patient\\n  I want to reschedule my visit\\n  So that I can manage my time effectively\\n\\n  Scenario: Attempt to reschedule to an occupied slot\\n    Given I have a booked visit at \\\"10:00 AM\\\"\\n    And the slot \\\"11:00 AM\\\" is already occupied\\n    When I request to reschedule to \\\"11:00 AM\\\"\\n    Then the system should show \\\"Slot unavailable\\\"\\n    And my booking should remain at \\\"10:00 AM\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3ulYuoulNHLDnYI+aIoZE2Gu+t0neVY5B6NHCd/S0LKWySb2qk8HbyJGipi0Jx/VVIwDsC24JNLddqAZrp7BsahY7xCA8JZskyXeAbHR3o0lcTTMJfpwt5HyIFFgUYNMz5jZVLmdCPVg+9Cjqn0CiSD1GvTEQPuXXC7FmRM/lMJ8yiiP7As8UWYvsy+1MN6zZr0cU4LZAAFx/oWUe+qhZJU+ioMMPLwrW69ZyoP54uO"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1220,
+      "candidatesTokenCount": 1179,
+      "totalTokenCount": 2399,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1220
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "DXEta_-NN9uK4t4P5Lj1oAY"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "reschedule",
+        "explanation": "The term 'reschedule' does not define the time window allowed for changes (e.g., can a patient reschedule 5 minutes before the appointment?).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Testing cannot determine if late-stage rescheduling should be blocked.",
+        "question": "Is there a minimum time notice required before a visit can be rescheduled?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "original booking",
+        "explanation": "The requirement does not specify if the system should notify the patient via email/SMS or if the original booking status remains 'Confirmed' or 'Active'.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Incomplete verification of system state consistency.",
+        "question": "What is the expected system status of the original booking after a failed reschedule attempt?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 6,
+      "measurability": 5,
+      "completeness": 4,
+      "determinism": 7
+    },
+    "improved_requirement": "As a patient, I want to request a new date and time for an existing visit. If the requested slot is already occupied, the system must retain the original booking details unchanged and display an 'Slot unavailable' error message to the user.",
+    "acceptance_criteria": [
+      "System retains original booking when new slot is taken.",
+      "System displays 'Slot unavailable' error when new slot is taken.",
+      "System updates booking to new slot when slot is available."
+    ],
+    "assumptions": [
+      "The patient is already authenticated.",
+      "The system has a list of available slots to query.",
+      "The 'original booking' refers to a confirmed appointment in the database."
+    ],
+    "gherkin_feature": "Feature: Reschedule Visit\n  As a patient\n  I want to reschedule my visit\n  So that I can manage my time effectively\n\n  Scenario: Attempt to reschedule to an occupied slot\n    Given I have a booked visit at \"10:00 AM\"\n    And the slot \"11:00 AM\" is already occupied\n    When I request to reschedule to \"11:00 AM\"\n    Then the system should show \"Slot unavailable\"\n    And my booking should remain at \"10:00 AM\"",
+    "summary": "The requirement describes a basic rescheduling flow for a patient but lacks critical details regarding state transitions, notification requirements, and validation scope.",
+    "coverage_notes": [
+      "Positive flow (successful reschedule) covered by test case TC-001.",
+      "Negative flow (occupied slot) covered by test case TC-002.",
+      "Boundary conditions (e.g., rescheduling to the same slot) are not explicitly defined and require clarification."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "If the new slot is occupied, keep the original booking and show Slot unavailable.",
+        "proposed": "If the requested slot is occupied, the system shall maintain the original booking status and display an error message: 'Slot unavailable'.",
+        "reason": "Clarifies the system action and standardizes the error message format.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful reschedule to available slot",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Patient has an existing booking at 10:00 AM. 11:00 AM is free.",
+        "data": "New slot: 11:00 AM",
+        "steps": [
+          "Navigate to booking management",
+          "Select existing booking",
+          "Request 11:00 AM slot",
+          "Submit"
+        ],
+        "expected": "Booking is updated to 11:00 AM and confirmation is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Failed reschedule to occupied slot",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Patient has an existing booking at 10:00 AM. 11:00 AM is already booked by another patient.",
+        "data": "New slot: 11:00 AM",
+        "steps": [
+          "Navigate to booking management",
+          "Select existing booking",
+          "Request 11:00 AM slot",
+          "Submit"
+        ],
+        "expected": "Original booking remains at 10:00 AM and 'Slot unavailable' error is displayed."
+      }
+    ],
+    "testability_score": 55
+  },
+  "durationMs": 11719
+}

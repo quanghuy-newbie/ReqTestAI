@@ -1,0 +1,131 @@
+{
+  "id": "B08",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:31:02.046Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:31:14.821Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks the necessary technical and business context to be testable. It fails to define 'nearest', the source of location data, or the fallback mechanism when location is unavailable.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"nearest\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'nearest' is subjective and lacks a defined radius, measurement method (geospatial distance vs. travel time), or reference point.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the sorting logic, and QA cannot verify the accuracy of the results.\",\n      \"question\": \"How is 'nearest' calculated? Is it based on user GPS coordinates, IP address, or a selected city/region?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"first\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the behavior when location data is missing, denied by the user, or if no properties are found within a reasonable range.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Missing error handling or default sorting logic for users who do not share location.\",\n      \"question\": \"What is the default sorting order if location access is denied or unavailable?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a guest, I want the property listing page to automatically sort results by distance from my current location (using GPS coordinates or IP-based geolocation) in ascending order. If location access is denied or unavailable, the system shall display properties sorted by a default criteria (e.g., 'Recommended' or 'Newest').\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to see the nearest properties first.\",\n      \"proposed\": \"As a guest, I want the system to sort property results by distance from my current location. If location is unavailable, default to [CẦN XÁC NHẬN] sorting.\",\n      \"reason\": \"Provides a clear mechanism for sorting and defines a fallback state for missing location data.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System requests location permission from the user.\",\n    \"Properties are sorted by distance when location is provided.\",\n    \"System handles cases where location access is denied.\",\n    \"System displays an error or default list if no properties are found within the search area.\"\n  ],\n  \"assumptions\": [\n    \"The system has access to geospatial coordinates for all properties.\",\n    \"The application has a mechanism to detect user location.\",\n    \"The user has a device capable of providing location data.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional: Sorting logic (REQ-001) - Partially covered.\",\n    \"Negative: Location denied/unavailable - Not covered.\",\n    \"Boundary: No properties in range - Not covered.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify sorting by distance with location enabled\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has enabled location services and granted permission.\",\n      \"data\": \"User location: (0,0); Property A: (1,1); Property B: (5,5)\",\n      \"steps\": [\n        \"Navigate to property listing page\",\n        \"Observe order of properties\"\n      ],\n      \"expected\": \"Property A appears before Property B.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify default behavior when location is denied\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User has denied location permission.\",\n      \"data\": \"N/A\",\n      \"steps\": [\n        \"Navigate to property listing page\"\n      ],\n      \"expected\": \"[CẦN XÁC NHẬN] - System should display properties in default order.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Property Sorting by Distance\\n\\n  @review_required\\n  Scenario: Guest views properties sorted by proximity\\n    Given I am a guest on the property listing page\\n    And I have enabled location services\\n    When I view the property list\\n    Then the properties should be sorted by distance from my current location in ascending order\\n\\n  Scenario: Guest denies location access\\n    Given I am a guest on the property listing page\\n    And I have denied location services\\n    When I view the property list\\n    Then the properties should be displayed in the default sorting order\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3sGAMMKXkAIe10fyBS2ZsvKpoD7vYDFXrGaS/9LEuvtHg9kjkCU2oemv2okGA9TGaWbLT3JMdt3/DLEO7yAOTDOYN7O2OTPACYB7hqk7Fe5DNBVDzM+oGDhzAyj+YGe2cgHw1ujScuqjaX8Lyogkl9D0es5ldHwEdER2gMt69PrmYRH5bD0IDGVtOGKN/n97QMLEeIxuW5+itACdQRqJOyHJAEgTUtIm3E6j3cobX0="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1206,
+      "candidatesTokenCount": 1165,
+      "totalTokenCount": 2371,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1206
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "AnMta97vBsikg8UPycDE8Aw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "nearest",
+        "explanation": "The term 'nearest' is subjective and lacks a defined radius, measurement method (geospatial distance vs. travel time), or reference point.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the sorting logic, and QA cannot verify the accuracy of the results.",
+        "question": "How is 'nearest' calculated? Is it based on user GPS coordinates, IP address, or a selected city/region?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "first",
+        "explanation": "The requirement does not specify the behavior when location data is missing, denied by the user, or if no properties are found within a reasonable range.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Missing error handling or default sorting logic for users who do not share location.",
+        "question": "What is the default sorting order if location access is denied or unavailable?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a guest, I want the property listing page to automatically sort results by distance from my current location (using GPS coordinates or IP-based geolocation) in ascending order. If location access is denied or unavailable, the system shall display properties sorted by a default criteria (e.g., 'Recommended' or 'Newest').",
+    "acceptance_criteria": [
+      "System requests location permission from the user.",
+      "Properties are sorted by distance when location is provided.",
+      "System handles cases where location access is denied.",
+      "System displays an error or default list if no properties are found within the search area."
+    ],
+    "assumptions": [
+      "The system has access to geospatial coordinates for all properties.",
+      "The application has a mechanism to detect user location.",
+      "The user has a device capable of providing location data."
+    ],
+    "gherkin_feature": "Feature: Property Sorting by Distance\n\n  @review_required\n  Scenario: Guest views properties sorted by proximity\n    Given I am a guest on the property listing page\n    And I have enabled location services\n    When I view the property list\n    Then the properties should be sorted by distance from my current location in ascending order\n\n  Scenario: Guest denies location access\n    Given I am a guest on the property listing page\n    And I have denied location services\n    When I view the property list\n    Then the properties should be displayed in the default sorting order",
+    "summary": "The requirement is highly ambiguous and lacks the necessary technical and business context to be testable. It fails to define 'nearest', the source of location data, or the fallback mechanism when location is unavailable.",
+    "coverage_notes": [
+      "Functional: Sorting logic (REQ-001) - Partially covered.",
+      "Negative: Location denied/unavailable - Not covered.",
+      "Boundary: No properties in range - Not covered."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to see the nearest properties first.",
+        "proposed": "As a guest, I want the system to sort property results by distance from my current location. If location is unavailable, default to [CẦN XÁC NHẬN] sorting.",
+        "reason": "Provides a clear mechanism for sorting and defines a fallback state for missing location data.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify sorting by distance with location enabled",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has enabled location services and granted permission.",
+        "data": "User location: (0,0); Property A: (1,1); Property B: (5,5)",
+        "steps": [
+          "Navigate to property listing page",
+          "Observe order of properties"
+        ],
+        "expected": "Property A appears before Property B."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify default behavior when location is denied",
+        "category": "negative",
+        "priority": "P2",
+        "preconditions": "User has denied location permission.",
+        "data": "N/A",
+        "steps": [
+          "Navigate to property listing page"
+        ],
+        "expected": "[CẦN XÁC NHẬN] - System should display properties in default order."
+      }
+    ],
+    "testability_score": 10
+  },
+  "durationMs": 16105
+}

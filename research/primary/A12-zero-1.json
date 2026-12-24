@@ -1,0 +1,46 @@
+{
+  "id": "A12",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:36:41.916Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:36:59.223Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking critical parameters such as the session duration, the warning threshold, and the system behavior upon expiration.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"warning\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the mechanism of the warning (e.g., modal, toast, redirect) or the time remaining before expiration when the warning should trigger.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the feature without knowing the trigger time or UI component.\",\n      \"question\": \"How many minutes before session expiration should the warning appear, and what UI element should be used?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"expires\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The total session duration is not defined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Testing cannot verify if the warning triggers at the correct time without a defined session timeout value.\",\n      \"question\": \"What is the total session timeout duration?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"The system shall display a warning notification to the user [X] minutes before the session expires. The notification must include a mechanism for the user to extend the session. If no action is taken by the user before the session expires, the system shall automatically log the user out and redirect them to the login page.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a user I want a warning before my session expires.\",\n      \"proposed\": \"The system shall display a warning modal [X] minutes before session expiration, allowing the user to extend the session. If the user does not respond, the system shall terminate the session upon expiration.\",\n      \"reason\": \"Adds necessary behavioral context and defines the trigger mechanism.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Warning modal appears exactly [X] minutes before session timeout.\",\n    \"Warning modal contains an 'Extend Session' button.\",\n    \"Clicking 'Extend Session' resets the session timer.\",\n    \"System redirects to login page upon session expiration if no action is taken.\",\n    \"Session is terminated on the server side after the timeout period.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined session timeout value.\",\n    \"The backend supports session extension requests.\",\n    \"The user is authenticated.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for warning trigger, extension, and timeout.\",\n    \"Missing: Specific timeout duration and warning threshold are currently placeholders [CẦN XÁC NHẬN].\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify warning appears at threshold\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Session timeout = 30m, Warning threshold = 5m\",\n      \"steps\": [\n        \"Wait for 25 minutes of inactivity.\"\n      ],\n      \"expected\": \"Warning modal is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify session extension\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Warning modal is visible.\",\n      \"data\": \"N/A\",\n      \"steps\": [\n        \"Click 'Extend Session' button.\"\n      ],\n      \"expected\": \"Warning modal closes and session timer resets.\"\n    },\n    {\n      \"id\": \"TC-003\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify logout on timeout\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Warning modal is visible.\",\n      \"data\": \"N/A\",\n      \"steps\": [\n        \"Do not interact with the modal until timer reaches 0.\"\n      ],\n      \"expected\": \"User is redirected to login page.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Session Expiration Warning\\n\\n  @review_required\\n  Scenario: User receives warning before session expires\\n    Given the user is logged in\\n    And the session is [X] minutes from expiring\\n    Then a warning notification should be displayed\\n\\n  Scenario: User extends session\\n    Given the warning notification is displayed\\n    When the user clicks 'Extend Session'\\n    Then the session should be extended\\n    And the warning notification should disappear\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sN2VuYVVTOnifZJgDTDAy4GJeuXBqwpvrxlsxQ5AQW5ZIDUEuUfJWMf2G8eQsXzf69LQM1NoNDH6ZkgyS9jtMtNC7ByTGZ/fW92HQFAcaPDlzVOGE33GU/qnlRFS3DgcLcUmjNtnIsuPaQ+0DNO9KFRFMrSLLOfFbVXSaKchTGY8tHbyTt/jbbMRAnh43MIAZ6eST5eTfrGHLHPwtXZEcFI5GHpltQcCYr9bBB6Ql5"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1128,
+      "candidatesTokenCount": 1180,
+      "totalTokenCount": 2308,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1128
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "WnQta_CaIJ3Rg8UP--ze8A8"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 21035
+}

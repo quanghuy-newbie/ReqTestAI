@@ -1,0 +1,102 @@
+{
+  "id": "B17",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:39:13.850Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:39:22.720Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified. It lacks definitions for 'loyalty upgrade', 'eligible', and the mechanism for triggering the upgrade. It fails to meet INVEST criteria due to lack of testability and clarity.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"loyalty upgrade\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'loyalty upgrade' is undefined. It is unclear if this refers to a room category, service tier, or discount.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot design test cases or verify the outcome of the feature.\",\n      \"question\": \"What specific benefits or changes constitute a 'loyalty upgrade'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"eligible\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The criteria for eligibility are missing. There is no mention of spending thresholds, frequency of visits, or membership duration.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to determine when the system should trigger an upgrade.\",\n      \"question\": \"What are the specific business rules or data points that determine eligibility?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 1,\n    \"measurability\": 0,\n    \"completeness\": 0,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered loyalty member, I want the system to automatically upgrade my service tier when I meet the predefined eligibility criteria (e.g., spending > $1000 or 10 stays within 12 months), so that I receive appropriate loyalty benefits.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want a loyalty upgrade when eligible.\",\n      \"proposed\": \"As a loyalty member, I want the system to automatically upgrade my status when I meet the eligibility criteria defined in the Loyalty Policy document.\",\n      \"reason\": \"Clarifies the user role and points to a source of truth for business rules.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System identifies user as a loyalty member.\",\n    \"System calculates eligibility based on [CẦN XÁC NHẬN] criteria.\",\n    \"System updates user status upon meeting criteria.\",\n    \"User receives notification of the upgrade.\"\n  ],\n  \"assumptions\": [\n    \"There exists a 'Loyalty Policy' document defining eligibility.\",\n    \"The system tracks guest history and spending.\",\n    \"Upgrades are automated rather than manual.\"\n  ],\n  \"coverage_notes\": [\n    \"No test cases can be generated due to missing business logic.\",\n    \"Coverage is 0% until eligibility rules and upgrade definitions are provided.\"\n  ],\n  \"test_cases\": [],\n  \"gherkin_feature\": \"@review_required\\nFeature: Loyalty Upgrade\\n  As a loyalty member\\n  I want to be upgraded when I meet eligibility criteria\\n  So that I can enjoy higher tier benefits\\n\\n  Scenario: Eligible member receives upgrade\\n    Given a member has met the eligibility criteria\\n    When the system processes the loyalty status\\n    Then the member status should be upgraded to the next tier\\n    And the member should be notified of the upgrade\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3t0yaMIqCOdjKhy4roSYffCzQKpmRTs4L/VgVhQ5cP3//kr3Yud2UuBABFiQCBzBHJdSXVMSE//20NBn+dBnSOW/UUFSfPLT7dKNJKSkPk2Y9o1nkbyv8hqPc2Izr4l6WApNZn/hVg81jL/gDmGQ3RoH55PcPe5axMSq66/KEfusW71lpZFiQgXPSg3NSplQhe4GGChIXujzf7N5j7+ycRvIP5Oly2jn4lffgzXkc8="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1127,
+      "candidatesTokenCount": 783,
+      "totalTokenCount": 1910,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1127
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "6nQta7vHAYrfg8UPu7LRyQw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "loyalty upgrade",
+        "explanation": "The term 'loyalty upgrade' is undefined. It is unclear if this refers to a room category, service tier, or discount.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot design test cases or verify the outcome of the feature.",
+        "question": "What specific benefits or changes constitute a 'loyalty upgrade'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "eligible",
+        "explanation": "The criteria for eligibility are missing. There is no mention of spending thresholds, frequency of visits, or membership duration.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to determine when the system should trigger an upgrade.",
+        "question": "What are the specific business rules or data points that determine eligibility?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 1,
+      "measurability": 0,
+      "completeness": 0,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered loyalty member, I want the system to automatically upgrade my service tier when I meet the predefined eligibility criteria (e.g., spending > $1000 or 10 stays within 12 months), so that I receive appropriate loyalty benefits.",
+    "acceptance_criteria": [
+      "System identifies user as a loyalty member.",
+      "System calculates eligibility based on [CẦN XÁC NHẬN] criteria.",
+      "System updates user status upon meeting criteria.",
+      "User receives notification of the upgrade."
+    ],
+    "assumptions": [
+      "There exists a 'Loyalty Policy' document defining eligibility.",
+      "The system tracks guest history and spending.",
+      "Upgrades are automated rather than manual."
+    ],
+    "gherkin_feature": "@review_required\nFeature: Loyalty Upgrade\n  As a loyalty member\n  I want to be upgraded when I meet eligibility criteria\n  So that I can enjoy higher tier benefits\n\n  Scenario: Eligible member receives upgrade\n    Given a member has met the eligibility criteria\n    When the system processes the loyalty status\n    Then the member status should be upgraded to the next tier\n    And the member should be notified of the upgrade",
+    "summary": "The requirement is critically underspecified. It lacks definitions for 'loyalty upgrade', 'eligible', and the mechanism for triggering the upgrade. It fails to meet INVEST criteria due to lack of testability and clarity.",
+    "coverage_notes": [
+      "No test cases can be generated due to missing business logic.",
+      "Coverage is 0% until eligibility rules and upgrade definitions are provided."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want a loyalty upgrade when eligible.",
+        "proposed": "As a loyalty member, I want the system to automatically upgrade my status when I meet the eligibility criteria defined in the Loyalty Policy document.",
+        "reason": "Clarifies the user role and points to a source of truth for business rules.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [],
+    "testability_score": 3
+  },
+  "durationMs": 11804
+}

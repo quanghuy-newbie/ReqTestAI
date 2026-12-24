@@ -1,0 +1,130 @@
+{
+  "id": "A12",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:36:23.355Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:36:42.810Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking critical parameters such as session duration, warning threshold, and user interaction behavior.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"before\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The time interval for the warning is not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot determine when to trigger the warning or verify the timing.\",\n      \"question\": \"How many minutes before session expiration should the warning appear?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"warning\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The format and mechanism of the warning are not specified.\",\n      \"severity\": \"medium\",\n      \"impact\": \"UI/UX implementation is undefined.\",\n      \"question\": \"Should this be a modal, a toast notification, or a redirect to a countdown page?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered user, I want to receive a visual warning notification 5 minutes before my session expires, allowing me to extend my session with a single click or dismiss the warning.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a user I want a warning before my session expires.\",\n      \"proposed\": \"As a user, I want to see a warning modal 5 minutes before my session expires, providing an option to 'Extend Session' or 'Logout'.\",\n      \"reason\": \"Defines the trigger time, the UI component, and the required user actions.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Warning modal appears exactly 5 minutes before session timeout.\",\n    \"Modal contains an 'Extend Session' button.\",\n    \"Clicking 'Extend Session' resets the session timer.\",\n    \"If no action is taken, the session expires as per standard timeout policy.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined session timeout duration.\",\n    \"The session can be extended via an API call without re-authentication.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for warning trigger and extension logic.\",\n    \"Missing: Session timeout duration policy is not defined in the input.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify warning appears at threshold\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Time remaining: 5 minutes\",\n      \"steps\": [\n        \"Wait until session time remaining is 5 minutes.\",\n        \"Observe UI.\"\n      ],\n      \"expected\": \"Warning modal is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify session extension\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Warning modal is visible.\",\n      \"data\": \"Click 'Extend Session'\",\n      \"steps\": [\n        \"Click 'Extend Session' button.\",\n        \"Check session expiry time.\"\n      ],\n      \"expected\": \"Session timer is reset and modal closes.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Session Expiry Warning\\n  @review_required\\n  Scenario: User receives warning before session expires\\n    Given the user is logged in\\n    When the session has 5 minutes remaining\\n    Then a warning modal should be displayed\\n    And the modal should offer an option to extend the session\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3sy3ZfktTpGdlcyifDNtm+TCK7o7J713XdNfTWskRda9XfCUX0wBZkIstAGOHU1TIwMGrrTqXo1Qxj2Di3kbzZaWfsaboIRtgnyUnHkLqZtRkpihPqjN1cYCzakgzbFZNo/FWWOxXElZe+QmA2CqSlBIwbQt2YbHo/tEoP6KB2jlgG2KKJ8G9eaQsE+TuluyS+8G4reCE7OV+bIZxXfvNL0pIYG0XFFewH07SyRGGk="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1206,
+      "candidatesTokenCount": 942,
+      "totalTokenCount": 2148,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1206
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "SnQta_uGBuHeg8UPjtPlwQ4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "before",
+        "explanation": "The time interval for the warning is not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot determine when to trigger the warning or verify the timing.",
+        "question": "How many minutes before session expiration should the warning appear?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "warning",
+        "explanation": "The format and mechanism of the warning are not specified.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "UI/UX implementation is undefined.",
+        "question": "Should this be a modal, a toast notification, or a redirect to a countdown page?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered user, I want to receive a visual warning notification 5 minutes before my session expires, allowing me to extend my session with a single click or dismiss the warning.",
+    "acceptance_criteria": [
+      "Warning modal appears exactly 5 minutes before session timeout.",
+      "Modal contains an 'Extend Session' button.",
+      "Clicking 'Extend Session' resets the session timer.",
+      "If no action is taken, the session expires as per standard timeout policy."
+    ],
+    "assumptions": [
+      "The system has a defined session timeout duration.",
+      "The session can be extended via an API call without re-authentication."
+    ],
+    "gherkin_feature": "Feature: Session Expiry Warning\n  @review_required\n  Scenario: User receives warning before session expires\n    Given the user is logged in\n    When the session has 5 minutes remaining\n    Then a warning modal should be displayed\n    And the modal should offer an option to extend the session",
+    "summary": "The requirement is highly underspecified, lacking critical parameters such as session duration, warning threshold, and user interaction behavior.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for warning trigger and extension logic.",
+      "Missing: Session timeout duration policy is not defined in the input."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a user I want a warning before my session expires.",
+        "proposed": "As a user, I want to see a warning modal 5 minutes before my session expires, providing an option to 'Extend Session' or 'Logout'.",
+        "reason": "Defines the trigger time, the UI component, and the required user actions.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify warning appears at threshold",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in.",
+        "data": "Time remaining: 5 minutes",
+        "steps": [
+          "Wait until session time remaining is 5 minutes.",
+          "Observe UI."
+        ],
+        "expected": "Warning modal is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify session extension",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Warning modal is visible.",
+        "data": "Click 'Extend Session'",
+        "steps": [
+          "Click 'Extend Session' button.",
+          "Check session expiry time."
+        ],
+        "expected": "Session timer is reset and modal closes."
+      }
+    ],
+    "testability_score": 15
+  },
+  "durationMs": 21990
+}

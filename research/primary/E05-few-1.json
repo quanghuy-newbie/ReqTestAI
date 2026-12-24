@@ -1,0 +1,129 @@
+{
+  "id": "E05",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:21:18.660Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:21:18.660Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a dual-level sorting logic for items: primary sort by price (ascending) and secondary sort by product ID (ascending) for ties. The requirement is clear but lacks definitions for handling null prices or non-numeric product IDs.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"items\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'items' is undefined. It is unclear if this applies to all items in the catalog, search results, or a specific category view.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Testing cannot determine the specific UI component or API endpoint to validate.\",\n      \"question\": \"Does this sorting requirement apply to all product listing pages, search results, or a specific module?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"price\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify how to handle items with missing prices or items with a price of zero.\",\n      \"severity\": \"low\",\n      \"impact\": \"Potential for unexpected sorting behavior when data is incomplete.\",\n      \"question\": \"Should items with null or zero prices be excluded, placed at the top, or placed at the bottom?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 8,\n    \"measurability\": 9,\n    \"completeness\": 6,\n    \"determinism\": 8\n  },\n  \"improved_requirement\": \"As a shopper, I want the product list to be sorted by price in ascending order. If two or more products have the same price, they must be sorted by their unique product ID in ascending order.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want items sorted by ascending price with ties ordered by product ID.\",\n      \"proposed\": \"As a shopper, I want the product list to be sorted by price in ascending order. If two or more products have the same price, they must be sorted by their unique product ID in ascending order.\",\n      \"reason\": \"Improves clarity and explicitly defines the secondary sorting criteria for testability.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"The system displays items with lower prices before items with higher prices.\",\n    \"When prices are identical, the system displays items with lower product IDs before items with higher product IDs.\",\n    \"The sorting logic is applied consistently across the requested product view.\"\n  ],\n  \"assumptions\": [\n    \"Product ID is a unique, comparable identifier (numeric or alphanumeric).\",\n    \"Price is a numeric value that supports comparison operators.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covers the primary sorting logic and tie-breaking rule.\",\n    \"Missing coverage for edge cases: null prices, zero prices, and empty product lists.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify ascending price sorting\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Product list contains items with different prices.\",\n      \"data\": \"Item A: $10, Item B: $20, Item C: $5\",\n      \"steps\": [\n        \"Navigate to the product list\",\n        \"Apply sort by price\"\n      ],\n      \"expected\": \"Items are displayed in order: Item C ($5), Item A ($10), Item B ($20)\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify tie-breaking by product ID\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Product list contains items with identical prices.\",\n      \"data\": \"Item X (ID: 101, Price: $10), Item Y (ID: 100, Price: $10)\",\n      \"steps\": [\n        \"Navigate to the product list\",\n        \"Apply sort by price\"\n      ],\n      \"expected\": \"Item Y (ID: 100) is displayed before Item X (ID: 101)\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Product Sorting\\n  As a shopper\\n  I want to sort products by price\\n  So that I can find the best deals\\n\\n  Scenario Outline: Sort products by price and ID\\n    Given a list of products with prices and IDs\\n    When I sort by price ascending\\n    Then the products should be ordered by price ascending\\n    And products with the same price should be ordered by ID ascending\\n\\n    Examples:\\n      | price1 | id1 | price2 | id2 | expected_order |\\n      | 10     | 200 | 10     | 100 | ID 100, ID 200 |\\n      | 5      | 100 | 10     | 100 | Price 5, Price 10 |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vtDQZRE4zdVlMcg4Y27n+wLWgPnPS/5k3dfyUaKIi3mozcI9mVOXqRgyjvJFuyoKQBgOB61LC7cQLwf1aTfLfdj50mLkr8fFASeB20LkVV4Y9HMH1ss+dlT1/pTyEUFCUohltv1hCjDMWXhPMkJOwpH2g3rOru2acciK4UPlu1rO808jrAYPX6yyqTf2Yb4hqTOaT15xRCsEEtYxVXFXtfm+KTqlRK3EQXD8CZjFdJ"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1211,
+      "candidatesTokenCount": 1227,
+      "totalTokenCount": 2438,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1211
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "rXAta8PPOfnL4t4PxuShyAY"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "items",
+        "explanation": "The scope of 'items' is undefined. It is unclear if this applies to all items in the catalog, search results, or a specific category view.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Testing cannot determine the specific UI component or API endpoint to validate.",
+        "question": "Does this sorting requirement apply to all product listing pages, search results, or a specific module?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "price",
+        "explanation": "The requirement does not specify how to handle items with missing prices or items with a price of zero.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for unexpected sorting behavior when data is incomplete.",
+        "question": "Should items with null or zero prices be excluded, placed at the top, or placed at the bottom?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 8,
+      "measurability": 9,
+      "completeness": 6,
+      "determinism": 8
+    },
+    "improved_requirement": "As a shopper, I want the product list to be sorted by price in ascending order. If two or more products have the same price, they must be sorted by their unique product ID in ascending order.",
+    "acceptance_criteria": [
+      "The system displays items with lower prices before items with higher prices.",
+      "When prices are identical, the system displays items with lower product IDs before items with higher product IDs.",
+      "The sorting logic is applied consistently across the requested product view."
+    ],
+    "assumptions": [
+      "Product ID is a unique, comparable identifier (numeric or alphanumeric).",
+      "Price is a numeric value that supports comparison operators."
+    ],
+    "gherkin_feature": "Feature: Product Sorting\n  As a shopper\n  I want to sort products by price\n  So that I can find the best deals\n\n  Scenario Outline: Sort products by price and ID\n    Given a list of products with prices and IDs\n    When I sort by price ascending\n    Then the products should be ordered by price ascending\n    And products with the same price should be ordered by ID ascending\n\n    Examples:\n      | price1 | id1 | price2 | id2 | expected_order |\n      | 10     | 200 | 10     | 100 | ID 100, ID 200 |\n      | 5      | 100 | 10     | 100 | Price 5, Price 10 |",
+    "summary": "The requirement specifies a dual-level sorting logic for items: primary sort by price (ascending) and secondary sort by product ID (ascending) for ties. The requirement is clear but lacks definitions for handling null prices or non-numeric product IDs.",
+    "coverage_notes": [
+      "REQ-001 covers the primary sorting logic and tie-breaking rule.",
+      "Missing coverage for edge cases: null prices, zero prices, and empty product lists."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a shopper I want items sorted by ascending price with ties ordered by product ID.",
+        "proposed": "As a shopper, I want the product list to be sorted by price in ascending order. If two or more products have the same price, they must be sorted by their unique product ID in ascending order.",
+        "reason": "Improves clarity and explicitly defines the secondary sorting criteria for testability.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify ascending price sorting",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Product list contains items with different prices.",
+        "data": "Item A: $10, Item B: $20, Item C: $5",
+        "steps": [
+          "Navigate to the product list",
+          "Apply sort by price"
+        ],
+        "expected": "Items are displayed in order: Item C ($5), Item A ($10), Item B ($20)"
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify tie-breaking by product ID",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Product list contains items with identical prices.",
+        "data": "Item X (ID: 101, Price: $10), Item Y (ID: 100, Price: $10)",
+        "steps": [
+          "Navigate to the product list",
+          "Apply sort by price"
+        ],
+        "expected": "Item Y (ID: 100) is displayed before Item X (ID: 101)"
+      }
+    ],
+    "testability_score": 78
+  },
+  "durationMs": 67369
+}

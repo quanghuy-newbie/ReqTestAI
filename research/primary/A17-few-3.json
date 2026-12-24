@@ -1,0 +1,131 @@
+{
+  "id": "A17",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:31:22.993Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:31:31.216Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies the single-use nature of backup codes and the error message for reuse. It is concise but lacks definition regarding the system state transition and the scope of 'member' access.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"member\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if this applies to all members or only those with MFA enabled.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Ambiguity in scope for testing authentication flows.\",\n      \"question\": \"Does this apply to all member account types or only those with Multi-Factor Authentication enabled?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"exactly once\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define the exact moment of invalidation (e.g., upon successful login or upon submission of the code).\",\n      \"severity\": \"low\",\n      \"impact\": \"Potential race conditions or inconsistent state if the code is submitted but the session fails to initialize.\",\n      \"question\": \"At what exact point in the authentication process is the code marked as 'used'?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 8,\n    \"measurability\": 9,\n    \"completeness\": 6,\n    \"determinism\": 7\n  },\n  \"improved_requirement\": \"As a registered member with MFA enabled, I want each backup code to be invalidated immediately upon successful verification. Any subsequent attempt to use the same backup code must be rejected with the error message: 'Code already used.'\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a member I want each backup code to work exactly once. Reuse must display Code already used.\",\n      \"proposed\": \"As a registered member with MFA enabled, I want each backup code to be invalidated immediately upon successful verification. Any subsequent attempt to use the same backup code must be rejected with the error message: 'Code already used.'\",\n      \"reason\": \"Clarifies the trigger for invalidation and the scope of the user role.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Backup code is valid for exactly one successful authentication attempt.\",\n    \"System displays 'Code already used' when a previously verified code is submitted.\",\n    \"System prevents reuse of the code even if the previous session was terminated.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a database of used backup codes per user.\",\n    \"The error message 'Code already used' is the only required feedback for reuse.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covered by positive and negative test cases.\",\n    \"Boundary conditions (e.g., concurrent use) are not explicitly defined in the source and require further clarification.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify successful use of a fresh backup code\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a valid, unused backup code.\",\n      \"data\": \"Valid backup code: 'ABC123'\",\n      \"steps\": [\n        \"Navigate to MFA verification page\",\n        \"Enter 'ABC123'\",\n        \"Submit\"\n      ],\n      \"expected\": \"Authentication succeeds.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify error message on code reuse\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has previously used backup code 'ABC123'.\",\n      \"data\": \"Used backup code: 'ABC123'\",\n      \"steps\": [\n        \"Navigate to MFA verification page\",\n        \"Enter 'ABC123'\",\n        \"Submit\"\n      ],\n      \"expected\": \"System displays error message: 'Code already used'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Backup Code Usage\\n  As a member\\n  I want to use backup codes for authentication\\n  So that I can access my account if MFA is unavailable\\n\\n  Scenario: Successful use of a backup code\\n    Given I have a valid unused backup code\\n    When I submit the backup code\\n    Then I should be authenticated successfully\\n\\n  Scenario: Attempting to reuse a backup code\\n    Given I have already used a backup code\\n    When I submit the same backup code again\\n    Then I should see the error message 'Code already used'\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3u4YB4YOWlocpqF6aFRaeocIBuvazF8qrhboVHht60c/DDLHMhOlMGgi/tgc/yNRfvhLE23JpyNlDeas7FMpZ1c/00gkxipwd2jqIMuuIf3gXF2tMvGdQtl8SFQjz8u7L/9GsY42sScCvkD/2o38C6qjqE22hCqLaSo/JtlIc2shyIdQ9Nphq5nvwSQANxhc1DTjsd9lPdq3Fq1qzGaC2kL993vHOoln+kOML0PnRoP"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1214,
+      "candidatesTokenCount": 1121,
+      "totalTokenCount": 2335,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1214
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "EnMta8afJfi5694PkPT8iAY"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "member",
+        "explanation": "The requirement does not specify if this applies to all members or only those with MFA enabled.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in scope for testing authentication flows.",
+        "question": "Does this apply to all member account types or only those with Multi-Factor Authentication enabled?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "exactly once",
+        "explanation": "The requirement does not define the exact moment of invalidation (e.g., upon successful login or upon submission of the code).",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Potential race conditions or inconsistent state if the code is submitted but the session fails to initialize.",
+        "question": "At what exact point in the authentication process is the code marked as 'used'?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 8,
+      "measurability": 9,
+      "completeness": 6,
+      "determinism": 7
+    },
+    "improved_requirement": "As a registered member with MFA enabled, I want each backup code to be invalidated immediately upon successful verification. Any subsequent attempt to use the same backup code must be rejected with the error message: 'Code already used.'",
+    "acceptance_criteria": [
+      "Backup code is valid for exactly one successful authentication attempt.",
+      "System displays 'Code already used' when a previously verified code is submitted.",
+      "System prevents reuse of the code even if the previous session was terminated."
+    ],
+    "assumptions": [
+      "The system maintains a database of used backup codes per user.",
+      "The error message 'Code already used' is the only required feedback for reuse."
+    ],
+    "gherkin_feature": "Feature: Backup Code Usage\n  As a member\n  I want to use backup codes for authentication\n  So that I can access my account if MFA is unavailable\n\n  Scenario: Successful use of a backup code\n    Given I have a valid unused backup code\n    When I submit the backup code\n    Then I should be authenticated successfully\n\n  Scenario: Attempting to reuse a backup code\n    Given I have already used a backup code\n    When I submit the same backup code again\n    Then I should see the error message 'Code already used'",
+    "summary": "The requirement specifies the single-use nature of backup codes and the error message for reuse. It is concise but lacks definition regarding the system state transition and the scope of 'member' access.",
+    "coverage_notes": [
+      "REQ-001 covered by positive and negative test cases.",
+      "Boundary conditions (e.g., concurrent use) are not explicitly defined in the source and require further clarification."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a member I want each backup code to work exactly once. Reuse must display Code already used.",
+        "proposed": "As a registered member with MFA enabled, I want each backup code to be invalidated immediately upon successful verification. Any subsequent attempt to use the same backup code must be rejected with the error message: 'Code already used.'",
+        "reason": "Clarifies the trigger for invalidation and the scope of the user role.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify successful use of a fresh backup code",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has a valid, unused backup code.",
+        "data": "Valid backup code: 'ABC123'",
+        "steps": [
+          "Navigate to MFA verification page",
+          "Enter 'ABC123'",
+          "Submit"
+        ],
+        "expected": "Authentication succeeds."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify error message on code reuse",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "User has previously used backup code 'ABC123'.",
+        "data": "Used backup code: 'ABC123'",
+        "steps": [
+          "Navigate to MFA verification page",
+          "Enter 'ABC123'",
+          "Submit"
+        ],
+        "expected": "System displays error message: 'Code already used'."
+      }
+    ],
+    "testability_score": 75
+  },
+  "durationMs": 11240
+}

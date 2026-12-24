@@ -1,0 +1,134 @@
+{
+  "id": "B07",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:35:53.110Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:36:14.122Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement describes a basic rescheduling flow for a patient. It lacks details regarding the state of the original booking during the transition, authentication requirements, and notification mechanisms.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"reschedule\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The process of rescheduling is not defined. Does it require canceling the old slot first, or is it an atomic swap operation?\",\n      \"severity\": \"medium\",\n      \"impact\": \"Ambiguity in implementation logic regarding database transaction handling.\",\n      \"question\": \"Should the system perform an atomic update or a delete-and-create operation?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"original booking\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the original booking remains locked or editable during the rescheduling attempt.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential for race conditions if multiple users attempt to modify the same slot.\",\n      \"question\": \"What is the status of the original booking while the new slot is being validated?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 6,\n    \"measurability\": 8,\n    \"completeness\": 4,\n    \"determinism\": 5\n  },\n  \"improved_requirement\": \"As a patient, I want to request a new date and time for an existing visit. If the requested slot is available, the system shall update the booking to the new slot. If the requested slot is occupied, the system shall retain the original booking and display the error message: 'Slot unavailable'.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"If the new slot is occupied, keep the original booking and show Slot unavailable.\",\n      \"proposed\": \"If the new slot is occupied, the system shall maintain the existing booking status and display the error message 'Slot unavailable'.\",\n      \"reason\": \"Clarifies the expected system behavior and defines the specific error message string.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Patient can initiate a reschedule request for an existing booking.\",\n    \"System validates availability of the target slot.\",\n    \"System updates booking record upon successful validation.\",\n    \"System rejects request and displays 'Slot unavailable' if target slot is taken.\",\n    \"Original booking remains unchanged if the new slot is occupied.\"\n  ],\n  \"assumptions\": [\n    \"The patient is already authenticated.\",\n    \"The system has a unique identifier for each booking.\",\n    \"The 'Slot unavailable' message is a UI-level notification.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Successful reschedule, failed reschedule due to occupancy.\",\n    \"Not covered: Authentication, concurrency handling, notification of successful reschedule, time-limit constraints for rescheduling (e.g., 24h notice).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful reschedule to available slot\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Patient has an existing booking at T1.\",\n      \"data\": \"Target slot T2 is free.\",\n      \"steps\": [\n        \"Select existing booking at T1.\",\n        \"Request change to T2.\",\n        \"Submit request.\"\n      ],\n      \"expected\": \"Booking is updated to T2; T1 is released.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Failed reschedule to occupied slot\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Patient has an existing booking at T1.\",\n      \"data\": \"Target slot T3 is occupied.\",\n      \"steps\": [\n        \"Select existing booking at T1.\",\n        \"Request change to T3.\",\n        \"Submit request.\"\n      ],\n      \"expected\": \"System displays 'Slot unavailable'; Booking remains at T1.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Reschedule Visit\\n  As a patient\\n  I want to reschedule my visit\\n  So that I can attend at a more convenient time\\n\\n  Scenario: Successfully reschedule to an available slot\\n    Given I have an existing booking at \\\"10:00 AM\\\"\\n    When I request to reschedule to \\\"11:00 AM\\\"\\n    And \\\"11:00 AM\\\" is available\\n    Then my booking should be updated to \\\"11:00 AM\\\"\\n\\n  Scenario: Attempt to reschedule to an occupied slot\\n    Given I have an existing booking at \\\"10:00 AM\\\"\\n    When I request to reschedule to \\\"02:00 PM\\\"\\n    And \\\"02:00 PM\\\" is occupied\\n    Then I should see the error \\\"Slot unavailable\\\"\\n    And my booking should remain at \\\"10:00 AM\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3tdQrzL1+9Fm1JhlLe5mP/mSuIjDcdXWD+uTuAMMbaylNmQqL8euzjq3wPn5VlPh4p13A9spaoTSD3SLqQN0vjCVRd+BOuwTdB7ea2K7U1n2p0fj/JC4qAktuAmjLIKvV9Im/xXcAYBCGJjmXstYaQ7gaapQC6L2a7Yzb+0u++NLIC8zoBOZ4ue7Ssma74krbT8OWL+fXlx5A261nOkEK0cYBTNJ7z8J7gwRsgCmYRA"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1220,
+      "candidatesTokenCount": 1201,
+      "totalTokenCount": 2421,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1220
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "LXQta-rCG-Si4t4P54q9sQo"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "reschedule",
+        "explanation": "The process of rescheduling is not defined. Does it require canceling the old slot first, or is it an atomic swap operation?",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in implementation logic regarding database transaction handling.",
+        "question": "Should the system perform an atomic update or a delete-and-create operation?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "original booking",
+        "explanation": "The requirement does not specify if the original booking remains locked or editable during the rescheduling attempt.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for race conditions if multiple users attempt to modify the same slot.",
+        "question": "What is the status of the original booking while the new slot is being validated?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 6,
+      "measurability": 8,
+      "completeness": 4,
+      "determinism": 5
+    },
+    "improved_requirement": "As a patient, I want to request a new date and time for an existing visit. If the requested slot is available, the system shall update the booking to the new slot. If the requested slot is occupied, the system shall retain the original booking and display the error message: 'Slot unavailable'.",
+    "acceptance_criteria": [
+      "Patient can initiate a reschedule request for an existing booking.",
+      "System validates availability of the target slot.",
+      "System updates booking record upon successful validation.",
+      "System rejects request and displays 'Slot unavailable' if target slot is taken.",
+      "Original booking remains unchanged if the new slot is occupied."
+    ],
+    "assumptions": [
+      "The patient is already authenticated.",
+      "The system has a unique identifier for each booking.",
+      "The 'Slot unavailable' message is a UI-level notification."
+    ],
+    "gherkin_feature": "Feature: Reschedule Visit\n  As a patient\n  I want to reschedule my visit\n  So that I can attend at a more convenient time\n\n  Scenario: Successfully reschedule to an available slot\n    Given I have an existing booking at \"10:00 AM\"\n    When I request to reschedule to \"11:00 AM\"\n    And \"11:00 AM\" is available\n    Then my booking should be updated to \"11:00 AM\"\n\n  Scenario: Attempt to reschedule to an occupied slot\n    Given I have an existing booking at \"10:00 AM\"\n    When I request to reschedule to \"02:00 PM\"\n    And \"02:00 PM\" is occupied\n    Then I should see the error \"Slot unavailable\"\n    And my booking should remain at \"10:00 AM\"",
+    "summary": "The requirement describes a basic rescheduling flow for a patient. It lacks details regarding the state of the original booking during the transition, authentication requirements, and notification mechanisms.",
+    "coverage_notes": [
+      "Covered: Successful reschedule, failed reschedule due to occupancy.",
+      "Not covered: Authentication, concurrency handling, notification of successful reschedule, time-limit constraints for rescheduling (e.g., 24h notice)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "If the new slot is occupied, keep the original booking and show Slot unavailable.",
+        "proposed": "If the new slot is occupied, the system shall maintain the existing booking status and display the error message 'Slot unavailable'.",
+        "reason": "Clarifies the expected system behavior and defines the specific error message string.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful reschedule to available slot",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Patient has an existing booking at T1.",
+        "data": "Target slot T2 is free.",
+        "steps": [
+          "Select existing booking at T1.",
+          "Request change to T2.",
+          "Submit request."
+        ],
+        "expected": "Booking is updated to T2; T1 is released."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Failed reschedule to occupied slot",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Patient has an existing booking at T1.",
+        "data": "Target slot T3 is occupied.",
+        "steps": [
+          "Select existing booking at T1.",
+          "Request change to T3.",
+          "Submit request."
+        ],
+        "expected": "System displays 'Slot unavailable'; Booking remains at T1."
+      }
+    ],
+    "testability_score": 58
+  },
+  "durationMs": 24561
+}

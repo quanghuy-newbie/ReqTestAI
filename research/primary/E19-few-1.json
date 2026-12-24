@@ -1,0 +1,133 @@
+{
+  "id": "E19",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:17:29.908Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:17:29.908Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'allowed period', the state of the order during which a change is permitted, and the impact on shipping costs or delivery timelines.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"allowed period\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'allowed period' is not defined. It is unclear if this is based on time (e.g., 2 hours after order), order status (e.g., before 'Processing'), or geographic constraints.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement validation logic or test the boundary conditions for address changes.\",\n      \"question\": \"What is the specific business rule defining the 'allowed period' for changing a delivery address?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"change\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if a change is allowed if the new address is in a different region, country, or if it incurs additional shipping fees.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential for financial loss or logistical errors if address changes are not restricted by region.\",\n      \"question\": \"Are there restrictions on the new address (e.g., same country, same shipping zone)?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a customer, I want to update my delivery address for an order that has not yet reached the 'Shipped' status, provided the update occurs within 60 minutes of order placement and the new address is within the same service region, so that my package is delivered to the correct location.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to change my delivery address within the allowed period.\",\n      \"proposed\": \"As a customer, I want to update my delivery address for an order that has not yet reached the 'Shipped' status, provided the update occurs within [CẦN XÁC NHẬN] minutes of order placement.\",\n      \"reason\": \"Provides a clear state-based and time-based constraint for the system to validate.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System allows address change if order status is 'Pending'.\",\n    \"System denies address change if order status is 'Shipped' or 'Delivered'.\",\n    \"System validates that the new address is within the supported delivery zone.\",\n    \"System notifies the customer if the address change request is successful.\"\n  ],\n  \"assumptions\": [\n    \"The system tracks order status transitions.\",\n    \"There is a defined service area for deliveries.\",\n    \"Address changes do not require a full order cancellation and re-creation.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for status validation and time constraints.\",\n    \"Missing: Logic for address validation (e.g., zip code verification) and handling of shipping cost changes.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Change address within allowed time and status\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order is in 'Pending' status, time elapsed is 30 minutes.\",\n      \"data\": \"New address: 123 New St, City, Zip\",\n      \"steps\": [\n        \"Navigate to Order Details\",\n        \"Click 'Change Address'\",\n        \"Enter new address\",\n        \"Submit\"\n      ],\n      \"expected\": \"Address is updated successfully and confirmation message is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Deny address change for shipped order\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order is in 'Shipped' status.\",\n      \"data\": \"New address: 123 New St, City, Zip\",\n      \"steps\": [\n        \"Navigate to Order Details\",\n        \"Attempt to click 'Change Address'\"\n      ],\n      \"expected\": \"Change address option is disabled or error message 'Cannot change address for shipped orders' is shown.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Change Delivery Address\\n  As a customer\\n  I want to change my delivery address\\n  So that my order arrives at the correct location\\n\\n  @review_required\\n  Scenario: Successful address update\\n    Given an order is in 'Pending' status\\n    And the order was placed less than 60 minutes ago\\n    When I update the delivery address to a valid location\\n    Then the system should update the order address\\n    And I should receive a confirmation message\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vzlvZtzxYoE1IjcMh93kQLLXqIIlj7dHc3xi27FXb9ez+yUVzEZG+LJ5/wSWCwYrLzjAjhlo/v9uCXjVQSZfIajAA9ahNhY40z0gpZlPWb3GE86m4gcOA/CO8Gw1glprK69ZXSR9/83y30aWnhHRLFuUk4fpGPCPYEyayRyluD0uvhj2qyyVpdgeJhNJrcWAUhye99RwVw05h6hjdAaiWcVqHYSiF4geXwBao5Z6Y="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1209,
+      "candidatesTokenCount": 1205,
+      "totalTokenCount": 2414,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1209
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "yW8ta7XcDMOl694PjYeF4Qs"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "allowed period",
+        "explanation": "The term 'allowed period' is not defined. It is unclear if this is based on time (e.g., 2 hours after order), order status (e.g., before 'Processing'), or geographic constraints.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement validation logic or test the boundary conditions for address changes.",
+        "question": "What is the specific business rule defining the 'allowed period' for changing a delivery address?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "change",
+        "explanation": "The requirement does not specify if a change is allowed if the new address is in a different region, country, or if it incurs additional shipping fees.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for financial loss or logistical errors if address changes are not restricted by region.",
+        "question": "Are there restrictions on the new address (e.g., same country, same shipping zone)?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a customer, I want to update my delivery address for an order that has not yet reached the 'Shipped' status, provided the update occurs within 60 minutes of order placement and the new address is within the same service region, so that my package is delivered to the correct location.",
+    "acceptance_criteria": [
+      "System allows address change if order status is 'Pending'.",
+      "System denies address change if order status is 'Shipped' or 'Delivered'.",
+      "System validates that the new address is within the supported delivery zone.",
+      "System notifies the customer if the address change request is successful."
+    ],
+    "assumptions": [
+      "The system tracks order status transitions.",
+      "There is a defined service area for deliveries.",
+      "Address changes do not require a full order cancellation and re-creation."
+    ],
+    "gherkin_feature": "Feature: Change Delivery Address\n  As a customer\n  I want to change my delivery address\n  So that my order arrives at the correct location\n\n  @review_required\n  Scenario: Successful address update\n    Given an order is in 'Pending' status\n    And the order was placed less than 60 minutes ago\n    When I update the delivery address to a valid location\n    Then the system should update the order address\n    And I should receive a confirmation message",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'allowed period', the state of the order during which a change is permitted, and the impact on shipping costs or delivery timelines.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for status validation and time constraints.",
+      "Missing: Logic for address validation (e.g., zip code verification) and handling of shipping cost changes."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to change my delivery address within the allowed period.",
+        "proposed": "As a customer, I want to update my delivery address for an order that has not yet reached the 'Shipped' status, provided the update occurs within [CẦN XÁC NHẬN] minutes of order placement.",
+        "reason": "Provides a clear state-based and time-based constraint for the system to validate.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Change address within allowed time and status",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Order is in 'Pending' status, time elapsed is 30 minutes.",
+        "data": "New address: 123 New St, City, Zip",
+        "steps": [
+          "Navigate to Order Details",
+          "Click 'Change Address'",
+          "Enter new address",
+          "Submit"
+        ],
+        "expected": "Address is updated successfully and confirmation message is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Deny address change for shipped order",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Order is in 'Shipped' status.",
+        "data": "New address: 123 New St, City, Zip",
+        "steps": [
+          "Navigate to Order Details",
+          "Attempt to click 'Change Address'"
+        ],
+        "expected": "Change address option is disabled or error message 'Cannot change address for shipped orders' is shown."
+      }
+    ],
+    "testability_score": 8
+  },
+  "durationMs": 3675
+}

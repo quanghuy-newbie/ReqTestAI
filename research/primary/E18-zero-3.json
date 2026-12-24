@@ -1,0 +1,118 @@
+{
+  "id": "E18",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:32:03.411Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:32:24.510Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking details on invoice generation triggers, data sources, storage, and error handling.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"PDF invoice\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"No specification on the generation trigger (e.g., automatic vs. manual), storage location, or accessibility.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define test scenarios for invoice availability or retrieval.\",\n      \"question\": \"Is the invoice generated automatically upon payment success, or does the user need to click a 'Download' button?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"tax\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"Tax calculation logic is not defined (e.g., VAT, sales tax, inclusive vs. exclusive).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inability to verify the accuracy of the tax amount displayed.\",\n      \"question\": \"What is the specific tax rate or calculation rule to be applied?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 4,\n    \"measurability\": 3,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"Upon successful payment, the system shall automatically generate a PDF invoice for the buyer. The invoice must include the unique Order ID, the calculated tax amount based on the current tax policy, and the final total amount paid. The invoice must be available for download from the 'Order History' section within 60 seconds of payment confirmation.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want a PDF invoice showing order ID, tax and total after payment.\",\n      \"proposed\": \"Upon successful payment, the system shall generate a PDF invoice containing the Order ID, tax amount, and total amount. The invoice shall be accessible via the Order History page.\",\n      \"reason\": \"Adds clarity on accessibility and timing of the invoice generation.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Invoice is generated immediately after payment success.\",\n    \"Invoice contains the correct Order ID matching the transaction.\",\n    \"Tax amount is calculated correctly based on the order items.\",\n    \"Total amount matches the final payment amount.\",\n    \"Invoice is downloadable in PDF format.\"\n  ],\n  \"assumptions\": [\n    \"Payment success is defined by a 'Payment Confirmed' status in the system.\",\n    \"The system has access to a tax calculation service or predefined tax rules.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic invoice generation and content requirements.\",\n    \"Missing: Error handling (e.g., PDF generation failure), storage duration, and multi-currency support.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify PDF invoice generation after successful payment\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a completed order with status 'Paid'.\",\n      \"data\": \"Order ID: ORD-123, Tax: 10%, Total: 110.00\",\n      \"steps\": [\n        \"Navigate to Order History\",\n        \"Select order ORD-123\",\n        \"Click 'Download Invoice'\"\n      ],\n      \"expected\": \"A PDF file is downloaded containing the correct Order ID, tax, and total amount.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Invoice Generation\\n  As a buyer\\n  I want to download my invoice\\n  So that I have a record of my purchase\\n\\n  Scenario: Successful invoice download\\n    Given a buyer has completed a payment for order \\\"ORD-123\\\"\\n    When the buyer navigates to the Order History page\\n    And clicks on the download invoice button for \\\"ORD-123\\\"\\n    Then the system should provide a PDF file\\n    And the PDF should contain \\\"ORD-123\\\", the tax amount, and the total amount\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uEmfbVzK8RVICzZ5n9yHTlxXUD35g06aFyrbIqGJHWoZbwEZO3cWueS2q3piJ1gwM9j4nGEMivZbWCnyG48tJNO2+dr3PCsIjBc2AwgKXj4dPSj3SvMBYceqLDCto+IKZ1KJEAm/CUfe5N2tVpqmXIyJfCgPAP+ujiNCQw/uHB7/jEyYd50ICnln6VZXMCps2Ugt0dybTVTg2LHhVt7ZDrS/09xmZwW8sApJZNQXEB"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1134,
+      "candidatesTokenCount": 997,
+      "totalTokenCount": 2131,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1134
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "R3Mta8KaNrq_694PgaDc4A8"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "PDF invoice",
+        "explanation": "No specification on the generation trigger (e.g., automatic vs. manual), storage location, or accessibility.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot define test scenarios for invoice availability or retrieval.",
+        "question": "Is the invoice generated automatically upon payment success, or does the user need to click a 'Download' button?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "tax",
+        "explanation": "Tax calculation logic is not defined (e.g., VAT, sales tax, inclusive vs. exclusive).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inability to verify the accuracy of the tax amount displayed.",
+        "question": "What is the specific tax rate or calculation rule to be applied?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 4,
+      "measurability": 3,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "Upon successful payment, the system shall automatically generate a PDF invoice for the buyer. The invoice must include the unique Order ID, the calculated tax amount based on the current tax policy, and the final total amount paid. The invoice must be available for download from the 'Order History' section within 60 seconds of payment confirmation.",
+    "acceptance_criteria": [
+      "Invoice is generated immediately after payment success.",
+      "Invoice contains the correct Order ID matching the transaction.",
+      "Tax amount is calculated correctly based on the order items.",
+      "Total amount matches the final payment amount.",
+      "Invoice is downloadable in PDF format."
+    ],
+    "assumptions": [
+      "Payment success is defined by a 'Payment Confirmed' status in the system.",
+      "The system has access to a tax calculation service or predefined tax rules."
+    ],
+    "gherkin_feature": "Feature: Invoice Generation\n  As a buyer\n  I want to download my invoice\n  So that I have a record of my purchase\n\n  Scenario: Successful invoice download\n    Given a buyer has completed a payment for order \"ORD-123\"\n    When the buyer navigates to the Order History page\n    And clicks on the download invoice button for \"ORD-123\"\n    Then the system should provide a PDF file\n    And the PDF should contain \"ORD-123\", the tax amount, and the total amount",
+    "summary": "The requirement is highly underspecified, lacking details on invoice generation triggers, data sources, storage, and error handling.",
+    "coverage_notes": [
+      "Covered: Basic invoice generation and content requirements.",
+      "Missing: Error handling (e.g., PDF generation failure), storage duration, and multi-currency support."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want a PDF invoice showing order ID, tax and total after payment.",
+        "proposed": "Upon successful payment, the system shall generate a PDF invoice containing the Order ID, tax amount, and total amount. The invoice shall be accessible via the Order History page.",
+        "reason": "Adds clarity on accessibility and timing of the invoice generation.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify PDF invoice generation after successful payment",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has a completed order with status 'Paid'.",
+        "data": "Order ID: ORD-123, Tax: 10%, Total: 110.00",
+        "steps": [
+          "Navigate to Order History",
+          "Select order ORD-123",
+          "Click 'Download Invoice'"
+        ],
+        "expected": "A PDF file is downloaded containing the correct Order ID, tax, and total amount."
+      }
+    ],
+    "testability_score": 28
+  },
+  "durationMs": 24345
+}

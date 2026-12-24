@@ -1,0 +1,108 @@
+{
+  "id": "B09",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:29:40.601Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:29:56.912Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is a high-level user story lacking critical business logic, such as notification mechanisms, capacity management, and user state transitions.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"waiting list\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define how the waiting list is managed, how users are notified when a spot opens, or if there is a limit to the waiting list size.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot design the database schema or the notification workflow.\",\n      \"question\": \"What is the maximum capacity of the waiting list and how are users notified when a spot becomes available?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a customer, when a class reaches its maximum capacity, I want to be able to join a waiting list so that I am automatically notified and given priority if a spot becomes available. The system must track the order of sign-ups and notify users in a first-come, first-served manner.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to join a waiting list when a class is full.\",\n      \"proposed\": \"As a customer, when a class is full, I want to join a waiting list. The system shall notify the first person on the list when a spot opens and hold the spot for [CẦN XÁC NHẬN] minutes.\",\n      \"reason\": \"Adds necessary business rules for notification and reservation hold time.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify the 'Join Waiting List' button appears only when class capacity is reached.\",\n    \"Verify user is added to the waiting list database with a timestamp.\",\n    \"Verify the system sends a notification when a spot becomes available.\",\n    \"Verify the waiting list order follows a first-come, first-served logic.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined maximum capacity for each class.\",\n    \"Users have a valid account to join the waiting list.\",\n    \"Notification service (email/push) is available.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by basic functional test cases.\",\n    \"Missing: Notification logic, timeout logic, and concurrency handling for multiple users joining simultaneously.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Join waiting list when class is full\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Class capacity is reached.\",\n      \"data\": \"User ID: 123, Class ID: ABC\",\n      \"steps\": [\n        \"Navigate to class details page\",\n        \"Click 'Join Waiting List'\"\n      ],\n      \"expected\": \"User is successfully added to the waiting list and receives a confirmation message.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Waiting List Management\\n\\n  Scenario: Customer joins waiting list for a full class\\n    Given a class 'Yoga' is at maximum capacity\\n    When the customer attempts to register for 'Yoga'\\n    Then the system should offer the option to join the waiting list\\n    And the customer is added to the waiting list upon confirmation\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vMd930P+vYw/WW5Be0vETUrKPgf57g2Qpe+CWg3mfqFZj0fRN4iyK7Z8l9yWaK8L5cqTYfHSNgD12TOSgE9/zn+q0EpLNr/CettaB+43LzoyUgRWAgiDDMUR7W12IX1HsEhqdnyPPNEZawRW55F4LvbGpMF7ZlWlknKiaQmZnH9Vx5xdVurFcaiFh7fzt7+uxYNIe+7j+L1Kw5iIAR2cddHZe+x8vJ5whwVMB+xHk="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1210,
+      "candidatesTokenCount": 841,
+      "totalTokenCount": 2051,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1210
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "tHIta5n6C5G5694P4YKYmAs"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "waiting list",
+        "explanation": "The requirement does not define how the waiting list is managed, how users are notified when a spot opens, or if there is a limit to the waiting list size.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot design the database schema or the notification workflow.",
+        "question": "What is the maximum capacity of the waiting list and how are users notified when a spot becomes available?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 5,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 0
+    },
+    "improved_requirement": "As a customer, when a class reaches its maximum capacity, I want to be able to join a waiting list so that I am automatically notified and given priority if a spot becomes available. The system must track the order of sign-ups and notify users in a first-come, first-served manner.",
+    "acceptance_criteria": [
+      "Verify the 'Join Waiting List' button appears only when class capacity is reached.",
+      "Verify user is added to the waiting list database with a timestamp.",
+      "Verify the system sends a notification when a spot becomes available.",
+      "Verify the waiting list order follows a first-come, first-served logic."
+    ],
+    "assumptions": [
+      "The system has a defined maximum capacity for each class.",
+      "Users have a valid account to join the waiting list.",
+      "Notification service (email/push) is available."
+    ],
+    "gherkin_feature": "Feature: Waiting List Management\n\n  Scenario: Customer joins waiting list for a full class\n    Given a class 'Yoga' is at maximum capacity\n    When the customer attempts to register for 'Yoga'\n    Then the system should offer the option to join the waiting list\n    And the customer is added to the waiting list upon confirmation",
+    "summary": "The requirement is a high-level user story lacking critical business logic, such as notification mechanisms, capacity management, and user state transitions.",
+    "coverage_notes": [
+      "REQ-001: Covered by basic functional test cases.",
+      "Missing: Notification logic, timeout logic, and concurrency handling for multiple users joining simultaneously."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to join a waiting list when a class is full.",
+        "proposed": "As a customer, when a class is full, I want to join a waiting list. The system shall notify the first person on the list when a spot opens and hold the spot for [CẦN XÁC NHẬN] minutes.",
+        "reason": "Adds necessary business rules for notification and reservation hold time.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Join waiting list when class is full",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Class capacity is reached.",
+        "data": "User ID: 123, Class ID: ABC",
+        "steps": [
+          "Navigate to class details page",
+          "Click 'Join Waiting List'"
+        ],
+        "expected": "User is successfully added to the waiting list and receives a confirmation message."
+      }
+    ],
+    "testability_score": 18
+  },
+  "durationMs": 19111
+}

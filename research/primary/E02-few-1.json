@@ -1,0 +1,130 @@
+{
+  "id": "E02",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:25:55.095Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:26:11.420Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous regarding the definition of 'recently viewed', the storage scope, and the display behavior when no history exists.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"recently viewed\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'recently viewed' lacks a technical definition (e.g., time-based window, session-based, or persistent across logins).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Developers may implement session-only storage while users expect cross-device persistence.\",\n      \"question\": \"What is the retention period for 'recently viewed' products and is it tied to the user account or local browser storage?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"shown first\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the maximum number of items to display or the fallback behavior if the user has not viewed any products.\",\n      \"severity\": \"low\",\n      \"impact\": \"UI/UX inconsistency and potential performance issues if the list grows indefinitely.\",\n      \"question\": \"What is the maximum number of items to display and what should be shown if the history is empty?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 2,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered buyer, I want to see a list of up to 10 products I have viewed within the last 30 days, sorted by the most recent view timestamp first. If no products have been viewed, the section should be hidden.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want recently viewed products shown first.\",\n      \"proposed\": \"As a registered buyer, I want to see up to 10 products viewed in the last 30 days, sorted by most recent timestamp. If no history exists, the section is hidden.\",\n      \"reason\": \"Adds necessary constraints for performance, data retention, and UI state management.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System tracks product views for registered users.\",\n    \"List displays a maximum of 10 items.\",\n    \"Items are sorted by descending order of view timestamp.\",\n    \"Section is hidden if the user has zero view history.\",\n    \"History persists for 30 days.\"\n  ],\n  \"assumptions\": [\n    \"The system distinguishes between registered users and guests.\",\n    \"The 'view' event is triggered upon page load of a product detail page.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for sorting, limit, and empty state.\",\n    \"Missing: Performance requirements for retrieving history and handling of guest users.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify sorting of recently viewed products\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in and has viewed Product A then Product B.\",\n      \"data\": \"Product A, Product B\",\n      \"steps\": [\n        \"Navigate to the product listing page.\",\n        \"Observe the order of recently viewed items.\"\n      ],\n      \"expected\": \"Product B is displayed before Product A.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify empty state behavior\",\n      \"category\": \"positive\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User is logged in and has no view history.\",\n      \"data\": \"None\",\n      \"steps\": [\n        \"Navigate to the home page.\"\n      ],\n      \"expected\": \"The 'Recently Viewed' section is not visible.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Recently Viewed Products\\n  As a registered buyer\\n  I want to see my recently viewed products\\n  So that I can easily return to items I am interested in\\n\\n  Scenario: Display recently viewed products in order\\n    Given I am a registered user\\n    And I have viewed \\\"Product A\\\" then \\\"Product B\\\"\\n    When I view the product listing page\\n    Then I should see \\\"Product B\\\" before \\\"Product A\\\" in the recently viewed list\\n\\n  Scenario: Hide section when no history exists\\n    Given I am a registered user\\n    And I have no view history\\n    When I view the product listing page\\n    Then the recently viewed section should not be displayed\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sW400NOk9i7gzgOqYZGXjUqVK9K/BRRc2SRBad4aN7oXJf9XrhMLAO74H5eGtDYYu08/akNx1m4vUfKoiKvBLWDYlomJmtBQeiZs7Tq2yYFXSVk+hcu7e86vICjueJpkwMZgsDHoFOmPDlcVO26pr11RUeBS4bqFeQdB0YhqKT1nTkkbhb/7aefXeBudN80MQEiYG8e1G1OECFEe51VoN5h5W4eDHUWSNWzbUVjmOu"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1205,
+      "candidatesTokenCount": 1133,
+      "totalTokenCount": 2338,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1205
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "0nEta-qZK8K6g8UPiqyvkAw"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "recently viewed",
+        "explanation": "The term 'recently viewed' lacks a technical definition (e.g., time-based window, session-based, or persistent across logins).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Developers may implement session-only storage while users expect cross-device persistence.",
+        "question": "What is the retention period for 'recently viewed' products and is it tied to the user account or local browser storage?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "shown first",
+        "explanation": "The requirement does not specify the maximum number of items to display or the fallback behavior if the user has not viewed any products.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "UI/UX inconsistency and potential performance issues if the list grows indefinitely.",
+        "question": "What is the maximum number of items to display and what should be shown if the history is empty?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 2,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered buyer, I want to see a list of up to 10 products I have viewed within the last 30 days, sorted by the most recent view timestamp first. If no products have been viewed, the section should be hidden.",
+    "acceptance_criteria": [
+      "System tracks product views for registered users.",
+      "List displays a maximum of 10 items.",
+      "Items are sorted by descending order of view timestamp.",
+      "Section is hidden if the user has zero view history.",
+      "History persists for 30 days."
+    ],
+    "assumptions": [
+      "The system distinguishes between registered users and guests.",
+      "The 'view' event is triggered upon page load of a product detail page."
+    ],
+    "gherkin_feature": "Feature: Recently Viewed Products\n  As a registered buyer\n  I want to see my recently viewed products\n  So that I can easily return to items I am interested in\n\n  Scenario: Display recently viewed products in order\n    Given I am a registered user\n    And I have viewed \"Product A\" then \"Product B\"\n    When I view the product listing page\n    Then I should see \"Product B\" before \"Product A\" in the recently viewed list\n\n  Scenario: Hide section when no history exists\n    Given I am a registered user\n    And I have no view history\n    When I view the product listing page\n    Then the recently viewed section should not be displayed",
+    "summary": "The requirement is highly ambiguous regarding the definition of 'recently viewed', the storage scope, and the display behavior when no history exists.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for sorting, limit, and empty state.",
+      "Missing: Performance requirements for retrieving history and handling of guest users."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want recently viewed products shown first.",
+        "proposed": "As a registered buyer, I want to see up to 10 products viewed in the last 30 days, sorted by most recent timestamp. If no history exists, the section is hidden.",
+        "reason": "Adds necessary constraints for performance, data retention, and UI state management.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify sorting of recently viewed products",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in and has viewed Product A then Product B.",
+        "data": "Product A, Product B",
+        "steps": [
+          "Navigate to the product listing page.",
+          "Observe the order of recently viewed items."
+        ],
+        "expected": "Product B is displayed before Product A."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify empty state behavior",
+        "category": "positive",
+        "priority": "P2",
+        "preconditions": "User is logged in and has no view history.",
+        "data": "None",
+        "steps": [
+          "Navigate to the home page."
+        ],
+        "expected": "The 'Recently Viewed' section is not visible."
+      }
+    ],
+    "testability_score": 18
+  },
+  "durationMs": 19976
+}

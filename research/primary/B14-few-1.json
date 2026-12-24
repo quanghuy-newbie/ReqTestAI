@@ -1,0 +1,131 @@
+{
+  "id": "B14",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:22:58.128Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:19.208Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement allows a host to block specific dates. It lacks definitions for system behavior regarding existing bookings, notification protocols, and the definition of 'close a date' (e.g., time zone, partial day blocking).\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"close a date\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'close a date' is ambiguous regarding whether it applies to the entire 24-hour period or specific time slots, and which time zone is used.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent implementation of date blocking across different regions.\",\n      \"question\": \"Does 'close a date' refer to the host's local time zone or UTC? Does it block the entire day or allow partial day bookings?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"preserve existing bookings\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the host is allowed to cancel existing bookings after closing the date, or if the system must prevent the host from doing so.\",\n      \"severity\": \"high\",\n      \"impact\": \"Potential for business logic errors where hosts might inadvertently or maliciously cancel confirmed bookings.\",\n      \"question\": \"Should the system explicitly prevent the host from canceling existing bookings once a date is closed, or is this a manual process?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 5,\n    \"completeness\": 3,\n    \"determinism\": 4\n  },\n  \"improved_requirement\": \"As a host, I want to mark specific dates as unavailable in my calendar so that the system rejects all new booking requests for those dates while maintaining the status of all existing confirmed bookings. The system must ensure that closing a date does not trigger automatic cancellation of existing reservations.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a host I want to close a date. Reject new bookings on that date and preserve existing bookings.\",\n      \"proposed\": \"As a host, I want to mark specific dates as unavailable in my calendar. The system shall reject all new booking requests for these dates and ensure that existing confirmed bookings remain active and unaffected.\",\n      \"reason\": \"Clarifies the scope of the action and explicitly states the system's responsibility toward existing bookings.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System successfully updates calendar status to 'Closed' for selected dates.\",\n    \"New booking requests for 'Closed' dates are rejected with a clear error message.\",\n    \"Existing bookings on 'Closed' dates remain in 'Confirmed' status.\",\n    \"Host can view 'Closed' dates in the calendar dashboard.\"\n  ],\n  \"assumptions\": [\n    \"The system uses a standard calendar date format (YYYY-MM-DD).\",\n    \"Existing bookings are defined as those with status 'Confirmed'.\",\n    \"Closing a date is an immediate action.\"\n  ],\n  \"coverage_notes\": [\n    \"Functional coverage: Date blocking logic and booking rejection logic are addressed.\",\n    \"Missing coverage: Notification logic for hosts/guests when a date is closed, and UI/UX feedback mechanisms.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify new booking rejection on closed date\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Host has closed date 2023-12-25.\",\n      \"data\": \"Booking request for 2023-12-25\",\n      \"steps\": [\n        \"Submit booking request for 2023-12-25\",\n        \"Observe system response\"\n      ],\n      \"expected\": \"System rejects the request and displays 'Date unavailable'.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify existing booking preservation\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Guest has a confirmed booking for 2023-12-25.\",\n      \"data\": \"Close date 2023-12-25\",\n      \"steps\": [\n        \"Host closes 2023-12-25\",\n        \"Check status of existing booking\"\n      ],\n      \"expected\": \"Existing booking remains in 'Confirmed' status.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Host Date Management\\n  As a host\\n  I want to close specific dates\\n  So that I can manage my availability\\n\\n  Scenario: Reject new bookings on closed dates\\n    Given a host has closed the date \\\"2023-12-25\\\"\\n    When a guest attempts to book \\\"2023-12-25\\\"\\n    Then the system should reject the booking request\\n\\n  Scenario: Preserve existing bookings when closing a date\\n    Given a guest has a confirmed booking for \\\"2023-12-25\\\"\\n    When the host closes the date \\\"2023-12-25\\\"\\n    Then the existing booking status should remain \\\"Confirmed\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3sFbAn4VYTN6m408ak4/WuGbkaV/mXlZbp/oubee/cUj9k96hhcG5rIDUIxeLfTbveIzLN4ePDSAlSQdIEMWdEmk5DhRLFLtWbhG6fdeYE8Gqy0c4iqWJ5C1M5pXEuRWx6yzyllv1g3eQvk2eLvN8MjfpsPMvzK8aJPB+7rylmhj0in3RxVdGBIjFIGGWfua2aKE50LQRC0uJWG8ZIts9HFHQmtDKN48VEHgrjcbwAC"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1215,
+      "candidatesTokenCount": 1270,
+      "totalTokenCount": 2485,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1215
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "JnEta5mcHbqp4t4PhLGjsAs"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "close a date",
+        "explanation": "The term 'close a date' is ambiguous regarding whether it applies to the entire 24-hour period or specific time slots, and which time zone is used.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent implementation of date blocking across different regions.",
+        "question": "Does 'close a date' refer to the host's local time zone or UTC? Does it block the entire day or allow partial day bookings?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "preserve existing bookings",
+        "explanation": "The requirement does not specify if the host is allowed to cancel existing bookings after closing the date, or if the system must prevent the host from doing so.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for business logic errors where hosts might inadvertently or maliciously cancel confirmed bookings.",
+        "question": "Should the system explicitly prevent the host from canceling existing bookings once a date is closed, or is this a manual process?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 5,
+      "measurability": 5,
+      "completeness": 3,
+      "determinism": 4
+    },
+    "improved_requirement": "As a host, I want to mark specific dates as unavailable in my calendar so that the system rejects all new booking requests for those dates while maintaining the status of all existing confirmed bookings. The system must ensure that closing a date does not trigger automatic cancellation of existing reservations.",
+    "acceptance_criteria": [
+      "System successfully updates calendar status to 'Closed' for selected dates.",
+      "New booking requests for 'Closed' dates are rejected with a clear error message.",
+      "Existing bookings on 'Closed' dates remain in 'Confirmed' status.",
+      "Host can view 'Closed' dates in the calendar dashboard."
+    ],
+    "assumptions": [
+      "The system uses a standard calendar date format (YYYY-MM-DD).",
+      "Existing bookings are defined as those with status 'Confirmed'.",
+      "Closing a date is an immediate action."
+    ],
+    "gherkin_feature": "Feature: Host Date Management\n  As a host\n  I want to close specific dates\n  So that I can manage my availability\n\n  Scenario: Reject new bookings on closed dates\n    Given a host has closed the date \"2023-12-25\"\n    When a guest attempts to book \"2023-12-25\"\n    Then the system should reject the booking request\n\n  Scenario: Preserve existing bookings when closing a date\n    Given a guest has a confirmed booking for \"2023-12-25\"\n    When the host closes the date \"2023-12-25\"\n    Then the existing booking status should remain \"Confirmed\"",
+    "summary": "The requirement allows a host to block specific dates. It lacks definitions for system behavior regarding existing bookings, notification protocols, and the definition of 'close a date' (e.g., time zone, partial day blocking).",
+    "coverage_notes": [
+      "Functional coverage: Date blocking logic and booking rejection logic are addressed.",
+      "Missing coverage: Notification logic for hosts/guests when a date is closed, and UI/UX feedback mechanisms."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a host I want to close a date. Reject new bookings on that date and preserve existing bookings.",
+        "proposed": "As a host, I want to mark specific dates as unavailable in my calendar. The system shall reject all new booking requests for these dates and ensure that existing confirmed bookings remain active and unaffected.",
+        "reason": "Clarifies the scope of the action and explicitly states the system's responsibility toward existing bookings.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify new booking rejection on closed date",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Host has closed date 2023-12-25.",
+        "data": "Booking request for 2023-12-25",
+        "steps": [
+          "Submit booking request for 2023-12-25",
+          "Observe system response"
+        ],
+        "expected": "System rejects the request and displays 'Date unavailable'."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify existing booking preservation",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Guest has a confirmed booking for 2023-12-25.",
+        "data": "Close date 2023-12-25",
+        "steps": [
+          "Host closes 2023-12-25",
+          "Check status of existing booking"
+        ],
+        "expected": "Existing booking remains in 'Confirmed' status."
+      }
+    ],
+    "testability_score": 43
+  },
+  "durationMs": 26155
+}

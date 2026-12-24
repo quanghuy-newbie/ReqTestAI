@@ -1,0 +1,138 @@
+{
+  "id": "E02",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:18:52.778Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:18:52.778Z",
+      "status": 429,
+      "reason": "RESOURCE_EXHAUSTED",
+      "quota": [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+      ]
+    },
+    {
+      "date": "2026-12-24T19:19:57.909Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous regarding the definition of 'recently viewed', the storage mechanism, and the scope of the list.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"recently viewed\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'recently viewed' lacks a technical definition. It is unclear if this refers to the current session, the last 24 hours, or a persistent history across logins.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the sorting logic or data retention policy without specific criteria.\",\n      \"question\": \"What is the specific time window or count limit for defining a product as 'recently viewed'?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"shown first\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify where these products are displayed (e.g., homepage, sidebar, product listing page) or how many items should be shown.\",\n      \"severity\": \"medium\",\n      \"impact\": \"UI/UX implementation is blocked due to lack of placement and layout constraints.\",\n      \"question\": \"Where in the UI should the 'recently viewed' products be displayed and what is the maximum number of items to show?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a buyer, I want to see a list of up to 10 products I have viewed within the last 30 days, sorted by the most recent timestamp, displayed in the 'Recently Viewed' section on the homepage.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want recently viewed products shown first.\",\n      \"proposed\": \"As a buyer, I want to see a list of up to 10 products I have viewed within the last 30 days, sorted by the most recent timestamp, displayed in the 'Recently Viewed' section on the homepage.\",\n      \"reason\": \"Provides clear constraints on quantity, time window, sorting logic, and UI placement.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System tracks product views per user session.\",\n    \"Products are sorted by the most recent access timestamp.\",\n    \"Maximum of 10 products are displayed.\",\n    \"Only products viewed within the last 30 days are included.\",\n    \"The section is visible on the homepage.\"\n  ],\n  \"assumptions\": [\n    \"The system has a persistent user identification mechanism.\",\n    \"The system has a database to store user-product interaction timestamps.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by test cases for sorting, limit, and time-based filtering.\",\n    \"Missing: UI placement verification (requires UI design specs).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify sorting order of recently viewed products\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has viewed Product A, then Product B, then Product C.\",\n      \"data\": \"Product IDs: A, B, C\",\n      \"steps\": [\n        \"Navigate to the homepage.\",\n        \"Observe the 'Recently Viewed' section.\"\n      ],\n      \"expected\": \"Products are displayed in order: C, B, A.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify maximum display limit\",\n      \"category\": \"boundary\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User has viewed 12 unique products.\",\n      \"data\": \"12 product views\",\n      \"steps\": [\n        \"Navigate to the homepage.\"\n      ],\n      \"expected\": \"Only the 10 most recently viewed products are displayed.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Recently Viewed Products\\n  As a buyer\\n  I want to see my recently viewed products\\n  So that I can easily return to items I am interested in\\n\\n  @review_required\\n  Scenario: Display recently viewed products in order\\n    Given I have viewed products \\\"A\\\", \\\"B\\\", and \\\"C\\\" in that order\\n    When I navigate to the homepage\\n    Then I should see the products in the order \\\"C\\\", \\\"B\\\", \\\"A\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3v6eJmKDPRQsPOIm+4rYwVXxtJZSDUvBwr0qFZ3SW1id5NXzvsKSdGhc9xwerokkrsjNq5G+o3eSq6p6ys3i6DxTZE5DV/ubcUc4KQHLRXrrNyLOY6Cx3iuf1usDxAUk2Pru6c+ndfmwPJXrMpRG7rm/t5kZyEom9js2AKty2yCOUoB9aMfJaEkI94AY4/muuOLr3iYlrbYovs3qO9341zJz3WwECUtJRUn6vPuCNK/"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1205,
+      "candidatesTokenCount": 1104,
+      "totalTokenCount": 2309,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1205
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "XXAta7HeKavFg8UPtuTsqQE"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "recently viewed",
+        "explanation": "The term 'recently viewed' lacks a technical definition. It is unclear if this refers to the current session, the last 24 hours, or a persistent history across logins.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the sorting logic or data retention policy without specific criteria.",
+        "question": "What is the specific time window or count limit for defining a product as 'recently viewed'?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "shown first",
+        "explanation": "The requirement does not specify where these products are displayed (e.g., homepage, sidebar, product listing page) or how many items should be shown.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "UI/UX implementation is blocked due to lack of placement and layout constraints.",
+        "question": "Where in the UI should the 'recently viewed' products be displayed and what is the maximum number of items to show?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "As a buyer, I want to see a list of up to 10 products I have viewed within the last 30 days, sorted by the most recent timestamp, displayed in the 'Recently Viewed' section on the homepage.",
+    "acceptance_criteria": [
+      "System tracks product views per user session.",
+      "Products are sorted by the most recent access timestamp.",
+      "Maximum of 10 products are displayed.",
+      "Only products viewed within the last 30 days are included.",
+      "The section is visible on the homepage."
+    ],
+    "assumptions": [
+      "The system has a persistent user identification mechanism.",
+      "The system has a database to store user-product interaction timestamps."
+    ],
+    "gherkin_feature": "Feature: Recently Viewed Products\n  As a buyer\n  I want to see my recently viewed products\n  So that I can easily return to items I am interested in\n\n  @review_required\n  Scenario: Display recently viewed products in order\n    Given I have viewed products \"A\", \"B\", and \"C\" in that order\n    When I navigate to the homepage\n    Then I should see the products in the order \"C\", \"B\", \"A\"",
+    "summary": "The requirement is highly ambiguous regarding the definition of 'recently viewed', the storage mechanism, and the scope of the list.",
+    "coverage_notes": [
+      "REQ-001: Covered by test cases for sorting, limit, and time-based filtering.",
+      "Missing: UI placement verification (requires UI design specs)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want recently viewed products shown first.",
+        "proposed": "As a buyer, I want to see a list of up to 10 products I have viewed within the last 30 days, sorted by the most recent timestamp, displayed in the 'Recently Viewed' section on the homepage.",
+        "reason": "Provides clear constraints on quantity, time window, sorting logic, and UI placement.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify sorting order of recently viewed products",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has viewed Product A, then Product B, then Product C.",
+        "data": "Product IDs: A, B, C",
+        "steps": [
+          "Navigate to the homepage.",
+          "Observe the 'Recently Viewed' section."
+        ],
+        "expected": "Products are displayed in order: C, B, A."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify maximum display limit",
+        "category": "boundary",
+        "priority": "P2",
+        "preconditions": "User has viewed 12 unique products.",
+        "data": "12 product views",
+        "steps": [
+          "Navigate to the homepage."
+        ],
+        "expected": "Only the 10 most recently viewed products are displayed."
+      }
+    ],
+    "testability_score": 15
+  },
+  "durationMs": 73995
+}

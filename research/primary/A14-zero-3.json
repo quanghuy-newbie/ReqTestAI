@@ -1,0 +1,46 @@
+{
+  "id": "A14",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:23:23.196Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:23:39.710Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement contains a critical logical conflict regarding data retention and deletion policies. It mandates immediate data erasure while simultaneously requiring profile retention for 30 days, creating an ambiguity regarding what constitutes 'all data' versus 'profile'.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Conflict\",\n      \"word\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement demands immediate erasure of 'all data' but also mandates keeping the 'profile' for 30 days. It is unclear if the profile is considered part of 'all data' and if the retention period implies a soft-delete state.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot define the scope of data deletion; risk of non-compliance with data privacy regulations (e.g., GDPR) if 'all data' is not clearly defined.\",\n      \"question\": \"Does 'all data' exclude the 'profile' data? Should the profile be moved to a 'pending deletion' state for 30 days before final erasure?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 5,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a user, I want to request account deletion. Upon confirmation, the system shall transition the account to a 'Pending Deletion' state for 30 days, during which the profile remains inaccessible to the public but recoverable by the user. After the 30-day period, the system shall permanently erase all user data, including the profile.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"erase all my data immediately and keep my profile for 30 days\",\n      \"proposed\": \"transition the account to a 'Pending Deletion' state for 30 days, then permanently erase all data including the profile.\",\n      \"reason\": \"Resolves the logical conflict between immediate erasure and 30-day retention.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"User can trigger account deletion via a confirmation prompt.\",\n    \"System changes account status to 'Pending Deletion' upon confirmation.\",\n    \"Profile data is inaccessible to other users during the 30-day period.\",\n    \"System automatically purges all user data after 30 days.\",\n    \"User receives a notification of the 30-day window upon deletion request.\"\n  ],\n  \"assumptions\": [\n    \"The 'profile' is a subset of 'all data'.\",\n    \"The system has a background job or scheduler to handle permanent deletion after the 30-day threshold.\",\n    \"The user cannot access the account once the deletion process is initiated.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Account deletion trigger, retention period logic, and post-retention erasure.\",\n    \"Missing: Definition of 'all data' (e.g., logs, backups, transaction history), and whether the user can cancel the deletion during the 30-day window.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify account status after deletion request\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in.\",\n      \"data\": \"Valid user account\",\n      \"steps\": [\n        \"Navigate to account settings\",\n        \"Click 'Delete Account'\",\n        \"Confirm the action\"\n      ],\n      \"expected\": \"Account status is updated to 'Pending Deletion' and user is logged out.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify data accessibility during 30-day window\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Account is in 'Pending Deletion' state.\",\n      \"data\": \"User profile data\",\n      \"steps\": [\n        \"Attempt to access profile via public URL\"\n      ],\n      \"expected\": \"Access is denied or profile is not found.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Account Deletion\\n  Scenario: User requests account deletion\\n    Given a logged in user\\n    When the user confirms account deletion\\n    Then the account status should be set to 'Pending Deletion'\\n    And the profile should be inaccessible for 30 days\\n    @review_required\\n    And all data should be permanently erased after 30 days\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3tBGCzW/3PpuFCst0iUWb+7gVoJ7tz9ytrYUlXkneFl0vHk39wfy9kQyJzw3PCXR6qVilhMKAyBTebSmIUUFviGtoeL3lVPR7gP6UXM2G2LlgAPVWcohjrfKQ1QLJNn3V1KVxe+JkhhntcrVAPERfN9XZ/QSahp7i6YmfKZOqjbIndpJYiOqejV9CIELY+Mx2gOa4S5Eu3rZZGgcD72RzYMlTXOc3HUNev9HYQn2x0="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1143,
+      "candidatesTokenCount": 1100,
+      "totalTokenCount": 2243,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1143
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "O3Eta9BGo7iDxQ-M1aqwBw"
+  },
+  "status": 200,
+  "error": "invalid output",
+  "durationMs": 20188
+}

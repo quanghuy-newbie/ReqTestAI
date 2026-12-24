@@ -1,0 +1,117 @@
+{
+  "id": "E06",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:21:22.444Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:21:22.444Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks critical business logic to be testable. It fails to define 'late', the refund amount, the process for verification, or the eligibility criteria.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"late\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'late' is subjective and lacks a defined Service Level Agreement (SLA) or reference point (e.g., estimated delivery date vs. actual delivery date).\",\n      \"severity\": \"high\",\n      \"impact\": \"QA cannot determine the pass/fail criteria for the test case.\",\n      \"question\": \"What is the specific threshold (in hours/days) that defines a parcel as 'late'?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"refund\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The refund mechanism is undefined. It is unclear if this is a full refund, partial refund, or store credit.\",\n      \"severity\": \"high\",\n      \"impact\": \"Development cannot implement the financial logic.\",\n      \"question\": \"What is the refund policy (percentage or fixed amount) for a late delivery?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 0,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a buyer, I want to receive a 20% refund of the shipping fee if my parcel is delivered more than 48 hours after the 'Estimated Delivery Date' provided at checkout, provided the delay is not caused by force majeure or incorrect customer address details.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want a refund if my parcel arrives late.\",\n      \"proposed\": \"As a buyer, I want to receive a [CẦN XÁC NHẬN: refund amount] if my parcel arrives more than [CẦN XÁC NHẬN: time threshold] after the estimated delivery date.\",\n      \"reason\": \"To provide measurable criteria for developers and testers.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System must compare actual delivery timestamp against estimated delivery timestamp.\",\n    \"System must identify if the delay exceeds the defined threshold.\",\n    \"System must trigger a refund process only for eligible orders.\",\n    \"System must notify the buyer of the refund status.\"\n  ],\n  \"assumptions\": [\n    \"The system has access to accurate 'Estimated Delivery Date' data.\",\n    \"The system has a status tracking integration to confirm 'Delivered' status.\",\n    \"Refunds are processed automatically via the payment gateway.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: No test cases can be executed until the 'late' threshold and 'refund' amount are defined.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify refund eligibility for late delivery\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Delivered'. Delivery timestamp is recorded.\",\n      \"data\": \"Estimated delivery: 2023-10-01; Actual delivery: 2023-10-04.\",\n      \"steps\": [\n        \"Trigger the refund calculation process.\",\n        \"Check if the system identifies the parcel as late.\",\n        \"Verify if the refund is initiated.\"\n      ],\n      \"expected\": \"[CẦN XÁC NHẬN] Refund should be initiated based on the defined policy.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Parcel Delivery Refund\\n\\n  @review_required\\n  Scenario Outline: Buyer receives refund for late parcel\\n    Given a buyer has an order with an estimated delivery date of \\\"<estimated_date>\\\"\\n    When the parcel is delivered on \\\"<actual_date>\\\"\\n    Then the system should process a refund of \\\"<refund_amount>\\\"\\n\\n    Examples:\\n      | estimated_date | actual_date | refund_amount |\\n      | 2023-10-01     | 2023-10-04  | [TBD]         |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uOm4ojg9Fs5J4baKT19ewUAShR0HsSEH+UP0OgwL6UxZY9ZG2/TzNLLnvsBjyPGF869trW6usHA5IBg86N4bFjI6+lIVjn7uMdPRyO9Mw79EuCibehr50zMRmxQuPwC51RMOu+NRmWkyBKYOQq3AbJPqxrU+p1rXIO5TmODz9RRCCdp4JQhqrPoMYIRht41QMFFGiDmLEyeQ2HQh0f+tVeSITIbmnBPDB8mj5qQB0C"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1207,
+      "candidatesTokenCount": 1041,
+      "totalTokenCount": 2248,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1207
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "sXAta7yzLOve694Pna22oQ0"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "late",
+        "explanation": "The term 'late' is subjective and lacks a defined Service Level Agreement (SLA) or reference point (e.g., estimated delivery date vs. actual delivery date).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "QA cannot determine the pass/fail criteria for the test case.",
+        "question": "What is the specific threshold (in hours/days) that defines a parcel as 'late'?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "refund",
+        "explanation": "The refund mechanism is undefined. It is unclear if this is a full refund, partial refund, or store credit.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Development cannot implement the financial logic.",
+        "question": "What is the refund policy (percentage or fixed amount) for a late delivery?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 0,
+      "determinism": 0
+    },
+    "improved_requirement": "As a buyer, I want to receive a 20% refund of the shipping fee if my parcel is delivered more than 48 hours after the 'Estimated Delivery Date' provided at checkout, provided the delay is not caused by force majeure or incorrect customer address details.",
+    "acceptance_criteria": [
+      "System must compare actual delivery timestamp against estimated delivery timestamp.",
+      "System must identify if the delay exceeds the defined threshold.",
+      "System must trigger a refund process only for eligible orders.",
+      "System must notify the buyer of the refund status."
+    ],
+    "assumptions": [
+      "The system has access to accurate 'Estimated Delivery Date' data.",
+      "The system has a status tracking integration to confirm 'Delivered' status.",
+      "Refunds are processed automatically via the payment gateway."
+    ],
+    "gherkin_feature": "Feature: Parcel Delivery Refund\n\n  @review_required\n  Scenario Outline: Buyer receives refund for late parcel\n    Given a buyer has an order with an estimated delivery date of \"<estimated_date>\"\n    When the parcel is delivered on \"<actual_date>\"\n    Then the system should process a refund of \"<refund_amount>\"\n\n    Examples:\n      | estimated_date | actual_date | refund_amount |\n      | 2023-10-01     | 2023-10-04  | [TBD]         |",
+    "summary": "The requirement is highly ambiguous and lacks critical business logic to be testable. It fails to define 'late', the refund amount, the process for verification, or the eligibility criteria.",
+    "coverage_notes": [
+      "REQ-001: No test cases can be executed until the 'late' threshold and 'refund' amount are defined."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want a refund if my parcel arrives late.",
+        "proposed": "As a buyer, I want to receive a [CẦN XÁC NHẬN: refund amount] if my parcel arrives more than [CẦN XÁC NHẬN: time threshold] after the estimated delivery date.",
+        "reason": "To provide measurable criteria for developers and testers.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify refund eligibility for late delivery",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Order status is 'Delivered'. Delivery timestamp is recorded.",
+        "data": "Estimated delivery: 2023-10-01; Actual delivery: 2023-10-04.",
+        "steps": [
+          "Trigger the refund calculation process.",
+          "Check if the system identifies the parcel as late.",
+          "Verify if the refund is initiated."
+        ],
+        "expected": "[CẦN XÁC NHẬN] Refund should be initiated based on the defined policy."
+      }
+    ],
+    "testability_score": 5
+  },
+  "durationMs": 3340
+}

@@ -1,0 +1,140 @@
+{
+  "id": "E19",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:17:34.742Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:17:34.742Z",
+      "status": 429,
+      "reason": "RESOURCE_EXHAUSTED",
+      "quota": [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+      ]
+    },
+    {
+      "date": "2026-12-24T19:18:39.898Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'allowed period', validation rules for address formats, and system behavior during different order statuses.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"allowed period\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The time window for changing the address is not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement validation logic or test boundary conditions.\",\n      \"question\": \"What is the specific time window (e.g., before 'Processing' status, or within X hours of order placement)?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"change\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The scope of 'change' is unclear regarding order status constraints.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Risk of allowing address changes for orders already in transit.\",\n      \"question\": \"Are address changes permitted if the order status is 'Shipped' or 'Out for Delivery'?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"A customer can update the delivery address of an order only if the order status is 'Pending' or 'Confirmed'. The update must be submitted at least 24 hours before the scheduled delivery date. The system must validate the new address format against the supported delivery zones.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to change my delivery address within the allowed period.\",\n      \"proposed\": \"As a customer, I want to update my delivery address for orders in 'Pending' or 'Confirmed' status, provided the change is requested at least 24 hours before the scheduled delivery.\",\n      \"reason\": \"Defines the temporal and status-based constraints necessary for implementation.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System allows address update when order status is 'Pending'.\",\n    \"System rejects address update when order status is 'Shipped'.\",\n    \"System rejects address update if requested within 24 hours of delivery.\",\n    \"System validates new address format.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains an order status tracking mechanism.\",\n    \"The system has a defined delivery zone database.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Missing: Integration with shipping provider API is not defined.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Successful address update for Pending order\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Pending'\",\n      \"data\": \"New address: 123 Maple St, City A\",\n      \"steps\": [\"Navigate to order details\", \"Select 'Change Address'\", \"Enter new address\", \"Submit\"],\n      \"expected\": \"Address is updated successfully and confirmation is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject address update for Shipped order\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Order status is 'Shipped'\",\n      \"data\": \"New address: 456 Oak St, City B\",\n      \"steps\": [\"Navigate to order details\", \"Attempt to select 'Change Address'\"],\n      \"expected\": \"Change Address option is disabled or error message is shown.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Change Delivery Address\\n  As a customer\\n  I want to update my delivery address\\n  So that my package arrives at the correct location\\n\\n  @review_required\\n  Scenario Outline: Update address based on order status and timing\\n    Given an order exists with status <status>\\n    When I request to change the address <time_condition>\\n    Then the system should <result> the update\\n\\n    Examples:\\n      | status    | time_condition          | result  |\\n      | Pending   | 48 hours before delivery | allow   |\\n      | Shipped   | 48 hours before delivery | reject  |\\n      | Confirmed | 2 hours before delivery  | reject  |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3tF4VpBS761aseM62J4LM9XnLUSOCWcfoN3cQhs8RzPNMObRoZ2hTsckXYKWqyuwbvRP8rozUkVz3F5jLmsuO9nYgTF3ljjBsb7AvjOm/Pg6qT9fCGhaAoxSY/Go6u6svOmIh+aIuw11fkZySbGFAKLma7bqaTackFfr0RBe4AAExYL29OtI6xylLjeJnLX9NriEds2FZ4ZwykscyvHGV2UwVoQdqNXxLLcWXL/LUFX"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1131,
+      "candidatesTokenCount": 1096,
+      "totalTokenCount": 2227,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1131
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "D3Ata_63GOD0694PsITHgAc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "allowed period",
+        "explanation": "The time window for changing the address is not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement validation logic or test boundary conditions.",
+        "question": "What is the specific time window (e.g., before 'Processing' status, or within X hours of order placement)?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "change",
+        "explanation": "The scope of 'change' is unclear regarding order status constraints.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Risk of allowing address changes for orders already in transit.",
+        "question": "Are address changes permitted if the order status is 'Shipped' or 'Out for Delivery'?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "A customer can update the delivery address of an order only if the order status is 'Pending' or 'Confirmed'. The update must be submitted at least 24 hours before the scheduled delivery date. The system must validate the new address format against the supported delivery zones.",
+    "acceptance_criteria": [
+      "System allows address update when order status is 'Pending'.",
+      "System rejects address update when order status is 'Shipped'.",
+      "System rejects address update if requested within 24 hours of delivery.",
+      "System validates new address format."
+    ],
+    "assumptions": [
+      "The system maintains an order status tracking mechanism.",
+      "The system has a defined delivery zone database."
+    ],
+    "gherkin_feature": "Feature: Change Delivery Address\n  As a customer\n  I want to update my delivery address\n  So that my package arrives at the correct location\n\n  @review_required\n  Scenario Outline: Update address based on order status and timing\n    Given an order exists with status <status>\n    When I request to change the address <time_condition>\n    Then the system should <result> the update\n\n    Examples:\n      | status    | time_condition          | result  |\n      | Pending   | 48 hours before delivery | allow   |\n      | Shipped   | 48 hours before delivery | reject  |\n      | Confirmed | 2 hours before delivery  | reject  |",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'allowed period', validation rules for address formats, and system behavior during different order statuses.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Missing: Integration with shipping provider API is not defined."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to change my delivery address within the allowed period.",
+        "proposed": "As a customer, I want to update my delivery address for orders in 'Pending' or 'Confirmed' status, provided the change is requested at least 24 hours before the scheduled delivery.",
+        "reason": "Defines the temporal and status-based constraints necessary for implementation.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Successful address update for Pending order",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Order status is 'Pending'",
+        "data": "New address: 123 Maple St, City A",
+        "steps": [
+          "Navigate to order details",
+          "Select 'Change Address'",
+          "Enter new address",
+          "Submit"
+        ],
+        "expected": "Address is updated successfully and confirmation is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Reject address update for Shipped order",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Order status is 'Shipped'",
+        "data": "New address: 456 Oak St, City B",
+        "steps": [
+          "Navigate to order details",
+          "Attempt to select 'Change Address'"
+        ],
+        "expected": "Change Address option is disabled or error message is shown."
+      }
+    ],
+    "testability_score": 15
+  },
+  "durationMs": 68471
+}

@@ -1,0 +1,116 @@
+{
+  "id": "B17",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:32:59.887Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:33:13.710Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified, lacking definitions for eligibility criteria, the nature of the 'loyalty upgrade', and the scope of the guest's identity.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"eligible\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The criteria for determining eligibility (e.g., spending threshold, frequency of visits, duration of stay) are not defined.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to implement logic or verify the upgrade trigger.\",\n      \"question\": \"What are the specific business rules that define eligibility for a loyalty upgrade?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"loyalty upgrade\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'upgrade' is vague. It does not specify if this refers to room category, service level, or a status tier change.\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers and testers cannot determine the expected system behavior or the data model changes required.\",\n      \"question\": \"What specific benefits or status changes constitute a 'loyalty upgrade'?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 1,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a registered guest, I want to receive a loyalty status upgrade automatically when I meet the predefined eligibility criteria (e.g., spending $1,000 within a calendar year), so that I can access enhanced service benefits.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want a loyalty upgrade when eligible.\",\n      \"proposed\": \"As a registered guest, I want to receive a loyalty status upgrade automatically when I meet the predefined eligibility criteria (e.g., spending $1,000 within a calendar year).\",\n      \"reason\": \"Defines the user role, the nature of the upgrade, and provides a placeholder for measurable criteria.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System identifies guest eligibility based on [CẦN XÁC NHẬN] criteria.\",\n    \"System triggers upgrade notification upon meeting criteria.\",\n    \"Guest profile reflects the new loyalty status immediately after upgrade.\",\n    \"System prevents duplicate upgrades for the same eligibility period.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a persistent record of guest activity.\",\n    \"There is a defined 'loyalty status' data field in the user profile.\",\n    \"The upgrade process is automated rather than manual.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: No test cases can be generated due to missing business logic for eligibility and upgrade definition.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify upgrade trigger when eligibility criteria met\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Guest is registered; Guest has not met criteria yet.\",\n      \"data\": \"Guest activity data meeting [CẦN XÁC NHẬN] threshold.\",\n      \"steps\": [\n        \"Perform action to trigger eligibility check.\",\n        \"Verify loyalty status in database.\"\n      ],\n      \"expected\": \"Loyalty status is updated to the next tier.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Loyalty Upgrade\\n  @review_required\\n  Scenario: Guest qualifies for loyalty upgrade\\n    Given a registered guest with current status 'Standard'\\n    When the guest meets the eligibility criteria of [CẦN XÁC NHẬN]\\n    Then the guest's loyalty status should be upgraded to 'Gold'\\n    And the guest should receive a notification of the upgrade\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vSswIFSs43IkcrOKg4lVyLIe4HAgrgDs2d/xZuLK6kXjLzs67O4Dlz8WCTC0xFaOHb+WAHJSfx8zx4YqrfDLKOwBZ3KZIlvaWPOifuSf2R0xGiEIeZCCRelrYmVIHZ6Fy4q0Ze8c4ZsRV60LA5e7WcdzZVYPwbSO8KmseW/eZOBnMnSTn5IlRXuSHJhrwP2s7APDjQ723+4fQVcysn0mzPSMlwNJHPhGuwBJO74XQ="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1205,
+      "candidatesTokenCount": 934,
+      "totalTokenCount": 2139,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1205
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "eXMta7wCwvPX-g-AtMOZDQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "eligible",
+        "explanation": "The criteria for determining eligibility (e.g., spending threshold, frequency of visits, duration of stay) are not defined.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to implement logic or verify the upgrade trigger.",
+        "question": "What are the specific business rules that define eligibility for a loyalty upgrade?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "loyalty upgrade",
+        "explanation": "The term 'upgrade' is vague. It does not specify if this refers to room category, service level, or a status tier change.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers and testers cannot determine the expected system behavior or the data model changes required.",
+        "question": "What specific benefits or status changes constitute a 'loyalty upgrade'?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 1,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a registered guest, I want to receive a loyalty status upgrade automatically when I meet the predefined eligibility criteria (e.g., spending $1,000 within a calendar year), so that I can access enhanced service benefits.",
+    "acceptance_criteria": [
+      "System identifies guest eligibility based on [CẦN XÁC NHẬN] criteria.",
+      "System triggers upgrade notification upon meeting criteria.",
+      "Guest profile reflects the new loyalty status immediately after upgrade.",
+      "System prevents duplicate upgrades for the same eligibility period."
+    ],
+    "assumptions": [
+      "The system maintains a persistent record of guest activity.",
+      "There is a defined 'loyalty status' data field in the user profile.",
+      "The upgrade process is automated rather than manual."
+    ],
+    "gherkin_feature": "Feature: Loyalty Upgrade\n  @review_required\n  Scenario: Guest qualifies for loyalty upgrade\n    Given a registered guest with current status 'Standard'\n    When the guest meets the eligibility criteria of [CẦN XÁC NHẬN]\n    Then the guest's loyalty status should be upgraded to 'Gold'\n    And the guest should receive a notification of the upgrade",
+    "summary": "The requirement is critically underspecified, lacking definitions for eligibility criteria, the nature of the 'loyalty upgrade', and the scope of the guest's identity.",
+    "coverage_notes": [
+      "REQ-001: No test cases can be generated due to missing business logic for eligibility and upgrade definition."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want a loyalty upgrade when eligible.",
+        "proposed": "As a registered guest, I want to receive a loyalty status upgrade automatically when I meet the predefined eligibility criteria (e.g., spending $1,000 within a calendar year).",
+        "reason": "Defines the user role, the nature of the upgrade, and provides a placeholder for measurable criteria.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify upgrade trigger when eligibility criteria met",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Guest is registered; Guest has not met criteria yet.",
+        "data": "Guest activity data meeting [CẦN XÁC NHẬN] threshold.",
+        "steps": [
+          "Perform action to trigger eligibility check.",
+          "Verify loyalty status in database."
+        ],
+        "expected": "Loyalty status is updated to the next tier."
+      }
+    ],
+    "testability_score": 5
+  },
+  "durationMs": 16543
+}

@@ -1,0 +1,103 @@
+{
+  "id": "B06",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:37:10.844Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:37:32.014Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly ambiguous and lacks necessary business logic to be testable. It fails to define 'shortly', the notification channel, the trigger mechanism, or the data source for arrival time.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"shortly\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'shortly' is subjective and cannot be measured or verified by a system.\",\n      \"severity\": \"high\",\n      \"impact\": \"Impossible to define test pass/fail criteria for timing.\",\n      \"question\": \"What is the exact time offset (e.g., 30 minutes, 1 hour) before arrival that the reminder should be sent?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"reminder\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The delivery channel (Email, SMS, Push Notification) is not specified.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Development cannot implement the correct integration.\",\n      \"question\": \"Through which channel should the reminder be delivered?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 0\n  },\n  \"improved_requirement\": \"As a guest, I want to receive an automated notification via [Channel: Email/SMS/Push] exactly [Time: X minutes/hours] before my scheduled arrival time, so that I can prepare for check-in.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want a reminder shortly before arrival.\",\n      \"proposed\": \"As a guest, I want to receive an automated notification via [Channel] exactly [Time] before my scheduled arrival time.\",\n      \"reason\": \"Replaces subjective terms with placeholders for specific business rules.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System triggers notification at the defined time offset.\",\n    \"Notification contains the correct arrival details.\",\n    \"Notification is sent to the contact method associated with the guest profile.\",\n    \"[CẦN XÁC NHẬN] Define the exact time offset.\",\n    \"[CẦN XÁC NHẬN] Define the communication channel.\"\n  ],\n  \"assumptions\": [\n    \"The system has access to a valid arrival time for the guest.\",\n    \"The guest has a valid contact method stored in the system.\",\n    \"The system has an automated scheduler or event-driven trigger for notifications.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: No test cases generated due to missing critical parameters (time offset and channel).\",\n    \"All functional paths are currently blocked by missing business rules.\"\n  ],\n  \"test_cases\": [],\n  \"gherkin_feature\": \"Feature: Arrival Reminder\\n  @review_required\\n  Scenario: Receive reminder before arrival\\n    Given a guest has a scheduled arrival at \\\"2023-12-01 15:00\\\"\\n    And the reminder offset is set to \\\"60 minutes\\\"\\n    When the current time reaches \\\"2023-12-01 14:00\\\"\\n    Then the system should send a reminder notification via [Channel]\\n    And the notification should contain the arrival time \\\"15:00\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3t5lttoFv5GxpxReZe2QeQD8VUtrUrFapoKPUxkfdobf4l1ddOAbkaccBeohOmbH206fDYA/lojRGQeDC7rAJceC0SiazSggdPwIENkBDIVGe1kI/n+f4BGAKA3ymIZStbWjmqz2c7fKDOX+Jsd59Quh3g9fPvu8SgRX5Oux3EaK2V9+XN6gRDBvDVSnVqEAWFZTeaBnvlIEsN2qVoynrCU2gibNBC5xO+WiJnaWO5o"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1205,
+      "candidatesTokenCount": 814,
+      "totalTokenCount": 2019,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1205
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "e3Qta5O9EqPdg8UP17D1UQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "shortly",
+        "explanation": "The term 'shortly' is subjective and cannot be measured or verified by a system.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Impossible to define test pass/fail criteria for timing.",
+        "question": "What is the exact time offset (e.g., 30 minutes, 1 hour) before arrival that the reminder should be sent?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "reminder",
+        "explanation": "The delivery channel (Email, SMS, Push Notification) is not specified.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Development cannot implement the correct integration.",
+        "question": "Through which channel should the reminder be delivered?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 0
+    },
+    "improved_requirement": "As a guest, I want to receive an automated notification via [Channel: Email/SMS/Push] exactly [Time: X minutes/hours] before my scheduled arrival time, so that I can prepare for check-in.",
+    "acceptance_criteria": [
+      "System triggers notification at the defined time offset.",
+      "Notification contains the correct arrival details.",
+      "Notification is sent to the contact method associated with the guest profile.",
+      "[CẦN XÁC NHẬN] Define the exact time offset.",
+      "[CẦN XÁC NHẬN] Define the communication channel."
+    ],
+    "assumptions": [
+      "The system has access to a valid arrival time for the guest.",
+      "The guest has a valid contact method stored in the system.",
+      "The system has an automated scheduler or event-driven trigger for notifications."
+    ],
+    "gherkin_feature": "Feature: Arrival Reminder\n  @review_required\n  Scenario: Receive reminder before arrival\n    Given a guest has a scheduled arrival at \"2023-12-01 15:00\"\n    And the reminder offset is set to \"60 minutes\"\n    When the current time reaches \"2023-12-01 14:00\"\n    Then the system should send a reminder notification via [Channel]\n    And the notification should contain the arrival time \"15:00\"",
+    "summary": "The requirement is highly ambiguous and lacks necessary business logic to be testable. It fails to define 'shortly', the notification channel, the trigger mechanism, or the data source for arrival time.",
+    "coverage_notes": [
+      "REQ-001: No test cases generated due to missing critical parameters (time offset and channel).",
+      "All functional paths are currently blocked by missing business rules."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want a reminder shortly before arrival.",
+        "proposed": "As a guest, I want to receive an automated notification via [Channel] exactly [Time] before my scheduled arrival time.",
+        "reason": "Replaces subjective terms with placeholders for specific business rules.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [],
+    "testability_score": 8
+  },
+  "durationMs": 24095
+}

@@ -1,0 +1,142 @@
+{
+  "id": "B20",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:20:18.992Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:20:18.992Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'guest', 'stay', 'review', and the mechanism for verifying check-out status. It provides a basic business rule but fails to define the system behavior for unauthorized attempts or data validation.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"guest\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The system does not define how a 'guest' is identified or authenticated to ensure they actually stayed at the property.\",\n      \"severity\": \"high\",\n      \"impact\": \"Risk of unauthorized users or non-guests submitting reviews.\",\n      \"question\": \"Is authentication required, or is it based on a booking reference number?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"review\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"No fields, constraints, or content policies for the review are defined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent data collection and potential for spam or inappropriate content.\",\n      \"question\": \"What are the mandatory fields (e.g., rating, comment) and character limits?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"Reject\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The system behavior upon rejection is not defined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Poor user experience if the system fails silently or provides unclear error messages.\",\n      \"question\": \"Should the system display a specific error message or disable the 'Submit' button?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 2,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"A verified guest, identified by a completed booking reference, shall be able to submit a review for a stay only after the check-out date and time have passed. The system must validate the booking status against the property management system before allowing the review submission. If the check-out has not occurred, the system shall prevent submission and display an error message indicating that reviews can only be submitted after the stay is completed.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to review a stay. Reject reviews before check-out.\",\n      \"proposed\": \"As a verified guest, I want to submit a review for my stay after the check-out time, so that feedback is accurate. The system must reject review submissions if the current date/time is prior to the scheduled check-out.\",\n      \"reason\": \"Adds necessary context regarding verification and system behavior.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System verifies the guest has a completed booking record.\",\n    \"Review submission is blocked if current time < check-out time.\",\n    \"Review submission is allowed if current time >= check-out time.\",\n    \"System displays an error message when submission is rejected.\"\n  ],\n  \"assumptions\": [\n    \"The system has access to a booking database with check-out timestamps.\",\n    \"A 'guest' is defined as a user with a valid booking ID.\",\n    \"The check-out time is stored in the system's local timezone.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001 covers the core submission logic.\",\n    \"Missing coverage: Data validation for review content, UI/UX feedback, and edge cases like early check-out or cancelled bookings.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject review submission before check-out\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a booking with a future check-out time.\",\n      \"data\": \"BookingID: 123, CurrentTime: 2023-10-01 10:00, CheckOutTime: 2023-10-01 12:00\",\n      \"steps\": [\"Navigate to review page\", \"Enter review details\", \"Click submit\"],\n      \"expected\": \"System rejects submission and displays error message.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Allow review submission after check-out\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has a booking with a past check-out time.\",\n      \"data\": \"BookingID: 124, CurrentTime: 2023-10-02 09:00, CheckOutTime: 2023-10-01 12:00\",\n      \"steps\": [\"Navigate to review page\", \"Enter review details\", \"Click submit\"],\n      \"expected\": \"System accepts submission and displays success message.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Guest Review Submission\\n\\n  Scenario Outline: Validate review submission timing\\n    Given a guest with booking \\\"<booking_id>\\\"\\n    And the current time is \\\"<current_time>\\\"\\n    And the check-out time is \\\"<checkout_time>\\\"\\n    When the guest attempts to submit a review\\n    Then the system should \\\"<expected_result>\\\"\\n\\n    Examples:\\n      | booking_id | current_time        | checkout_time       | expected_result | @review_required\\n      | B001       | 2023-10-01 10:00:00 | 2023-10-01 12:00:00 | reject          |\\n      | B002       | 2023-10-01 13:00:00 | 2023-10-01 12:00:00 | accept          |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3v1SKJmb3N2P7I5r1iz+eXNxZ5QgtmXkzvUteBzNsQ3A53oqQ4UJT08UJvQdszba0eRotQmIz5g3WVOaCy7aNcMLoBDSSW/XrR7xx/RwS2EVjuA1pVOKrfJqJDKr7camjid9UjoYZY+vwVrnqkPTi+Ki66mD2qiAGzM3IhIhvDTLt5YoJPAtX9+HBpxapBGD1pI1B76BO/ja5zMZXVMuaJJspop2En+//waSfBnpLlU"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1133,
+      "candidatesTokenCount": 1441,
+      "totalTokenCount": 2574,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1133
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "cnAta6uaEZmh4t4P-e6d2Ag"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "guest",
+        "explanation": "The system does not define how a 'guest' is identified or authenticated to ensure they actually stayed at the property.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Risk of unauthorized users or non-guests submitting reviews.",
+        "question": "Is authentication required, or is it based on a booking reference number?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "review",
+        "explanation": "No fields, constraints, or content policies for the review are defined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent data collection and potential for spam or inappropriate content.",
+        "question": "What are the mandatory fields (e.g., rating, comment) and character limits?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "Reject",
+        "explanation": "The system behavior upon rejection is not defined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Poor user experience if the system fails silently or provides unclear error messages.",
+        "question": "Should the system display a specific error message or disable the 'Submit' button?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 3,
+      "measurability": 2,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "A verified guest, identified by a completed booking reference, shall be able to submit a review for a stay only after the check-out date and time have passed. The system must validate the booking status against the property management system before allowing the review submission. If the check-out has not occurred, the system shall prevent submission and display an error message indicating that reviews can only be submitted after the stay is completed.",
+    "acceptance_criteria": [
+      "System verifies the guest has a completed booking record.",
+      "Review submission is blocked if current time < check-out time.",
+      "Review submission is allowed if current time >= check-out time.",
+      "System displays an error message when submission is rejected."
+    ],
+    "assumptions": [
+      "The system has access to a booking database with check-out timestamps.",
+      "A 'guest' is defined as a user with a valid booking ID.",
+      "The check-out time is stored in the system's local timezone."
+    ],
+    "gherkin_feature": "Feature: Guest Review Submission\n\n  Scenario Outline: Validate review submission timing\n    Given a guest with booking \"<booking_id>\"\n    And the current time is \"<current_time>\"\n    And the check-out time is \"<checkout_time>\"\n    When the guest attempts to submit a review\n    Then the system should \"<expected_result>\"\n\n    Examples:\n      | booking_id | current_time        | checkout_time       | expected_result | @review_required\n      | B001       | 2023-10-01 10:00:00 | 2023-10-01 12:00:00 | reject          |\n      | B002       | 2023-10-01 13:00:00 | 2023-10-01 12:00:00 | accept          |",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'guest', 'stay', 'review', and the mechanism for verifying check-out status. It provides a basic business rule but fails to define the system behavior for unauthorized attempts or data validation.",
+    "coverage_notes": [
+      "REQ-001 covers the core submission logic.",
+      "Missing coverage: Data validation for review content, UI/UX feedback, and edge cases like early check-out or cancelled bookings."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to review a stay. Reject reviews before check-out.",
+        "proposed": "As a verified guest, I want to submit a review for my stay after the check-out time, so that feedback is accurate. The system must reject review submissions if the current date/time is prior to the scheduled check-out.",
+        "reason": "Adds necessary context regarding verification and system behavior.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Reject review submission before check-out",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "User has a booking with a future check-out time.",
+        "data": "BookingID: 123, CurrentTime: 2023-10-01 10:00, CheckOutTime: 2023-10-01 12:00",
+        "steps": [
+          "Navigate to review page",
+          "Enter review details",
+          "Click submit"
+        ],
+        "expected": "System rejects submission and displays error message."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Allow review submission after check-out",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has a booking with a past check-out time.",
+        "data": "BookingID: 124, CurrentTime: 2023-10-02 09:00, CheckOutTime: 2023-10-01 12:00",
+        "steps": [
+          "Navigate to review page",
+          "Enter review details",
+          "Click submit"
+        ],
+        "expected": "System accepts submission and displays success message."
+      }
+    ],
+    "testability_score": 20
+  },
+  "durationMs": 4106
+}

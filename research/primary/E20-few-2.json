@@ -1,0 +1,129 @@
+{
+  "id": "E20",
+  "condition": "few",
+  "run": 2,
+  "date": "2026-12-24T19:17:27.024Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:17:27.024Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is a single user story regarding product filtering. It lacks definition for 'unavailable items' (e.g., out-of-stock status, discontinued, or hidden by region) and does not specify the system behavior when the filter is toggled off or when no items remain after filtering.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"unavailable items\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'unavailable' is not defined. It is unclear if this refers to stock level = 0, items restricted by user location, or items in a 'hidden' status.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Developers may implement logic based on stock count only, while business might intend to include regional restrictions.\",\n      \"question\": \"What specific criteria define an item as 'unavailable'?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"hidden\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the UI behavior when the filter results in an empty list.\",\n      \"severity\": \"low\",\n      \"impact\": \"Potential for poor user experience if the system displays a blank page without feedback.\",\n      \"question\": \"Should the system display an 'Empty State' message when no items match the filter?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 5,\n    \"measurability\": 5,\n    \"completeness\": 3,\n    \"determinism\": 4\n  },\n  \"improved_requirement\": \"As a shopper, I want to filter the product list to display only items currently in stock (stock_level > 0) when the 'In stock only' toggle is enabled. When the toggle is disabled, the system must display all products regardless of stock status.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a shopper I want unavailable items hidden when I turn on In stock only.\",\n      \"proposed\": \"As a shopper, I want to filter the product list to display only items with stock_level > 0 when the 'In stock only' toggle is enabled.\",\n      \"reason\": \"Provides a measurable definition for 'unavailable' and clarifies the trigger.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify that items with stock_level > 0 are visible when the toggle is ON.\",\n    \"Verify that items with stock_level = 0 are hidden when the toggle is ON.\",\n    \"Verify that all items are visible when the toggle is OFF.\",\n    \"Verify the filter persists during pagination.\"\n  ],\n  \"assumptions\": [\n    \"The system has a 'stock_level' attribute for each product.\",\n    \"The 'In stock only' toggle is a client-side filter or a query parameter.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Missing: Requirements for 'Empty State' handling when no items are in stock.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Filter items when In stock only is enabled\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on the product listing page with mixed stock items.\",\n      \"data\": \"Toggle = ON\",\n      \"steps\": [\n        \"Navigate to product list\",\n        \"Enable 'In stock only' toggle\"\n      ],\n      \"expected\": \"Only items with stock_level > 0 are displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Show all items when In stock only is disabled\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is on the product listing page with 'In stock only' enabled.\",\n      \"data\": \"Toggle = OFF\",\n      \"steps\": [\n        \"Disable 'In stock only' toggle\"\n      ],\n      \"expected\": \"All items (including stock_level = 0) are displayed.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Product Availability Filtering\\n\\n  Scenario Outline: Filter products by stock status\\n    Given the user is on the product listing page\\n    When the user sets 'In stock only' to <toggle_state>\\n    Then the product list should show <expected_visibility>\\n\\n    Examples:\\n      | toggle_state | expected_visibility | \\n      | ON           | only in-stock items |\\n      | OFF          | all items           |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uTtleUVrCGGm60MHHrKY0mZ49ErprY6ORAKL9gdRvJi/XIFgOtM8Z79jvNwcujiZA4xUGeVU4lppxOFMGRdBAKE5MskwcXFIJkHNVCjjN4NjQEcwJ3wqKjvY3IQI7Dm4TtL4umLcuaGOBR4uGT8KdR/UCItPdDnD5VfocJxIkX6hJ+g4osykpakPtaoHQzqBg4l0jjRT+2Bt9EbCteQc8jWCGM6z4xhGA8vrqxaYTH"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1210,
+      "candidatesTokenCount": 1124,
+      "totalTokenCount": 2334,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1210
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "xm8ta5_BFJ-24t4PtsLtgAQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Ambiguity",
+        "word": "unavailable items",
+        "explanation": "The term 'unavailable' is not defined. It is unclear if this refers to stock level = 0, items restricted by user location, or items in a 'hidden' status.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Developers may implement logic based on stock count only, while business might intend to include regional restrictions.",
+        "question": "What specific criteria define an item as 'unavailable'?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "hidden",
+        "explanation": "The requirement does not specify the UI behavior when the filter results in an empty list.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for poor user experience if the system displays a blank page without feedback.",
+        "question": "Should the system display an 'Empty State' message when no items match the filter?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 5,
+      "measurability": 5,
+      "completeness": 3,
+      "determinism": 4
+    },
+    "improved_requirement": "As a shopper, I want to filter the product list to display only items currently in stock (stock_level > 0) when the 'In stock only' toggle is enabled. When the toggle is disabled, the system must display all products regardless of stock status.",
+    "acceptance_criteria": [
+      "Verify that items with stock_level > 0 are visible when the toggle is ON.",
+      "Verify that items with stock_level = 0 are hidden when the toggle is ON.",
+      "Verify that all items are visible when the toggle is OFF.",
+      "Verify the filter persists during pagination."
+    ],
+    "assumptions": [
+      "The system has a 'stock_level' attribute for each product.",
+      "The 'In stock only' toggle is a client-side filter or a query parameter."
+    ],
+    "gherkin_feature": "Feature: Product Availability Filtering\n\n  Scenario Outline: Filter products by stock status\n    Given the user is on the product listing page\n    When the user sets 'In stock only' to <toggle_state>\n    Then the product list should show <expected_visibility>\n\n    Examples:\n      | toggle_state | expected_visibility | \n      | ON           | only in-stock items |\n      | OFF          | all items           |",
+    "summary": "The requirement is a single user story regarding product filtering. It lacks definition for 'unavailable items' (e.g., out-of-stock status, discontinued, or hidden by region) and does not specify the system behavior when the filter is toggled off or when no items remain after filtering.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Missing: Requirements for 'Empty State' handling when no items are in stock."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a shopper I want unavailable items hidden when I turn on In stock only.",
+        "proposed": "As a shopper, I want to filter the product list to display only items with stock_level > 0 when the 'In stock only' toggle is enabled.",
+        "reason": "Provides a measurable definition for 'unavailable' and clarifies the trigger.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Filter items when In stock only is enabled",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is on the product listing page with mixed stock items.",
+        "data": "Toggle = ON",
+        "steps": [
+          "Navigate to product list",
+          "Enable 'In stock only' toggle"
+        ],
+        "expected": "Only items with stock_level > 0 are displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Show all items when In stock only is disabled",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is on the product listing page with 'In stock only' enabled.",
+        "data": "Toggle = OFF",
+        "steps": [
+          "Disable 'In stock only' toggle"
+        ],
+        "expected": "All items (including stock_level = 0) are displayed."
+      }
+    ],
+    "testability_score": 43
+  },
+  "durationMs": 6782
+}

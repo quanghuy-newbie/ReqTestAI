@@ -1,0 +1,124 @@
+{
+  "id": "A17",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:22:46.408Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:22:50.517Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a single-use constraint for backup codes and defines the error message for reuse. The logic is clear but lacks details on system state transitions and security logging.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"backup code\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the lifecycle of the code after use (e.g., immediate deletion, marking as 'used' in the database, or invalidation).\",\n      \"severity\": \"medium\",\n      \"impact\": \"Ambiguity in database schema design and audit trail implementation.\",\n      \"question\": \"Should the code be deleted from the database or flagged as 'used' to prevent future reuse?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 8,\n    \"measurability\": 9,\n    \"completeness\": 6,\n    \"determinism\": 8\n  },\n  \"improved_requirement\": \"As a registered member, I want each backup code to be invalidated immediately upon successful verification so that it cannot be reused. If a member attempts to authenticate using a previously validated backup code, the system must reject the request and display the error message: 'Code already used.'\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a member I want each backup code to work exactly once. Reuse must display Code already used.\",\n      \"proposed\": \"As a registered member, I want each backup code to be invalidated immediately upon successful verification. If a member attempts to authenticate using a previously validated backup code, the system must reject the request and display the error message: 'Code already used.'\",\n      \"reason\": \"Clarifies the action (invalidation) and the scope of the error message to ensure consistent implementation.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Backup code is valid only for the first successful authentication attempt.\",\n    \"System displays 'Code already used' when a used code is submitted.\",\n    \"System prevents access if a used code is provided.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a status flag or record for each backup code.\",\n    \"The error message 'Code already used' is the exact string required for the UI.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Single-use logic and error handling for reuse.\",\n    \"Not covered: Expiration of unused codes, maximum retry attempts, or logging requirements for failed reuse attempts.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify successful use of a fresh backup code\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Member has a valid, unused backup code.\",\n      \"data\": \"Valid unused backup code\",\n      \"steps\": [\n        \"Navigate to login page\",\n        \"Enter credentials\",\n        \"Enter valid backup code\",\n        \"Submit\"\n      ],\n      \"expected\": \"Authentication successful and code is marked as used.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify rejection of a previously used backup code\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Member has a backup code that has been used once.\",\n      \"data\": \"Used backup code\",\n      \"steps\": [\n        \"Navigate to login page\",\n        \"Enter credentials\",\n        \"Enter the used backup code\",\n        \"Submit\"\n      ],\n      \"expected\": \"Authentication fails and system displays 'Code already used'.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Backup Code Usage\\n\\n  Scenario: Successfully use a backup code\\n    Given a member has an unused backup code\\n    When the member submits the backup code during authentication\\n    Then the authentication is successful\\n    And the backup code is marked as used\\n\\n  Scenario: Attempt to reuse a backup code\\n    Given a member has a previously used backup code\\n    When the member submits the used backup code during authentication\\n    Then the authentication is rejected\\n    And the system displays the error message \\\"Code already used\\\"\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3uqwosoKvOuufJWxVFfLGQSvJWg2nA53YI1ncVOyJyqbcPUEX2biQKb0K9W1ovI5bSWuk2y3Lq+MtNQv/2e20JfNWPZXwBgWN/OTYuuBD5qigALfTih2J+kX0jNtyUFJ9XXP14Lu8bZrcearJI4M+6vPuYFWambPZn0uANTf4nQAB4CeeqfujunmzrHEyisy9CUQJIVPk1UezwXZIbM5N9Bdx03oSBL6aY8MWu06RdR"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1136,
+      "candidatesTokenCount": 1022,
+      "totalTokenCount": 2158,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1136
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "CXEta5KXJJ70694PksTfwA4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "backup code",
+        "explanation": "The requirement does not specify the lifecycle of the code after use (e.g., immediate deletion, marking as 'used' in the database, or invalidation).",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in database schema design and audit trail implementation.",
+        "question": "Should the code be deleted from the database or flagged as 'used' to prevent future reuse?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 8,
+      "measurability": 9,
+      "completeness": 6,
+      "determinism": 8
+    },
+    "improved_requirement": "As a registered member, I want each backup code to be invalidated immediately upon successful verification so that it cannot be reused. If a member attempts to authenticate using a previously validated backup code, the system must reject the request and display the error message: 'Code already used.'",
+    "acceptance_criteria": [
+      "Backup code is valid only for the first successful authentication attempt.",
+      "System displays 'Code already used' when a used code is submitted.",
+      "System prevents access if a used code is provided."
+    ],
+    "assumptions": [
+      "The system maintains a status flag or record for each backup code.",
+      "The error message 'Code already used' is the exact string required for the UI."
+    ],
+    "gherkin_feature": "Feature: Backup Code Usage\n\n  Scenario: Successfully use a backup code\n    Given a member has an unused backup code\n    When the member submits the backup code during authentication\n    Then the authentication is successful\n    And the backup code is marked as used\n\n  Scenario: Attempt to reuse a backup code\n    Given a member has a previously used backup code\n    When the member submits the used backup code during authentication\n    Then the authentication is rejected\n    And the system displays the error message \"Code already used\"",
+    "summary": "The requirement specifies a single-use constraint for backup codes and defines the error message for reuse. The logic is clear but lacks details on system state transitions and security logging.",
+    "coverage_notes": [
+      "Covered: Single-use logic and error handling for reuse.",
+      "Not covered: Expiration of unused codes, maximum retry attempts, or logging requirements for failed reuse attempts."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a member I want each backup code to work exactly once. Reuse must display Code already used.",
+        "proposed": "As a registered member, I want each backup code to be invalidated immediately upon successful verification. If a member attempts to authenticate using a previously validated backup code, the system must reject the request and display the error message: 'Code already used.'",
+        "reason": "Clarifies the action (invalidation) and the scope of the error message to ensure consistent implementation.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify successful use of a fresh backup code",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Member has a valid, unused backup code.",
+        "data": "Valid unused backup code",
+        "steps": [
+          "Navigate to login page",
+          "Enter credentials",
+          "Enter valid backup code",
+          "Submit"
+        ],
+        "expected": "Authentication successful and code is marked as used."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify rejection of a previously used backup code",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "Member has a backup code that has been used once.",
+        "data": "Used backup code",
+        "steps": [
+          "Navigate to login page",
+          "Enter credentials",
+          "Enter the used backup code",
+          "Submit"
+        ],
+        "expected": "Authentication fails and system displays 'Code already used'."
+      }
+    ],
+    "testability_score": 78
+  },
+  "durationMs": 7113
+}

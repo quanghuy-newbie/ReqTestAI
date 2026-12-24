@@ -1,0 +1,132 @@
+{
+  "id": "B12",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:35:35.724Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:35:53.609Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is critically underspecified regarding the 'permitted limit' and the definition of 'multiple rooms'. It lacks business rules for validation, error handling, and state management.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"permitted limit\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The document fails to define the numerical value or the source of the 'permitted limit'.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement validation logic or test boundary conditions.\",\n      \"question\": \"What is the specific integer limit for room bookings per guest, and is this limit global or per booking session?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"multiple rooms\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"It is unclear if 'multiple rooms' implies different room types, consecutive dates, or specific room numbers.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Ambiguity in data structure requirements for the booking request.\",\n      \"question\": \"Does 'multiple rooms' allow for overlapping dates or must they be distinct?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 0,\n    \"completeness\": 2,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a guest, I want to book between 1 and [LIMIT] rooms in a single transaction, provided that the total number of rooms does not exceed the system-defined capacity limit. The system must validate availability for each requested room before confirming the booking.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to book multiple rooms up to the permitted limit.\",\n      \"proposed\": \"As a guest, I want to book up to [LIMIT] rooms in a single booking request. The system shall reject the request if the number of rooms exceeds [LIMIT] or if any selected room is unavailable.\",\n      \"reason\": \"Defines the scope of the action and introduces necessary validation constraints.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System rejects booking requests exceeding the defined limit.\",\n    \"System allows booking of 1 to [LIMIT] rooms.\",\n    \"System provides an error message when the limit is exceeded.\",\n    \"System verifies availability for all requested rooms before finalizing the booking.\"\n  ],\n  \"assumptions\": [\n    \"The system has a predefined constant for the maximum number of rooms per booking.\",\n    \"The guest is not required to be logged in to initiate a booking request.\",\n    \"Availability check is performed in real-time.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive and negative test cases.\",\n    \"Boundary conditions (limit + 1) are identified but require confirmation of the actual limit value.\",\n    \"Integration with inventory/availability service is assumed but not explicitly defined.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify booking within limit\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Rooms are available.\",\n      \"data\": \"Number of rooms = [LIMIT]\",\n      \"steps\": [\"Select [LIMIT] rooms\", \"Submit booking request\"],\n      \"expected\": \"Booking is confirmed successfully.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify booking exceeding limit\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Rooms are available.\",\n      \"data\": \"Number of rooms = [LIMIT] + 1\",\n      \"steps\": [\"Select [LIMIT] + 1 rooms\", \"Submit booking request\"],\n      \"expected\": \"System displays an error message indicating the limit has been exceeded.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Room Booking\\n  As a guest\\n  I want to book multiple rooms\\n  So that I can accommodate my party\\n\\n  @review_required\\n  Scenario Outline: Validate room booking limits\\n    Given I am a guest\\n    When I attempt to book <room_count> rooms\\n    Then the system should <result> the booking\\n\\n    Examples:\\n      | room_count | result   |\\n      | 1          | accept   |\\n      | [LIMIT]    | accept   |\\n      | [LIMIT]+1  | reject   |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3v4v9HIf3erwKjDyP5WjP99r8Ub+QdO0epT6W906EBvuufH7YKesYJySP3Wo7AVhI9LvfdG1ZzO646TnVWeHLeeWZ/yHOCplximdPzNpBsuN/q85s7o6d4PKE2UhgjO1Ow6TqqKnA+7Qje7vqiKcfzheIQb4cJNnCMzsya3CiUISLLY0w+Uk6vwTUyaZaR3uNuhffG8UxsemIk0fc0G2VCgLUVCy6f6KZbgmyZ6tnK7"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1131,
+      "candidatesTokenCount": 1098,
+      "totalTokenCount": 2229,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1131
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "GHQta8_9Np3Eg8UPz8b1wQc"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "permitted limit",
+        "explanation": "The document fails to define the numerical value or the source of the 'permitted limit'.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement validation logic or test boundary conditions.",
+        "question": "What is the specific integer limit for room bookings per guest, and is this limit global or per booking session?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "multiple rooms",
+        "explanation": "It is unclear if 'multiple rooms' implies different room types, consecutive dates, or specific room numbers.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Ambiguity in data structure requirements for the booking request.",
+        "question": "Does 'multiple rooms' allow for overlapping dates or must they be distinct?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 3,
+      "measurability": 0,
+      "completeness": 2,
+      "determinism": 2
+    },
+    "improved_requirement": "As a guest, I want to book between 1 and [LIMIT] rooms in a single transaction, provided that the total number of rooms does not exceed the system-defined capacity limit. The system must validate availability for each requested room before confirming the booking.",
+    "acceptance_criteria": [
+      "System rejects booking requests exceeding the defined limit.",
+      "System allows booking of 1 to [LIMIT] rooms.",
+      "System provides an error message when the limit is exceeded.",
+      "System verifies availability for all requested rooms before finalizing the booking."
+    ],
+    "assumptions": [
+      "The system has a predefined constant for the maximum number of rooms per booking.",
+      "The guest is not required to be logged in to initiate a booking request.",
+      "Availability check is performed in real-time."
+    ],
+    "gherkin_feature": "Feature: Room Booking\n  As a guest\n  I want to book multiple rooms\n  So that I can accommodate my party\n\n  @review_required\n  Scenario Outline: Validate room booking limits\n    Given I am a guest\n    When I attempt to book <room_count> rooms\n    Then the system should <result> the booking\n\n    Examples:\n      | room_count | result   |\n      | 1          | accept   |\n      | [LIMIT]    | accept   |\n      | [LIMIT]+1  | reject   |",
+    "summary": "The requirement is critically underspecified regarding the 'permitted limit' and the definition of 'multiple rooms'. It lacks business rules for validation, error handling, and state management.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive and negative test cases.",
+      "Boundary conditions (limit + 1) are identified but require confirmation of the actual limit value.",
+      "Integration with inventory/availability service is assumed but not explicitly defined."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to book multiple rooms up to the permitted limit.",
+        "proposed": "As a guest, I want to book up to [LIMIT] rooms in a single booking request. The system shall reject the request if the number of rooms exceeds [LIMIT] or if any selected room is unavailable.",
+        "reason": "Defines the scope of the action and introduces necessary validation constraints.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify booking within limit",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Rooms are available.",
+        "data": "Number of rooms = [LIMIT]",
+        "steps": [
+          "Select [LIMIT] rooms",
+          "Submit booking request"
+        ],
+        "expected": "Booking is confirmed successfully."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify booking exceeding limit",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "Rooms are available.",
+        "data": "Number of rooms = [LIMIT] + 1",
+        "steps": [
+          "Select [LIMIT] + 1 rooms",
+          "Submit booking request"
+        ],
+        "expected": "System displays an error message indicating the limit has been exceeded."
+      }
+    ],
+    "testability_score": 18
+  },
+  "durationMs": 38013
+}

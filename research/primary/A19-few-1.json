@@ -1,0 +1,30 @@
+{
+  "id": "A19",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:18:52.815Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:18:52.815Z",
+      "status": 429,
+      "reason": "RESOURCE_EXHAUSTED",
+      "quota": [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+      ]
+    },
+    {
+      "date": "2026-12-24T19:19:57.923Z",
+      "reason": "TimeoutError"
+    },
+    {
+      "date": "2026-12-24T19:22:00.951Z",
+      "status": 429,
+      "reason": "RESOURCE_EXHAUSTED",
+      "quota": [
+        "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+      ]
+    }
+  ],
+  "error": "API or network failure",
+  "durationMs": 188340
+}

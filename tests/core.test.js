@@ -101,6 +101,17 @@ test("provider error never exposes secret or raw response", async () => {
   );
 });
 
+test("reports truncated Gemini output instead of accepting an incomplete report", async () => {
+  const validButTruncated = JSON.stringify(localAnalyze("As a user I want to login"));
+  await assert.rejects(
+    aiAnalyze("gemini", "test", "SECRET", "test", async () => ({
+      ok: true,
+      json: async () => ({ candidates: [{ finishReason: "MAX_TOKENS", content: { parts: [{ text: validButTruncated }] } }] }),
+    })),
+    /chia tài liệu/i,
+  );
+});
+
 test("detailed findings, suggested changes and test steps survive validation and plan export", () => {
   const raw = localAnalyze("As a user I want to view my account");
   assert(!raw.improved_requirement.startsWith("As a user"));

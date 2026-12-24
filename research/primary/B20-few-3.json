@@ -1,0 +1,141 @@
+{
+  "id": "B20",
+  "condition": "few",
+  "run": 3,
+  "date": "2026-12-24T19:33:42.532Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:33:58.813Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified regarding the definition of a 'stay', the identification of the guest, and the technical mechanism for validating the check-out status.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"guest\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify if the guest must be authenticated or if reviews can be submitted anonymously.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot determine the authorization flow or data persistence requirements.\",\n      \"question\": \"Must the user be logged in to submit a review?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"review\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The structure of the review (e.g., rating scale, text length, mandatory fields) is undefined.\",\n      \"severity\": \"medium\",\n      \"impact\": \"UI/UX design and database schema cannot be finalized.\",\n      \"question\": \"What are the fields and constraints for a review?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"check-out\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The system lacks a definition of how the check-out status is verified (e.g., via booking ID, system timestamp, or manual admin update).\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot implement the validation logic for review submission.\",\n      \"question\": \"How does the system verify that the check-out has occurred?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 3,\n    \"measurability\": 2,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"As a registered guest, I want to submit a review for my stay after the check-out date has passed, so that I can provide feedback on my experience. The system must validate that the booking status is 'Checked-out' before allowing the review submission.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a guest I want to review a stay. Reject reviews before check-out.\",\n      \"proposed\": \"As a registered guest, I want to submit a review for a completed stay. The system shall reject review submissions if the booking status is not 'Checked-out'.\",\n      \"reason\": \"Clarifies user identity, defines the trigger for rejection, and improves testability.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"System rejects review submission if booking status is 'Active' or 'Pending'.\",\n    \"System allows review submission if booking status is 'Checked-out'.\",\n    \"System displays an error message when a review is attempted before check-out.\"\n  ],\n  \"assumptions\": [\n    \"The system maintains a booking status attribute.\",\n    \"A 'stay' is uniquely identified by a Booking ID.\",\n    \"The check-out date is recorded in the system.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic submission flow, check-out validation logic.\",\n    \"Not covered: Review content validation, authentication requirements, post-submission behavior.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Reject review submission for active booking\",\n      \"category\": \"negative\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in; Booking status is 'Active'.\",\n      \"data\": \"Review text: 'Great stay'\",\n      \"steps\": [\n        \"Navigate to review submission page\",\n        \"Enter review text\",\n        \"Click submit\"\n      ],\n      \"expected\": \"System displays error: 'Reviews can only be submitted after check-out'.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Allow review submission for checked-out booking\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User is logged in; Booking status is 'Checked-out'.\",\n      \"data\": \"Review text: 'Great stay'\",\n      \"steps\": [\n        \"Navigate to review submission page\",\n        \"Enter review text\",\n        \"Click submit\"\n      ],\n      \"expected\": \"System saves the review and displays success message.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Review Submission\\n\\n  Scenario: Reject review before check-out\\n    Given a guest has an 'Active' booking\\n    When the guest attempts to submit a review\\n    Then the system should reject the submission\\n\\n  Scenario: Accept review after check-out\\n    Given a guest has a 'Checked-out' booking\\n    When the guest submits a valid review\\n    Then the system should save the review successfully\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3vXv0J/Ra2vMYxfPqRt+AUh9ep49CRZ3gyyXdkwDs/ip9G2BcwqTiav8fWItkA3XWztWwLapjh9WbPYJornAIEs+WlsaqtZQ8jtMDH2Cg7cbOvEBStmiMuO7QWQoyUdrDDUAoSGBxL5URejN+0/43IKMh+AwPtdlPIOegOg85JdkN4fCrwo32pFUjqknMauanEduQvnx2mr7rEPSCzYzyhWyd86qoLqyZ2FgrrJEi4="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1211,
+      "candidatesTokenCount": 1186,
+      "totalTokenCount": 2397,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1211
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "pnMta4HXDeveg8UPusGxwAQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "guest",
+        "explanation": "The requirement does not specify if the guest must be authenticated or if reviews can be submitted anonymously.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot determine the authorization flow or data persistence requirements.",
+        "question": "Must the user be logged in to submit a review?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "review",
+        "explanation": "The structure of the review (e.g., rating scale, text length, mandatory fields) is undefined.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "UI/UX design and database schema cannot be finalized.",
+        "question": "What are the fields and constraints for a review?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "check-out",
+        "explanation": "The system lacks a definition of how the check-out status is verified (e.g., via booking ID, system timestamp, or manual admin update).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot implement the validation logic for review submission.",
+        "question": "How does the system verify that the check-out has occurred?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 3,
+      "measurability": 2,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "As a registered guest, I want to submit a review for my stay after the check-out date has passed, so that I can provide feedback on my experience. The system must validate that the booking status is 'Checked-out' before allowing the review submission.",
+    "acceptance_criteria": [
+      "System rejects review submission if booking status is 'Active' or 'Pending'.",
+      "System allows review submission if booking status is 'Checked-out'.",
+      "System displays an error message when a review is attempted before check-out."
+    ],
+    "assumptions": [
+      "The system maintains a booking status attribute.",
+      "A 'stay' is uniquely identified by a Booking ID.",
+      "The check-out date is recorded in the system."
+    ],
+    "gherkin_feature": "Feature: Review Submission\n\n  Scenario: Reject review before check-out\n    Given a guest has an 'Active' booking\n    When the guest attempts to submit a review\n    Then the system should reject the submission\n\n  Scenario: Accept review after check-out\n    Given a guest has a 'Checked-out' booking\n    When the guest submits a valid review\n    Then the system should save the review successfully",
+    "summary": "The requirement is highly underspecified regarding the definition of a 'stay', the identification of the guest, and the technical mechanism for validating the check-out status.",
+    "coverage_notes": [
+      "Covered: Basic submission flow, check-out validation logic.",
+      "Not covered: Review content validation, authentication requirements, post-submission behavior."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a guest I want to review a stay. Reject reviews before check-out.",
+        "proposed": "As a registered guest, I want to submit a review for a completed stay. The system shall reject review submissions if the booking status is not 'Checked-out'.",
+        "reason": "Clarifies user identity, defines the trigger for rejection, and improves testability.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Reject review submission for active booking",
+        "category": "negative",
+        "priority": "P1",
+        "preconditions": "User is logged in; Booking status is 'Active'.",
+        "data": "Review text: 'Great stay'",
+        "steps": [
+          "Navigate to review submission page",
+          "Enter review text",
+          "Click submit"
+        ],
+        "expected": "System displays error: 'Reviews can only be submitted after check-out'."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Allow review submission for checked-out booking",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User is logged in; Booking status is 'Checked-out'.",
+        "data": "Review text: 'Great stay'",
+        "steps": [
+          "Navigate to review submission page",
+          "Enter review text",
+          "Click submit"
+        ],
+        "expected": "System saves the review and displays success message."
+      }
+    ],
+    "testability_score": 20
+  },
+  "durationMs": 20594
+}

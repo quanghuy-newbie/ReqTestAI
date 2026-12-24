@@ -1,0 +1,132 @@
+{
+  "id": "E18",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:20:30.058Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:20:30.058Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking details on the generation trigger, storage, accessibility, and data validation rules for the PDF invoice.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"PDF invoice\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify when the invoice is generated, where it is stored, or how the buyer accesses it.\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot design the system architecture or user flow for invoice retrieval.\",\n      \"question\": \"Is the invoice generated automatically upon payment success, or on-demand via a button? Where is it stored?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"tax\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The term 'tax' is ambiguous regarding calculation logic, currency formatting, and whether it includes VAT, GST, or other regional taxes.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Risk of incorrect financial reporting and compliance issues.\",\n      \"question\": \"What is the specific tax calculation logic and currency format required?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 4,\n    \"measurability\": 3,\n    \"completeness\": 2,\n    \"determinism\": 3\n  },\n  \"improved_requirement\": \"Upon successful payment, the system shall automatically generate a PDF invoice for the buyer. The invoice must include the unique Order ID, the calculated tax amount based on the current tax policy, and the final total amount paid. The invoice must be available for download in the 'Order History' section of the buyer's account within 60 seconds of payment confirmation.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a buyer I want a PDF invoice showing order ID, tax and total after payment.\",\n      \"proposed\": \"Upon successful payment, the system shall generate a PDF invoice containing the Order ID, tax amount, and total amount. The invoice shall be accessible via the Order History page.\",\n      \"reason\": \"Adds necessary context regarding accessibility and timing.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Invoice is generated immediately after payment success.\",\n    \"Invoice contains the correct Order ID matching the transaction.\",\n    \"Tax amount is displayed according to the defined tax rule.\",\n    \"Total amount matches the final payment amount.\",\n    \"Invoice is downloadable in PDF format.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined tax calculation service.\",\n    \"The buyer has an account and access to an Order History section.\",\n    \"Payment success is defined by a callback from the payment gateway.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic invoice content requirements.\",\n    \"Not covered: Error handling (e.g., PDF generation failure), storage duration, and multi-currency support.\",\n    \"Missing: Specific tax calculation rules and UI/UX placement.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify PDF invoice generation after successful payment\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Buyer has completed a purchase successfully.\",\n      \"data\": \"Order ID: ORD-123, Tax: 10%, Total: 110.00\",\n      \"steps\": [\n        \"Navigate to Order History\",\n        \"Click on the invoice download link for ORD-123\"\n      ],\n      \"expected\": \"A PDF file is downloaded containing the correct Order ID, tax, and total.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify invoice accessibility for unauthorized user\",\n      \"category\": \"permission\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"User is not logged in or does not own the order.\",\n      \"data\": \"Order ID: ORD-123\",\n      \"steps\": [\n        \"Attempt to access invoice URL directly\"\n      ],\n      \"expected\": \"System denies access (403 Forbidden).\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Invoice Generation\\n  As a buyer\\n  I want to download my invoice\\n  So that I have a record of my purchase\\n\\n  @review_required\\n  Scenario: Successful invoice generation\\n    Given a buyer has completed a payment for order \\\"ORD-123\\\"\\n    When the buyer views their order history\\n    Then the system should provide a link to download the PDF invoice\\n    And the PDF should contain \\\"ORD-123\\\", the tax amount, and the total amount\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3s8O5Tg3c3GMK71GnA4jMxC7KXy5qBMDowWEa4JLR/p9rLLzO66aTHOOMsdgIlJmEZVFSgMEZfcR9poKZpmrSde9KyS18S0EFtiKORobWUfeyPR7+URfoIoApeqAXHTtrquDlm71VAgBNqTPKp/UeOFAE+Y8DoYMQM59yMdaSFmfDpBxcrsNv06fQWjGf+4zxPnqvGlcB58dTf3vhNwSL3e+LtutfroCETufyuTrvc3"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1134,
+      "candidatesTokenCount": 1141,
+      "totalTokenCount": 2275,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1134
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "fXAta8z0FMTYjNAPr6vuuQg"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "PDF invoice",
+        "explanation": "The requirement does not specify when the invoice is generated, where it is stored, or how the buyer accesses it.",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot design the system architecture or user flow for invoice retrieval.",
+        "question": "Is the invoice generated automatically upon payment success, or on-demand via a button? Where is it stored?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "tax",
+        "explanation": "The term 'tax' is ambiguous regarding calculation logic, currency formatting, and whether it includes VAT, GST, or other regional taxes.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Risk of incorrect financial reporting and compliance issues.",
+        "question": "What is the specific tax calculation logic and currency format required?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 4,
+      "measurability": 3,
+      "completeness": 2,
+      "determinism": 3
+    },
+    "improved_requirement": "Upon successful payment, the system shall automatically generate a PDF invoice for the buyer. The invoice must include the unique Order ID, the calculated tax amount based on the current tax policy, and the final total amount paid. The invoice must be available for download in the 'Order History' section of the buyer's account within 60 seconds of payment confirmation.",
+    "acceptance_criteria": [
+      "Invoice is generated immediately after payment success.",
+      "Invoice contains the correct Order ID matching the transaction.",
+      "Tax amount is displayed according to the defined tax rule.",
+      "Total amount matches the final payment amount.",
+      "Invoice is downloadable in PDF format."
+    ],
+    "assumptions": [
+      "The system has a defined tax calculation service.",
+      "The buyer has an account and access to an Order History section.",
+      "Payment success is defined by a callback from the payment gateway."
+    ],
+    "gherkin_feature": "Feature: Invoice Generation\n  As a buyer\n  I want to download my invoice\n  So that I have a record of my purchase\n\n  @review_required\n  Scenario: Successful invoice generation\n    Given a buyer has completed a payment for order \"ORD-123\"\n    When the buyer views their order history\n    Then the system should provide a link to download the PDF invoice\n    And the PDF should contain \"ORD-123\", the tax amount, and the total amount",
+    "summary": "The requirement is highly underspecified, lacking details on the generation trigger, storage, accessibility, and data validation rules for the PDF invoice.",
+    "coverage_notes": [
+      "Covered: Basic invoice content requirements.",
+      "Not covered: Error handling (e.g., PDF generation failure), storage duration, and multi-currency support.",
+      "Missing: Specific tax calculation rules and UI/UX placement."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a buyer I want a PDF invoice showing order ID, tax and total after payment.",
+        "proposed": "Upon successful payment, the system shall generate a PDF invoice containing the Order ID, tax amount, and total amount. The invoice shall be accessible via the Order History page.",
+        "reason": "Adds necessary context regarding accessibility and timing.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify PDF invoice generation after successful payment",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Buyer has completed a purchase successfully.",
+        "data": "Order ID: ORD-123, Tax: 10%, Total: 110.00",
+        "steps": [
+          "Navigate to Order History",
+          "Click on the invoice download link for ORD-123"
+        ],
+        "expected": "A PDF file is downloaded containing the correct Order ID, tax, and total."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify invoice accessibility for unauthorized user",
+        "category": "permission",
+        "priority": "P2",
+        "preconditions": "User is not logged in or does not own the order.",
+        "data": "Order ID: ORD-123",
+        "steps": [
+          "Attempt to access invoice URL directly"
+        ],
+        "expected": "System denies access (403 Forbidden)."
+      }
+    ],
+    "testability_score": 30
+  },
+  "durationMs": 3369
+}

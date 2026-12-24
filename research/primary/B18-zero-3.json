@@ -1,0 +1,129 @@
+{
+  "id": "B18",
+  "condition": "zero",
+  "run": 3,
+  "date": "2026-12-24T19:35:40.298Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:36:01.809Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement specifies a sorting logic for confirmed appointments but lacks details regarding the scope of the list, handling of identical start times, and the definition of 'confirmed' status.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"confirmed appointments\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define the criteria for an appointment to be considered 'confirmed' or if it includes past appointments.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Test cases cannot determine which data set to validate against.\",\n      \"question\": \"Does this list include historical appointments or only future ones? What status value constitutes 'confirmed'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"sorted\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the behavior when two appointments have the exact same start time.\",\n      \"severity\": \"low\",\n      \"impact\": \"Potential for inconsistent UI/UX behavior.\",\n      \"question\": \"What is the secondary sort key if start times are identical (e.g., creation date, alphabetical by title)?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 7,\n    \"measurability\": 8,\n    \"completeness\": 4,\n    \"determinism\": 5\n  },\n  \"improved_requirement\": \"As a customer, I want to view a list of all appointments with a 'confirmed' status, sorted chronologically by start time in ascending order (earliest first). If start times are identical, appointments should be further sorted by [CẦN XÁC NHẬN: secondary sort criteria].\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want confirmed appointments sorted by start time with the earliest first.\",\n      \"proposed\": \"As a customer, I want to view a list of all appointments with a 'confirmed' status, sorted chronologically by start time in ascending order. If start times are identical, sort by [CẦN XÁC NHẬN: secondary criteria].\",\n      \"reason\": \"Clarifies the scope of status and defines behavior for tie-breaking scenarios.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"The system displays only appointments with the status 'confirmed'.\",\n    \"The list is ordered by start time from earliest to latest.\",\n    \"The system handles multiple appointments with the same start time consistently.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined 'confirmed' status for appointments.\",\n    \"The system supports sorting logic on the backend or frontend.\"\n  ],\n  \"coverage_notes\": [\n    \"REQ-001: Covered by positive test cases for sorting order.\",\n    \"Missing: Test cases for secondary sorting logic (pending confirmation).\",\n    \"Missing: Test cases for empty states or pagination (out of scope for this specific requirement).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify confirmed appointments are sorted chronologically\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has multiple confirmed appointments with different start times.\",\n      \"data\": \"Appt A (10:00), Appt B (09:00), Appt C (11:00)\",\n      \"steps\": [\n        \"Navigate to the appointments list\",\n        \"Observe the order of appointments\"\n      ],\n      \"expected\": \"Appointments are displayed in order: Appt B, Appt A, Appt C.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify only confirmed appointments are displayed\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has appointments with statuses: 'confirmed', 'pending', 'cancelled'.\",\n      \"data\": \"Status list: confirmed, pending, cancelled\",\n      \"steps\": [\n        \"Navigate to the appointments list\"\n      ],\n      \"expected\": \"Only appointments with status 'confirmed' are visible.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: View Confirmed Appointments\\n  As a customer\\n  I want to see my confirmed appointments sorted by start time\\n\\n  @review_required\\n  Scenario: View sorted confirmed appointments\\n    Given I have confirmed appointments at \\\"10:00\\\", \\\"09:00\\\", and \\\"11:00\\\"\\n    When I view my appointment list\\n    Then I should see the appointments in the order: \\\"09:00\\\", \\\"10:00\\\", \\\"11:00\\\"\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3t3Pn60u0CH+Ej4atpP3/Pp7jgVs9Nzqsgzfh88aPqGO8vrZcHvWVjkv5AABhnK7/2qtFeMTw93Hu5ZeULGfS0ITqhMmkqOIGkbFm5T+belnJZefNa6kkrCcnnq2unLqx0UHc44LYmNU9Bk9dP0O3kdSwqlbGNEgukA73q3umyVIkLBAz9wiSrndLpTP4zGzRfd33ouTpwkOs3CHC+w8MyIhry8yXyhX5LuZpg9u4g="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1132,
+      "candidatesTokenCount": 1144,
+      "totalTokenCount": 2276,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1132
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "IXQta5arDan0g8UP9ZCF-A4"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "confirmed appointments",
+        "explanation": "The requirement does not define the criteria for an appointment to be considered 'confirmed' or if it includes past appointments.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Test cases cannot determine which data set to validate against.",
+        "question": "Does this list include historical appointments or only future ones? What status value constitutes 'confirmed'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "sorted",
+        "explanation": "The requirement does not specify the behavior when two appointments have the exact same start time.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Potential for inconsistent UI/UX behavior.",
+        "question": "What is the secondary sort key if start times are identical (e.g., creation date, alphabetical by title)?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 7,
+      "measurability": 8,
+      "completeness": 4,
+      "determinism": 5
+    },
+    "improved_requirement": "As a customer, I want to view a list of all appointments with a 'confirmed' status, sorted chronologically by start time in ascending order (earliest first). If start times are identical, appointments should be further sorted by [CẦN XÁC NHẬN: secondary sort criteria].",
+    "acceptance_criteria": [
+      "The system displays only appointments with the status 'confirmed'.",
+      "The list is ordered by start time from earliest to latest.",
+      "The system handles multiple appointments with the same start time consistently."
+    ],
+    "assumptions": [
+      "The system has a defined 'confirmed' status for appointments.",
+      "The system supports sorting logic on the backend or frontend."
+    ],
+    "gherkin_feature": "Feature: View Confirmed Appointments\n  As a customer\n  I want to see my confirmed appointments sorted by start time\n\n  @review_required\n  Scenario: View sorted confirmed appointments\n    Given I have confirmed appointments at \"10:00\", \"09:00\", and \"11:00\"\n    When I view my appointment list\n    Then I should see the appointments in the order: \"09:00\", \"10:00\", \"11:00\"",
+    "summary": "The requirement specifies a sorting logic for confirmed appointments but lacks details regarding the scope of the list, handling of identical start times, and the definition of 'confirmed' status.",
+    "coverage_notes": [
+      "REQ-001: Covered by positive test cases for sorting order.",
+      "Missing: Test cases for secondary sorting logic (pending confirmation).",
+      "Missing: Test cases for empty states or pagination (out of scope for this specific requirement)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want confirmed appointments sorted by start time with the earliest first.",
+        "proposed": "As a customer, I want to view a list of all appointments with a 'confirmed' status, sorted chronologically by start time in ascending order. If start times are identical, sort by [CẦN XÁC NHẬN: secondary criteria].",
+        "reason": "Clarifies the scope of status and defines behavior for tie-breaking scenarios.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify confirmed appointments are sorted chronologically",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has multiple confirmed appointments with different start times.",
+        "data": "Appt A (10:00), Appt B (09:00), Appt C (11:00)",
+        "steps": [
+          "Navigate to the appointments list",
+          "Observe the order of appointments"
+        ],
+        "expected": "Appointments are displayed in order: Appt B, Appt A, Appt C."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify only confirmed appointments are displayed",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has appointments with statuses: 'confirmed', 'pending', 'cancelled'.",
+        "data": "Status list: confirmed, pending, cancelled",
+        "steps": [
+          "Navigate to the appointments list"
+        ],
+        "expected": "Only appointments with status 'confirmed' are visible."
+      }
+    ],
+    "testability_score": 60
+  },
+  "durationMs": 24939
+}

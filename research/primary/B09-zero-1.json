@@ -1,0 +1,135 @@
+{
+  "id": "B09",
+  "condition": "zero",
+  "run": 1,
+  "date": "2026-12-24T19:39:17.799Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:39:26.817Z",
+      "reason": "TimeoutError"
+    },
+    {
+      "date": "2026-12-24T19:41:42.133Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'full', notification mechanisms, capacity management, and user state transitions.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"full\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The criteria for when a class is considered 'full' is not defined (e.g., is it based on max capacity, or a specific threshold?).\",\n      \"severity\": \"high\",\n      \"impact\": \"Cannot determine the trigger point for the waiting list feature.\",\n      \"question\": \"What is the exact logic or attribute that defines a class as 'full'?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"join\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The mechanism for joining is undefined. Does it require payment, manual approval, or is it automatic?\",\n      \"severity\": \"medium\",\n      \"impact\": \"Unclear user flow and backend data requirements.\",\n      \"question\": \"Does joining the waiting list involve a transaction or a simple database flag update?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"When a class reaches its defined maximum capacity, the system shall allow a customer to join a waiting list. The system must record the customer's request, provide a confirmation of their position in the queue, and notify the customer automatically when a spot becomes available.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to join a waiting list when a class is full.\",\n      \"proposed\": \"When a class reaches maximum capacity, the system shall enable a 'Join Waiting List' action for customers. The system shall track the order of requests and notify the first person in the queue when a vacancy occurs.\",\n      \"reason\": \"Adds necessary context regarding capacity, queue ordering, and notification logic.\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Verify that the 'Join Waiting List' button is only visible when class capacity is reached.\",\n    \"Verify that a user can successfully join the waiting list.\",\n    \"Verify that the system prevents duplicate entries for the same user on the same class list.\",\n    \"Verify that the system notifies the user when a spot opens up.\",\n    \"Verify that the system removes the user from the waiting list upon notification or registration.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined 'maximum capacity' attribute for every class.\",\n    \"The system has an existing notification service (email/push).\",\n    \"A class can have a waiting list even if it is not currently full (to be confirmed).\"\n  ],\n  \"coverage_notes\": [\n    \"Functional requirement REQ-001 identified.\",\n    \"Missing coverage: Notification logic, capacity threshold definitions, and concurrency handling (what happens if two people join at the exact same time?).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Join waiting list when class is at capacity\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Class capacity is 10/10.\",\n      \"data\": \"User ID: U123, Class ID: C456\",\n      \"steps\": [\"Navigate to class C456\", \"Click 'Join Waiting List'\"],\n      \"expected\": \"User is added to the waiting list and receives a confirmation message.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Prevent joining waiting list when class has space\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Class capacity is 9/10.\",\n      \"data\": \"User ID: U123, Class ID: C456\",\n      \"steps\": [\"Navigate to class C456\"],\n      \"expected\": \"The 'Join Waiting List' option is not available; 'Register' button is shown instead.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Waiting List Management\\n  As a customer\\n  I want to join a waiting list when a class is full\\n  So that I can be notified if a spot becomes available\\n\\n  @review_required\\n  Scenario: Successfully joining a full class waiting list\\n    Given the class \\\"Yoga 101\\\" is at maximum capacity\\n    When I attempt to join the class\\n    Then I should be offered to join the waiting list\\n    And I should be added to the queue upon confirmation\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vRY3HfAL6ksmXUrRbZ1fmmScWctY8/Znb23Vci+Lox1DryAX0MQvCKxglRwaYhvaiBr88MB3oTsCaW+BUlhux1mFSEo5Alw9y+cB0kIpnvZmeZTAR1eShLkFw/rIZnQL9ZAghqiwH1LEcEm4oSR0ys924xPz84LgCDdaxmy7i+inIXvxZjyClyuR7V3yg38xEqx5W9WgTPykJQQZ6PmrjQuofxd5mW3l7l7++KHx4W"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1132,
+      "candidatesTokenCount": 1152,
+      "totalTokenCount": 2284,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1132
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "dXUta_y4GYO_4t4Pq6vi6AQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "full",
+        "explanation": "The criteria for when a class is considered 'full' is not defined (e.g., is it based on max capacity, or a specific threshold?).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Cannot determine the trigger point for the waiting list feature.",
+        "question": "What is the exact logic or attribute that defines a class as 'full'?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "join",
+        "explanation": "The mechanism for joining is undefined. Does it require payment, manual approval, or is it automatic?",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Unclear user flow and backend data requirements.",
+        "question": "Does joining the waiting list involve a transaction or a simple database flag update?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "When a class reaches its defined maximum capacity, the system shall allow a customer to join a waiting list. The system must record the customer's request, provide a confirmation of their position in the queue, and notify the customer automatically when a spot becomes available.",
+    "acceptance_criteria": [
+      "Verify that the 'Join Waiting List' button is only visible when class capacity is reached.",
+      "Verify that a user can successfully join the waiting list.",
+      "Verify that the system prevents duplicate entries for the same user on the same class list.",
+      "Verify that the system notifies the user when a spot opens up.",
+      "Verify that the system removes the user from the waiting list upon notification or registration."
+    ],
+    "assumptions": [
+      "The system has a defined 'maximum capacity' attribute for every class.",
+      "The system has an existing notification service (email/push).",
+      "A class can have a waiting list even if it is not currently full (to be confirmed)."
+    ],
+    "gherkin_feature": "Feature: Waiting List Management\n  As a customer\n  I want to join a waiting list when a class is full\n  So that I can be notified if a spot becomes available\n\n  @review_required\n  Scenario: Successfully joining a full class waiting list\n    Given the class \"Yoga 101\" is at maximum capacity\n    When I attempt to join the class\n    Then I should be offered to join the waiting list\n    And I should be added to the queue upon confirmation",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'full', notification mechanisms, capacity management, and user state transitions.",
+    "coverage_notes": [
+      "Functional requirement REQ-001 identified.",
+      "Missing coverage: Notification logic, capacity threshold definitions, and concurrency handling (what happens if two people join at the exact same time?)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to join a waiting list when a class is full.",
+        "proposed": "When a class reaches maximum capacity, the system shall enable a 'Join Waiting List' action for customers. The system shall track the order of requests and notify the first person in the queue when a vacancy occurs.",
+        "reason": "Adds necessary context regarding capacity, queue ordering, and notification logic.",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Join waiting list when class is at capacity",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Class capacity is 10/10.",
+        "data": "User ID: U123, Class ID: C456",
+        "steps": [
+          "Navigate to class C456",
+          "Click 'Join Waiting List'"
+        ],
+        "expected": "User is added to the waiting list and receives a confirmation message."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Prevent joining waiting list when class has space",
+        "category": "negative",
+        "priority": "P2",
+        "preconditions": "Class capacity is 9/10.",
+        "data": "User ID: U123, Class ID: C456",
+        "steps": [
+          "Navigate to class C456"
+        ],
+        "expected": "The 'Join Waiting List' option is not available; 'Register' button is shown instead."
+      }
+    ],
+    "testability_score": 13
+  },
+  "durationMs": 147929
+}

@@ -1,0 +1,129 @@
+{
+  "id": "B09",
+  "condition": "zero",
+  "run": 2,
+  "date": "2026-12-24T19:28:54.704Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:29:07.710Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement is highly underspecified, lacking definitions for 'full' status, notification mechanisms, capacity management, and user interaction flows for the waiting list.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"join a waiting list\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not define the mechanism for joining, the capacity of the waiting list, or the priority logic (e.g., FIFO).\",\n      \"severity\": \"high\",\n      \"impact\": \"Developers cannot implement the backend logic or database schema for queue management.\",\n      \"question\": \"Is the waiting list capacity unlimited, and what is the business rule for notifying users when a spot opens?\"\n    },\n    {\n      \"type\": \"Ambiguity\",\n      \"word\": \"full\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The trigger condition 'full' is not defined in terms of system state or capacity thresholds.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Inconsistent implementation of the 'Join' button visibility.\",\n      \"question\": \"Does 'full' mean current_enrollment == max_capacity, or does it include pending/reserved spots?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 2,\n    \"measurability\": 0,\n    \"completeness\": 1,\n    \"determinism\": 2\n  },\n  \"improved_requirement\": \"When a class reaches its maximum enrollment capacity, the system shall display a 'Join Waiting List' button to customers. Upon selection, the customer is added to a FIFO queue. The system shall notify the customer via email when a spot becomes available. The customer must confirm their enrollment within [CẦN XÁC NHẬN] hours to secure the spot.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"As a customer I want to join a waiting list when a class is full.\",\n      \"proposed\": \"When a class reaches maximum capacity, the system shall allow customers to join a waiting list. The system shall notify the first person on the list when a spot opens.\",\n      \"reason\": \"Provides a clear trigger (max capacity) and a basic workflow (notification).\",\n      \"needs_confirmation\": true\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"The 'Join Waiting List' button is visible only when class capacity is reached.\",\n    \"The system prevents joining the waiting list if the user is already enrolled.\",\n    \"The system sends a notification to the first user in the queue when a vacancy occurs.\",\n    \"The system removes the user from the waiting list upon successful enrollment or cancellation.\"\n  ],\n  \"assumptions\": [\n    \"The system has a defined 'max_capacity' attribute for every class.\",\n    \"The system has an existing notification service (email/push).\",\n    \"Users are authenticated before joining the waiting list.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Basic join functionality and trigger condition.\",\n    \"Missing: Notification logic, timeout/expiration rules for waiting list spots, and concurrency handling (what happens if two users try to join the last spot?).\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify Join Waiting List button visibility\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"Class is at max capacity.\",\n      \"data\": \"Class ID: 101\",\n      \"steps\": [\"Navigate to class details page\"],\n      \"expected\": \"The 'Join Waiting List' button is displayed.\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify user cannot join if class has space\",\n      \"category\": \"negative\",\n      \"priority\": \"P2\",\n      \"preconditions\": \"Class has available spots.\",\n      \"data\": \"Class ID: 101\",\n      \"steps\": [\"Navigate to class details page\"],\n      \"expected\": \"'Join Waiting List' button is not visible.\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Waiting List Management\\n  Scenario: Customer joins waiting list for a full class\\n    Given the class 'Yoga 101' is full\\n    When the customer views the class details\\n    Then the 'Join Waiting List' button should be visible\\n    When the customer clicks 'Join Waiting List'\\n    Then the customer should be added to the queue\"\n}",
+              "thoughtSignature": "ErYBCrMBAVjVB3v4QApTWpjnm7UGXco2LXq207sBLWUdx/NnxF1VLY5slksmjwL264mytlNZSwSjpQhMykYMyybiZNmvYHX1bX7AjlxJ7+EW+JsvIPz2ftwu+CkhsZSGHaxxmx8iFIzZeyy5ogJWx2ObmAppmyQ7qrOcLd5wU8KVGEp5srnySffGpknBMnJHHyzrwdfP18e9T8mcZ3CO6VxcKEkcQcg/qD84YX/IHJAOzoeAWUcSN3c="
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1132,
+      "candidatesTokenCount": 1082,
+      "totalTokenCount": 2214,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1132
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "g3Ita8z1Abrcg8UP_vj5WA"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "join a waiting list",
+        "explanation": "The requirement does not define the mechanism for joining, the capacity of the waiting list, or the priority logic (e.g., FIFO).",
+        "severity": "high",
+        "requirement_id": "REQ-001",
+        "impact": "Developers cannot implement the backend logic or database schema for queue management.",
+        "question": "Is the waiting list capacity unlimited, and what is the business rule for notifying users when a spot opens?"
+      },
+      {
+        "type": "Ambiguity",
+        "word": "full",
+        "explanation": "The trigger condition 'full' is not defined in terms of system state or capacity thresholds.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Inconsistent implementation of the 'Join' button visibility.",
+        "question": "Does 'full' mean current_enrollment == max_capacity, or does it include pending/reserved spots?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 2,
+      "measurability": 0,
+      "completeness": 1,
+      "determinism": 2
+    },
+    "improved_requirement": "When a class reaches its maximum enrollment capacity, the system shall display a 'Join Waiting List' button to customers. Upon selection, the customer is added to a FIFO queue. The system shall notify the customer via email when a spot becomes available. The customer must confirm their enrollment within [CẦN XÁC NHẬN] hours to secure the spot.",
+    "acceptance_criteria": [
+      "The 'Join Waiting List' button is visible only when class capacity is reached.",
+      "The system prevents joining the waiting list if the user is already enrolled.",
+      "The system sends a notification to the first user in the queue when a vacancy occurs.",
+      "The system removes the user from the waiting list upon successful enrollment or cancellation."
+    ],
+    "assumptions": [
+      "The system has a defined 'max_capacity' attribute for every class.",
+      "The system has an existing notification service (email/push).",
+      "Users are authenticated before joining the waiting list."
+    ],
+    "gherkin_feature": "Feature: Waiting List Management\n  Scenario: Customer joins waiting list for a full class\n    Given the class 'Yoga 101' is full\n    When the customer views the class details\n    Then the 'Join Waiting List' button should be visible\n    When the customer clicks 'Join Waiting List'\n    Then the customer should be added to the queue",
+    "summary": "The requirement is highly underspecified, lacking definitions for 'full' status, notification mechanisms, capacity management, and user interaction flows for the waiting list.",
+    "coverage_notes": [
+      "Covered: Basic join functionality and trigger condition.",
+      "Missing: Notification logic, timeout/expiration rules for waiting list spots, and concurrency handling (what happens if two users try to join the last spot?)."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "As a customer I want to join a waiting list when a class is full.",
+        "proposed": "When a class reaches maximum capacity, the system shall allow customers to join a waiting list. The system shall notify the first person on the list when a spot opens.",
+        "reason": "Provides a clear trigger (max capacity) and a basic workflow (notification).",
+        "needs_confirmation": true
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify Join Waiting List button visibility",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "Class is at max capacity.",
+        "data": "Class ID: 101",
+        "steps": [
+          "Navigate to class details page"
+        ],
+        "expected": "The 'Join Waiting List' button is displayed."
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify user cannot join if class has space",
+        "category": "negative",
+        "priority": "P2",
+        "preconditions": "Class has available spots.",
+        "data": "Class ID: 101",
+        "steps": [
+          "Navigate to class details page"
+        ],
+        "expected": "'Join Waiting List' button is not visible."
+      }
+    ],
+    "testability_score": 13
+  },
+  "durationMs": 16785
+}

@@ -1,0 +1,130 @@
+{
+  "id": "E01",
+  "condition": "few",
+  "run": 1,
+  "date": "2026-12-24T19:21:23.343Z",
+  "attempts": [
+    {
+      "date": "2026-12-24T19:21:23.344Z",
+      "status": 200
+    }
+  ],
+  "raw": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"summary\": \"The requirement defines a conditional shipping fee based on a $50 threshold before tax. The logic is clear but lacks definitions for edge cases such as tax calculation, currency handling, and order status.\",\n  \"validation_issues\": [\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"before tax\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify how tax is calculated or if there are specific tax categories that might affect the subtotal calculation.\",\n      \"severity\": \"medium\",\n      \"impact\": \"Potential ambiguity in calculating the $50 threshold if tax rules are complex.\",\n      \"question\": \"Is there a specific tax calculation service or rule set to be used for determining the 'before tax' subtotal?\"\n    },\n    {\n      \"type\": \"Incompleteness\",\n      \"word\": \"at least $50\",\n      \"requirement_id\": \"REQ-001\",\n      \"explanation\": \"The requirement does not specify the behavior for orders exactly equal to $50.00.\",\n      \"severity\": \"low\",\n      \"impact\": \"Minor ambiguity in boundary condition testing.\",\n      \"question\": \"Does an order of exactly $50.00 qualify for free delivery?\"\n    }\n  ],\n  \"score_breakdown\": {\n    \"clarity\": 8,\n    \"measurability\": 9,\n    \"completeness\": 7,\n    \"determinism\": 8\n  },\n  \"improved_requirement\": \"As a shopper, I want free delivery on orders where the subtotal (excluding tax) is $50.00 or greater. For orders with a subtotal (excluding tax) of less than $50.00, a flat delivery fee of $4.00 shall be applied.\",\n  \"suggested_changes\": [\n    {\n      \"requirement_id\": \"REQ-001\",\n      \"original\": \"at least $50\",\n      \"proposed\": \"$50.00 or greater\",\n      \"reason\": \"Clarifies the boundary condition for the threshold.\",\n      \"needs_confirmation\": false\n    }\n  ],\n  \"acceptance_criteria\": [\n    \"Order subtotal >= $50.00 results in $0.00 delivery fee.\",\n    \"Order subtotal < $50.00 results in $4.00 delivery fee.\",\n    \"Delivery fee calculation is based on subtotal before tax.\"\n  ],\n  \"assumptions\": [\n    \"The currency is USD.\",\n    \"Subtotal is calculated by summing item prices before applying tax.\",\n    \"The system handles rounding for tax calculations consistently.\"\n  ],\n  \"coverage_notes\": [\n    \"Covered: Threshold logic for free vs paid delivery.\",\n    \"Not covered: Tax calculation logic, currency variations, and international shipping rules.\"\n  ],\n  \"test_cases\": [\n    {\n      \"id\": \"TC-001\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify free delivery for order exactly $50.00\",\n      \"category\": \"boundary\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has items in cart totaling $50.00 before tax.\",\n      \"data\": \"Subtotal: $50.00\",\n      \"steps\": [\"Add items to cart totaling $50.00\", \"Proceed to checkout\"],\n      \"expected\": \"Delivery fee is $0.00\"\n    },\n    {\n      \"id\": \"TC-002\",\n      \"requirement_id\": \"REQ-001\",\n      \"title\": \"Verify $4 delivery fee for order below $50.00\",\n      \"category\": \"positive\",\n      \"priority\": \"P1\",\n      \"preconditions\": \"User has items in cart totaling $49.99 before tax.\",\n      \"data\": \"Subtotal: $49.99\",\n      \"steps\": [\"Add items to cart totaling $49.99\", \"Proceed to checkout\"],\n      \"expected\": \"Delivery fee is $4.00\"\n    }\n  ],\n  \"gherkin_feature\": \"Feature: Delivery Fee Calculation\\n\\n  Scenario Outline: Calculate delivery fee based on subtotal\\n    Given a shopper has a cart with a subtotal of <subtotal>\\n    When the shopper proceeds to checkout\\n    Then the delivery fee should be <fee>\\n\\n    Examples:\\n      | subtotal | fee   |\\n      | 50.00    | 0.00  |\\n      | 100.00   | 0.00  |\\n      | 49.99    | 4.00  |\\n      | 0.01     | 4.00  |\"\n}",
+              "thoughtSignature": "ErcBCrQBAVjVB3vFo88iRF0dyC+qkE00/TBvzoVflL3h5DDsDeVCAmVi1Le8fFK2qF98EmmqlYrpSs+89r4NnwDxK8Z1sbHQqt0sxHq9rqCyeoYf7lDaSM/TArwptTMY7/S6BbalzD/cvbr1q7GJuAXD6rKeQYjAKDyThoD1czaXmWhhLa1mjaRD8JK8Hq90OcV/HtwY0hRZioW3cmz2dAz1Z31DFjGwO409pD5XPkx118BKosoGQd6k"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1221,
+      "candidatesTokenCount": 1109,
+      "totalTokenCount": 2330,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1221
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-3.1-flash-lite",
+    "responseId": "snAta-m7JpHFg8UP_tTPmQQ"
+  },
+  "status": 200,
+  "result": {
+    "validation_issues": [
+      {
+        "type": "Incompleteness",
+        "word": "before tax",
+        "explanation": "The requirement does not specify how tax is calculated or if there are specific tax categories that might affect the subtotal calculation.",
+        "severity": "medium",
+        "requirement_id": "REQ-001",
+        "impact": "Potential ambiguity in calculating the $50 threshold if tax rules are complex.",
+        "question": "Is there a specific tax calculation service or rule set to be used for determining the 'before tax' subtotal?"
+      },
+      {
+        "type": "Incompleteness",
+        "word": "at least $50",
+        "explanation": "The requirement does not specify the behavior for orders exactly equal to $50.00.",
+        "severity": "low",
+        "requirement_id": "REQ-001",
+        "impact": "Minor ambiguity in boundary condition testing.",
+        "question": "Does an order of exactly $50.00 qualify for free delivery?"
+      }
+    ],
+    "score_breakdown": {
+      "clarity": 8,
+      "measurability": 9,
+      "completeness": 7,
+      "determinism": 8
+    },
+    "improved_requirement": "As a shopper, I want free delivery on orders where the subtotal (excluding tax) is $50.00 or greater. For orders with a subtotal (excluding tax) of less than $50.00, a flat delivery fee of $4.00 shall be applied.",
+    "acceptance_criteria": [
+      "Order subtotal >= $50.00 results in $0.00 delivery fee.",
+      "Order subtotal < $50.00 results in $4.00 delivery fee.",
+      "Delivery fee calculation is based on subtotal before tax."
+    ],
+    "assumptions": [
+      "The currency is USD.",
+      "Subtotal is calculated by summing item prices before applying tax.",
+      "The system handles rounding for tax calculations consistently."
+    ],
+    "gherkin_feature": "Feature: Delivery Fee Calculation\n\n  Scenario Outline: Calculate delivery fee based on subtotal\n    Given a shopper has a cart with a subtotal of <subtotal>\n    When the shopper proceeds to checkout\n    Then the delivery fee should be <fee>\n\n    Examples:\n      | subtotal | fee   |\n      | 50.00    | 0.00  |\n      | 100.00   | 0.00  |\n      | 49.99    | 4.00  |\n      | 0.01     | 4.00  |",
+    "summary": "The requirement defines a conditional shipping fee based on a $50 threshold before tax. The logic is clear but lacks definitions for edge cases such as tax calculation, currency handling, and order status.",
+    "coverage_notes": [
+      "Covered: Threshold logic for free vs paid delivery.",
+      "Not covered: Tax calculation logic, currency variations, and international shipping rules."
+    ],
+    "suggested_changes": [
+      {
+        "requirement_id": "REQ-001",
+        "original": "at least $50",
+        "proposed": "$50.00 or greater",
+        "reason": "Clarifies the boundary condition for the threshold.",
+        "needs_confirmation": false
+      }
+    ],
+    "test_cases": [
+      {
+        "id": "TC-001",
+        "requirement_id": "REQ-001",
+        "title": "Verify free delivery for order exactly $50.00",
+        "category": "boundary",
+        "priority": "P1",
+        "preconditions": "User has items in cart totaling $50.00 before tax.",
+        "data": "Subtotal: $50.00",
+        "steps": [
+          "Add items to cart totaling $50.00",
+          "Proceed to checkout"
+        ],
+        "expected": "Delivery fee is $0.00"
+      },
+      {
+        "id": "TC-002",
+        "requirement_id": "REQ-001",
+        "title": "Verify $4 delivery fee for order below $50.00",
+        "category": "positive",
+        "priority": "P1",
+        "preconditions": "User has items in cart totaling $49.99 before tax.",
+        "data": "Subtotal: $49.99",
+        "steps": [
+          "Add items to cart totaling $49.99",
+          "Proceed to checkout"
+        ],
+        "expected": "Delivery fee is $4.00"
+      }
+    ],
+    "testability_score": 80
+  },
+  "durationMs": 3211
+}
