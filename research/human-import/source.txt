@@ -1,0 +1,198 @@
+# ReqTestAI:
+
+RR = Rõ ràng, ĐĐ = Đo được, ĐỦ = Đầy đủ, XĐ = Xác định (0–10). ✓ = có lỗi, — = không.
+
+## Góc nhìn 1: QA, soi biên và ngoại lệ
+
+| ID | Mơ hồ | Thiếu | Mâu thuẫn | Trích dẫn và giải thích | RR | ĐĐ | ĐỦ | XĐ |
+|---|---|---|---|---|---|---|---|---|
+| A01 | — | ✓ | — | Loại: Thiếu. “Accept 2 to 30 letters”: Cần quy định dấu cách, chữ có dấu, số, ký tự đặc biệt | 7 | 7 | 5 | 7 |
+| A02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “appropriately”: Cần nêu hành vi khi email trùng: từ chối, thông báo gì | 2 | 0 | 1 | 1 |
+| A03 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a short time”: Cần thời hạn cụ thể của liên kết | 3 | 0 | 2 | 2 |
+| A04 | — | — | ✓ | Loại: Mâu thuẫn. “from 8 to 30 / under 10 characters”: Độ dài 8–9 vừa được nhận vừa bị từ chối | 3 | 3 | 4 | 2 |
+| A05 | — | ✓ | — | Loại: Thiếu. “five most recent”: Chưa nói khi có ít hơn 5 lần đăng nhập | 9 | 9 | 7 | 8 |
+| A06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “inactive”: Cần tiêu chí và số ngày không hoạt động | 3 | 0 | 1 | 1 |
+| A07 | — | ✓ | — | Loại: Thiếu. “Accept files up to 2 MB”: Chưa nói định dạng khác JPEG, 2 MB tính theo đơn vị nào | 8 | 8 | 6 | 7 |
+| A08 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “after verification”: Cần nêu xác minh gì và phương thức 2FA | 3 | 2 | 1 | 3 |
+| A09 | — | — | ✓ | Loại: Mâu thuẫn. “allowed to log in / login attempts must be denied”: Không thể vừa cho đăng nhập vừa từ chối mọi lần đăng nhập | 1 | 0 | 3 | 0 |
+| A10 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a convenient format”: Cần định dạng và phạm vi dữ liệu | 3 | 1 | 1 | 2 |
+| A11 | — | — | — | Không phát hiện lỗi | 9 | 10 | 8 | 10 |
+| A12 | — | ✓ | — | Loại: Thiếu. “before my session expires”: Cần thời điểm cảnh báo | 6 | 2 | 2 | 3 |
+| A13 | — | ✓ | — | Loại: Thiếu. “After confirmation”: Chưa nói khi số điện thoại đang dùng cho bảo mật | 9 | 9 | 7 | 8 |
+| A14 | — | — | ✓ | Loại: Mâu thuẫn. “erase all my data immediately / keep my profile for 30 days”: Hồ sơ là dữ liệu, không thể vừa xóa ngay vừa giữ | 2 | 2 | 4 | 1 |
+| A15 | — | ✓ | — | Loại: Thiếu. “partial email”: Chưa nói xử lý chuỗi tìm rỗng | 8 | 9 | 7 | 8 |
+| A16 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “suspicious devices”: Cần tiêu chí đáng ngờ và tác động của việc chặn | 2 | 1 | 1 | 2 |
+| A17 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| A18 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “important account changes”: Cần danh sách thay đổi và kênh báo | 3 | 1 | 1 | 2 |
+| A19 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| A20 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “when authorized”: Cần nêu ai cấp quyền, điều kiện nào | 4 | 3 | 2 | 3 |
+| E01 | — | ✓ | — | Loại: Thiếu. “at least $50 before tax”: Chưa nói tính trước hay sau giảm giá | 9 | 10 | 7 | 8 |
+| E02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “shown first”: Cần nơi hiển thị, thứ tự, khoảng thời gian | 5 | 3 | 3 | 4 |
+| E03 | ✓ | — | — | Loại: Mơ hồ. “quantities above available stock”: Số lượng lần thêm hay tổng cả số đã có trong giỏ | 7 | 7 | 6 | 7 |
+| E04 | — | — | ✓ | Loại: Mâu thuẫn. “two valid coupons together / at most one coupon”: Hai giới hạn loại trừ nhau | 1 | 0 | 3 | 0 |
+| E05 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| E06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “arrives late”: Cần mốc trễ, mức và cách hoàn tiền | 4 | 2 | 1 | 3 |
+| E07 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “clear indication of special deals”: Cần định nghĩa ưu đãi và cách hiển thị | 2 | 1 | 1 | 2 |
+| E08 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| E09 | — | ✓ | — | Loại: Thiếu. “using the carrier link after dispatch”: Cần xử lý khi chưa có hoặc hỏng liên kết | 7 | 5 | 4 | 6 |
+| E10 | — | — | ✓ | Loại: Mâu thuẫn. “inclusive / upper endpoint must be excluded”: Cận trên vừa được gồm vừa bị loại | 2 | 1 | 4 | 1 |
+| E11 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “quickly”: Cần ngưỡng thời gian, thiết bị, mạng | 3 | 0 | 2 | 2 |
+| E12 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “qualifying orders”: Cần điều kiện đơn và công thức điểm | 3 | 1 | 1 | 2 |
+| E13 | — | ✓ | — | Loại: Thiếu. “On decline”: Chưa nói lỗi mạng hoặc hết thời gian chờ | 8 | 9 | 7 | 8 |
+| E14 | — | ✓ | — | Loại: Thiếu. “up to 120 characters”: Chưa nói cách đếm emoji, xuống dòng | 9 | 10 | 7 | 8 |
+| E15 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “similar products”: Cần tiêu chí tương tự và số lượng | 3 | 1 | 2 | 2 |
+| E16 | — | — | ✓ | Loại: Mâu thuẫn. “All such cancellations must succeed / can never be cancelled”: Hai quy định phủ định nhau | 1 | 0 | 3 | 0 |
+| E17 | — | ✓ | — | Loại: Thiếu. “save unavailable items for later”: Cần nơi lưu, thời gian giữ, xử lý khi có hàng lại | 6 | 4 | 3 | 5 |
+| E18 | — | ✓ | — | Loại: Thiếu. “showing order ID, tax and total”: Chưa nói đơn vị tiền tệ | 8 | 9 | 6 | 7 |
+| E19 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “the allowed period”: Cần thời hạn được đổi địa chỉ | 3 | 1 | 2 | 2 |
+| E20 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| B01 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a suitable time”: Cần tiêu chí thời gian phù hợp và quy tắc đặt | 3 | 1 | 1 | 2 |
+| B03 | — | ✓ | — | Loại: Thiếu. “before the deadline”: Cần hạn hủy cụ thể | 6 | 2 | 2 | 3 |
+| B04 | — | — | ✓ | Loại: Mâu thuẫn. “larger than two / accept a party of three”: Nhóm ba người vừa bị từ chối vừa được nhận | 1 | 1 | 3 | 0 |
+| B05 | — | ✓ | — | Loại: Thiếu. “my selected time zone”: Chưa nói xử lý giờ mùa hè | 8 | 8 | 6 | 7 |
+| B06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “shortly before arrival”: Cần thời điểm và kênh nhắc | 3 | 1 | 2 | 2 |
+| B07 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B08 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “nearest”: Cần điểm gốc và cách đo khoảng cách | 5 | 3 | 3 | 4 |
+| B09 | — | ✓ | — | Loại: Thiếu. “join a waiting list”: Cần thứ tự, giới hạn, cách xử lý khi có chỗ trống | 7 | 4 | 3 | 5 |
+| B10 | — | — | ✓ | Loại: Mâu thuẫn. “exactly 10% and exactly 20%”: Với tổng khác 0, không thể thỏa cả hai | 1 | 0 | 3 | 0 |
+| B11 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| B12 | — | ✓ | — | Loại: Thiếu. “the permitted limit”: Cần số phòng tối đa | 6 | 2 | 2 | 3 |
+| B13 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B14 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B15 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “flexible booking options”: Cần định nghĩa linh hoạt và cách làm nổi bật | 3 | 1 | 2 | 2 |
+| B16 | — | — | ✓ | Loại: Mâu thuẫn. “Reject all arrivals before 15:00 / accept arrivals at 14:00”: 14:00 vừa bị từ chối vừa được nhận | 2 | 1 | 4 | 1 |
+| B17 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “when eligible”: Cần điều kiện và quyền lợi nâng hạng | 3 | 1 | 1 | 2 |
+| B18 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B19 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B20 | — | ✓ | — | Loại: Thiếu. “before check-out”: Cần làm rõ check-out là giờ thực trả phòng hay theo lịch | 8 | 7 | 6 | 8 |
+
+## Góc nhìn 2: lập trình viên, chỉ bắt lỗi cản việc cài đặt
+
+| ID | Mơ hồ | Thiếu | Mâu thuẫn | Trích dẫn và giải thích | RR | ĐĐ | ĐỦ | XĐ |
+|---|---|---|---|---|---|---|---|---|
+| A01 | — | — | — | Không phát hiện lỗi | 8 | 9 | 7 | 8 |
+| A02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “appropriately”: Cần nêu hành vi khi email trùng: từ chối, thông báo gì | 3 | 1 | 2 | 1 |
+| A03 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a short time”: Cần thời hạn cụ thể của liên kết | 4 | 1 | 3 | 2 |
+| A04 | — | — | ✓ | Loại: Mâu thuẫn. “from 8 to 30 / under 10 characters”: Độ dài 8–9 vừa được nhận vừa bị từ chối | 3 | 4 | 5 | 2 |
+| A05 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| A06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “inactive”: Cần tiêu chí và số ngày không hoạt động | 4 | 1 | 2 | 1 |
+| A07 | — | — | — | Không phát hiện lỗi | 9 | 8 | 8 | 8 |
+| A08 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “after verification”: Cần nêu xác minh gì và phương thức 2FA | 4 | 3 | 2 | 3 |
+| A09 | — | — | ✓ | Loại: Mâu thuẫn. “allowed to log in / login attempts must be denied”: Không thể vừa cho đăng nhập vừa từ chối mọi lần đăng nhập | 1 | 1 | 4 | 0 |
+| A10 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a convenient format”: Cần định dạng và phạm vi dữ liệu | 4 | 2 | 2 | 2 |
+| A11 | — | — | — | Không phát hiện lỗi | 10 | 10 | 9 | 10 |
+| A12 | — | ✓ | — | Loại: Thiếu. “before my session expires”: Cần thời điểm cảnh báo | 7 | 3 | 3 | 3 |
+| A13 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| A14 | — | — | ✓ | Loại: Mâu thuẫn. “erase all my data immediately / keep my profile for 30 days”: Hồ sơ là dữ liệu, không thể vừa xóa ngay vừa giữ | 2 | 3 | 5 | 1 |
+| A15 | — | — | — | Không phát hiện lỗi | 9 | 9 | 9 | 9 |
+| A16 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “suspicious devices”: Cần tiêu chí đáng ngờ và tác động của việc chặn | 3 | 2 | 2 | 2 |
+| A17 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| A18 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “important account changes”: Cần danh sách thay đổi và kênh báo | 4 | 2 | 2 | 2 |
+| A19 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| A20 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “when authorized”: Cần nêu ai cấp quyền, điều kiện nào | 5 | 4 | 3 | 3 |
+| E01 | — | — | — | Không phát hiện lỗi | 10 | 10 | 9 | 9 |
+| E02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “shown first”: Cần nơi hiển thị, thứ tự, khoảng thời gian | 6 | 4 | 4 | 4 |
+| E03 | ✓ | — | — | Loại: Mơ hồ. “quantities above available stock”: Số lượng lần thêm hay tổng cả số đã có trong giỏ | 8 | 8 | 7 | 7 |
+| E04 | — | — | ✓ | Loại: Mâu thuẫn. “two valid coupons together / at most one coupon”: Hai giới hạn loại trừ nhau | 1 | 1 | 4 | 0 |
+| E05 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| E06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “arrives late”: Cần mốc trễ, mức và cách hoàn tiền | 5 | 3 | 2 | 3 |
+| E07 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “clear indication of special deals”: Cần định nghĩa ưu đãi và cách hiển thị | 3 | 2 | 2 | 2 |
+| E08 | — | — | — | Không phát hiện lỗi | 9 | 9 | 9 | 9 |
+| E09 | — | ✓ | — | Loại: Thiếu. “using the carrier link after dispatch”: Cần xử lý khi chưa có hoặc hỏng liên kết | 8 | 6 | 5 | 6 |
+| E10 | — | — | ✓ | Loại: Mâu thuẫn. “inclusive / upper endpoint must be excluded”: Cận trên vừa được gồm vừa bị loại | 2 | 2 | 5 | 1 |
+| E11 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “quickly”: Cần ngưỡng thời gian, thiết bị, mạng | 4 | 1 | 3 | 2 |
+| E12 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “qualifying orders”: Cần điều kiện đơn và công thức điểm | 4 | 2 | 2 | 2 |
+| E13 | — | — | — | Không phát hiện lỗi | 9 | 9 | 9 | 9 |
+| E14 | — | — | — | Không phát hiện lỗi | 10 | 10 | 9 | 9 |
+| E15 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “similar products”: Cần tiêu chí tương tự và số lượng | 4 | 2 | 3 | 2 |
+| E16 | — | — | ✓ | Loại: Mâu thuẫn. “All such cancellations must succeed / can never be cancelled”: Hai quy định phủ định nhau | 1 | 1 | 4 | 0 |
+| E17 | — | ✓ | — | Loại: Thiếu. “save unavailable items for later”: Cần nơi lưu, thời gian giữ, xử lý khi có hàng lại | 7 | 5 | 4 | 5 |
+| E18 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 8 |
+| E19 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “the allowed period”: Cần thời hạn được đổi địa chỉ | 4 | 2 | 3 | 2 |
+| E20 | — | — | — | Không phát hiện lỗi | 9 | 9 | 9 | 9 |
+| B01 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| B02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a suitable time”: Cần tiêu chí thời gian phù hợp và quy tắc đặt | 4 | 2 | 2 | 2 |
+| B03 | — | ✓ | — | Loại: Thiếu. “before the deadline”: Cần hạn hủy cụ thể | 7 | 3 | 3 | 3 |
+| B04 | — | — | ✓ | Loại: Mâu thuẫn. “larger than two / accept a party of three”: Nhóm ba người vừa bị từ chối vừa được nhận | 1 | 2 | 4 | 0 |
+| B05 | — | — | — | Không phát hiện lỗi | 9 | 8 | 8 | 8 |
+| B06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “shortly before arrival”: Cần thời điểm và kênh nhắc | 4 | 2 | 3 | 2 |
+| B07 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| B08 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “nearest”: Cần điểm gốc và cách đo khoảng cách | 6 | 4 | 4 | 4 |
+| B09 | — | ✓ | — | Loại: Thiếu. “join a waiting list”: Cần thứ tự, giới hạn, cách xử lý khi có chỗ trống | 8 | 5 | 4 | 5 |
+| B10 | — | — | ✓ | Loại: Mâu thuẫn. “exactly 10% and exactly 20%”: Với tổng khác 0, không thể thỏa cả hai | 1 | 1 | 4 | 0 |
+| B11 | — | — | — | Không phát hiện lỗi | 9 | 9 | 9 | 9 |
+| B12 | — | ✓ | — | Loại: Thiếu. “the permitted limit”: Cần số phòng tối đa | 7 | 3 | 3 | 3 |
+| B13 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| B14 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| B15 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “flexible booking options”: Cần định nghĩa linh hoạt và cách làm nổi bật | 4 | 2 | 3 | 2 |
+| B16 | — | — | ✓ | Loại: Mâu thuẫn. “Reject all arrivals before 15:00 / accept arrivals at 14:00”: 14:00 vừa bị từ chối vừa được nhận | 2 | 2 | 5 | 1 |
+| B17 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “when eligible”: Cần điều kiện và quyền lợi nâng hạng | 4 | 2 | 2 | 2 |
+| B18 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| B19 | — | — | — | Không phát hiện lỗi | 10 | 9 | 9 | 9 |
+| B20 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+
+## Góc nhìn 3: phân tích yêu cầu, mức trung bình
+
+| ID | Mơ hồ | Thiếu | Mâu thuẫn | Trích dẫn và giải thích | RR | ĐĐ | ĐỦ | XĐ |
+|---|---|---|---|---|---|---|---|---|
+| A01 | — | ✓ | — | Loại: Thiếu. “Accept 2 to 30 letters”: Cần quy định dấu cách, chữ có dấu, số, ký tự đặc biệt | 7 | 8 | 6 | 7 |
+| A02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “appropriately”: Cần nêu hành vi khi email trùng: từ chối, thông báo gì | 2 | 1 | 2 | 1 |
+| A03 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a short time”: Cần thời hạn cụ thể của liên kết | 3 | 1 | 3 | 2 |
+| A04 | — | — | ✓ | Loại: Mâu thuẫn. “from 8 to 30 / under 10 characters”: Độ dài 8–9 vừa được nhận vừa bị từ chối | 3 | 4 | 5 | 2 |
+| A05 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| A06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “inactive”: Cần tiêu chí và số ngày không hoạt động | 3 | 1 | 2 | 1 |
+| A07 | — | — | — | Không phát hiện lỗi | 8 | 8 | 7 | 8 |
+| A08 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “after verification”: Cần nêu xác minh gì và phương thức 2FA | 3 | 3 | 2 | 3 |
+| A09 | — | — | ✓ | Loại: Mâu thuẫn. “allowed to log in / login attempts must be denied”: Không thể vừa cho đăng nhập vừa từ chối mọi lần đăng nhập | 1 | 1 | 4 | 0 |
+| A10 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a convenient format”: Cần định dạng và phạm vi dữ liệu | 3 | 2 | 2 | 2 |
+| A11 | — | — | — | Không phát hiện lỗi | 9 | 10 | 8 | 10 |
+| A12 | — | ✓ | — | Loại: Thiếu. “before my session expires”: Cần thời điểm cảnh báo | 6 | 3 | 3 | 3 |
+| A13 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| A14 | — | — | ✓ | Loại: Mâu thuẫn. “erase all my data immediately / keep my profile for 30 days”: Hồ sơ là dữ liệu, không thể vừa xóa ngay vừa giữ | 2 | 3 | 5 | 1 |
+| A15 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| A16 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “suspicious devices”: Cần tiêu chí đáng ngờ và tác động của việc chặn | 2 | 2 | 2 | 2 |
+| A17 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| A18 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “important account changes”: Cần danh sách thay đổi và kênh báo | 3 | 2 | 2 | 2 |
+| A19 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| A20 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “when authorized”: Cần nêu ai cấp quyền, điều kiện nào | 4 | 4 | 3 | 3 |
+| E01 | — | — | — | Không phát hiện lỗi | 9 | 10 | 8 | 9 |
+| E02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “shown first”: Cần nơi hiển thị, thứ tự, khoảng thời gian | 5 | 4 | 4 | 4 |
+| E03 | ✓ | — | — | Loại: Mơ hồ. “quantities above available stock”: Số lượng lần thêm hay tổng cả số đã có trong giỏ | 7 | 8 | 7 | 7 |
+| E04 | — | — | ✓ | Loại: Mâu thuẫn. “two valid coupons together / at most one coupon”: Hai giới hạn loại trừ nhau | 1 | 1 | 4 | 0 |
+| E05 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| E06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “arrives late”: Cần mốc trễ, mức và cách hoàn tiền | 4 | 3 | 2 | 3 |
+| E07 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “clear indication of special deals”: Cần định nghĩa ưu đãi và cách hiển thị | 2 | 2 | 2 | 2 |
+| E08 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| E09 | — | ✓ | — | Loại: Thiếu. “using the carrier link after dispatch”: Cần xử lý khi chưa có hoặc hỏng liên kết | 7 | 6 | 5 | 6 |
+| E10 | — | — | ✓ | Loại: Mâu thuẫn. “inclusive / upper endpoint must be excluded”: Cận trên vừa được gồm vừa bị loại | 2 | 2 | 5 | 1 |
+| E11 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “quickly”: Cần ngưỡng thời gian, thiết bị, mạng | 3 | 1 | 3 | 2 |
+| E12 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “qualifying orders”: Cần điều kiện đơn và công thức điểm | 3 | 2 | 2 | 2 |
+| E13 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| E14 | — | — | — | Không phát hiện lỗi | 9 | 10 | 8 | 9 |
+| E15 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “similar products”: Cần tiêu chí tương tự và số lượng | 3 | 2 | 3 | 2 |
+| E16 | — | — | ✓ | Loại: Mâu thuẫn. “All such cancellations must succeed / can never be cancelled”: Hai quy định phủ định nhau | 1 | 1 | 4 | 0 |
+| E17 | — | ✓ | — | Loại: Thiếu. “save unavailable items for later”: Cần nơi lưu, thời gian giữ, xử lý khi có hàng lại | 6 | 5 | 4 | 5 |
+| E18 | — | — | — | Không phát hiện lỗi | 8 | 9 | 7 | 8 |
+| E19 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “the allowed period”: Cần thời hạn được đổi địa chỉ | 3 | 2 | 3 | 2 |
+| E20 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| B01 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B02 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “a suitable time”: Cần tiêu chí thời gian phù hợp và quy tắc đặt | 3 | 2 | 2 | 2 |
+| B03 | — | ✓ | — | Loại: Thiếu. “before the deadline”: Cần hạn hủy cụ thể | 6 | 3 | 3 | 3 |
+| B04 | — | — | ✓ | Loại: Mâu thuẫn. “larger than two / accept a party of three”: Nhóm ba người vừa bị từ chối vừa được nhận | 1 | 2 | 4 | 0 |
+| B05 | — | — | — | Không phát hiện lỗi | 8 | 8 | 7 | 8 |
+| B06 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “shortly before arrival”: Cần thời điểm và kênh nhắc | 3 | 2 | 3 | 2 |
+| B07 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B08 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “nearest”: Cần điểm gốc và cách đo khoảng cách | 5 | 4 | 4 | 4 |
+| B09 | — | ✓ | — | Loại: Thiếu. “join a waiting list”: Cần thứ tự, giới hạn, cách xử lý khi có chỗ trống | 7 | 5 | 4 | 5 |
+| B10 | — | — | ✓ | Loại: Mâu thuẫn. “exactly 10% and exactly 20%”: Với tổng khác 0, không thể thỏa cả hai | 1 | 1 | 4 | 0 |
+| B11 | — | — | — | Không phát hiện lỗi | 8 | 9 | 8 | 9 |
+| B12 | — | ✓ | — | Loại: Thiếu. “the permitted limit”: Cần số phòng tối đa | 6 | 3 | 3 | 3 |
+| B13 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B14 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B15 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “flexible booking options”: Cần định nghĩa linh hoạt và cách làm nổi bật | 3 | 2 | 3 | 2 |
+| B16 | — | — | ✓ | Loại: Mâu thuẫn. “Reject all arrivals before 15:00 / accept arrivals at 14:00”: 14:00 vừa bị từ chối vừa được nhận | 2 | 2 | 5 | 1 |
+| B17 | ✓ | ✓ | — | Loại: Mơ hồ, Thiếu. “when eligible”: Cần điều kiện và quyền lợi nâng hạng | 3 | 2 | 2 | 2 |
+| B18 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B19 | — | — | — | Không phát hiện lỗi | 9 | 9 | 8 | 9 |
+| B20 | — | ✓ | — | Loại: Thiếu. “before check-out”: Cần làm rõ check-out là giờ thực trả phòng hay theo lịch | 8 | 8 | 7 | 8 |

@@ -1,0 +1,1898 @@
+{
+  "A01": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 71.66666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 65
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 80
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 70
+      }
+    ]
+  },
+  "A02": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 14.166666666666666,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 10
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 15
+      }
+    ]
+  },
+  "A03": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "A04": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 33.333333333333336,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 30
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 35
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 35
+      }
+    ]
+  },
+  "A05": {
+    "labels": [],
+    "score": 87.5,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 82.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "A06": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 16.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 12.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      }
+    ]
+  },
+  "A07": {
+    "labels": [],
+    "score": 77.5,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 72.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 82.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 77.5
+      }
+    ]
+  },
+  "A08": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 26.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 30
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 27.5
+      }
+    ]
+  },
+  "A09": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 13.333333333333334,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 10
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      }
+    ]
+  },
+  "A10": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "A11": {
+    "labels": [],
+    "score": 94.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 97.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      }
+    ]
+  },
+  "A12": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 36.666666666666664,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 32.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 40
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 37.5
+      }
+    ]
+  },
+  "A13": {
+    "labels": [],
+    "score": 87.5,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 82.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "A14": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 25.833333333333332,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 22.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 27.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 27.5
+      }
+    ]
+  },
+  "A15": {
+    "labels": [],
+    "score": 85,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 80
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      }
+    ]
+  },
+  "A16": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 19.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 15
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      }
+    ]
+  },
+  "A17": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "A18": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "A19": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "A20": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 34.166666666666664,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 30
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 37.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 35
+      }
+    ]
+  },
+  "E01": {
+    "labels": [],
+    "score": 90,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 85
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 95
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      }
+    ]
+  },
+  "E02": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 41.666666666666664,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 37.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 45
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 42.5
+      }
+    ]
+  },
+  "E03": {
+    "labels": [
+      "Ambiguity"
+    ],
+    "score": 71.66666666666667,
+    "votes": [
+      {
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "score": 67.5
+      },
+      {
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "score": 75
+      },
+      {
+        "labels": [
+          1,
+          0,
+          0
+        ],
+        "score": 72.5
+      }
+    ]
+  },
+  "E04": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 13.333333333333334,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 10
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      }
+    ]
+  },
+  "E05": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "E06": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 29.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 32.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 30
+      }
+    ]
+  },
+  "E07": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 19.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 15
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      }
+    ]
+  },
+  "E08": {
+    "labels": [],
+    "score": 86.66666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      }
+    ]
+  },
+  "E09": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 59.166666666666664,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 55
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 62.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 60
+      }
+    ]
+  },
+  "E10": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 23.333333333333332,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 25
+      }
+    ]
+  },
+  "E11": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "E12": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "E13": {
+    "labels": [],
+    "score": 85,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 80
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      }
+    ]
+  },
+  "E14": {
+    "labels": [],
+    "score": 90,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 85
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 95
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      }
+    ]
+  },
+  "E15": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 24.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 27.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      }
+    ]
+  },
+  "E16": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 13.333333333333334,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 10
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      }
+    ]
+  },
+  "E17": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 49.166666666666664,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 45
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 52.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 50
+      }
+    ]
+  },
+  "E18": {
+    "labels": [],
+    "score": 80,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 75
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 80
+      }
+    ]
+  },
+  "E19": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 24.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 27.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      }
+    ]
+  },
+  "E20": {
+    "labels": [],
+    "score": 86.66666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      }
+    ]
+  },
+  "B01": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "B02": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "B03": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 36.666666666666664,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 32.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 40
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 37.5
+      }
+    ]
+  },
+  "B04": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 15.833333333333334,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 12.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 17.5
+      }
+    ]
+  },
+  "B05": {
+    "labels": [],
+    "score": 77.5,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 72.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 82.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 77.5
+      }
+    ]
+  },
+  "B06": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 24.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 27.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      }
+    ]
+  },
+  "B07": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "B08": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 41.666666666666664,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 37.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 45
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 42.5
+      }
+    ]
+  },
+  "B09": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 51.666666666666664,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 47.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 55
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 52.5
+      }
+    ]
+  },
+  "B10": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 13.333333333333334,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 10
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 15
+      }
+    ]
+  },
+  "B11": {
+    "labels": [],
+    "score": 86.66666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 90
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 85
+      }
+    ]
+  },
+  "B12": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 36.666666666666664,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 32.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 40
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 37.5
+      }
+    ]
+  },
+  "B13": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "B14": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "B15": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 24.166666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 27.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      }
+    ]
+  },
+  "B16": {
+    "labels": [
+      "Conflict"
+    ],
+    "score": 23.333333333333332,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 20
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          0,
+          0,
+          1
+        ],
+        "score": 25
+      }
+    ]
+  },
+  "B17": {
+    "labels": [
+      "Ambiguity",
+      "Incompleteness"
+    ],
+    "score": 21.666666666666668,
+    "votes": [
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 17.5
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 25
+      },
+      {
+        "labels": [
+          1,
+          1,
+          0
+        ],
+        "score": 22.5
+      }
+    ]
+  },
+  "B18": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "B19": {
+    "labels": [],
+    "score": 89.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 92.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      }
+    ]
+  },
+  "B20": {
+    "labels": [
+      "Incompleteness"
+    ],
+    "score": 79.16666666666667,
+    "votes": [
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 72.5
+      },
+      {
+        "labels": [
+          0,
+          0,
+          0
+        ],
+        "score": 87.5
+      },
+      {
+        "labels": [
+          0,
+          1,
+          0
+        ],
+        "score": 77.5
+      }
+    ]
+  }
+}

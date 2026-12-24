@@ -13,6 +13,7 @@ Trong 645 testcase của các đầu ra hợp lệ, có 36 testcase (5,58%) ghi 
 ## Công cụ và dữ liệu
 
 - ChatGPT/Codex hỗ trợ soạn 60 user story tiếng Anh, 6 câu luyện tập, phiếu chấm và mã xử lý kết quả. Nhóm cần rà soát nội dung tự tạo trước khi dùng để kết luận về tài liệu thực tế.
+- Theo thông tin người dùng cung cấp, ba bạn đã chấm 60 story và sử dụng Claude để tổng hợp ba bảng. Chưa có model Claude, prompt tổng hợp hoặc bản chấm trước tổng hợp. Những thông tin này cần nhóm bổ sung từ lịch sử thực tế.
 - ReqTestAI gọi Gemini `gemini-3.1-flash-lite` ở nhiệt độ 0,2. Hai cách đặt prompt dùng cùng chỉ dẫn. Few-shot có thêm ba ví dụ gán loại lỗi C01–C03.
 - [Prompt đầy đủ, đầu vào và cấu hình](research/pilot/manifest.json) nằm trong bản ghi chạy thử. Mỗi yêu cầu gửi phần chỉ dẫn tương ứng trong prompts và nội dung C04 trong trường requirement. Phiên bản mã gọi API nằm trong [collect.cjs](research/collect.cjs).
 
@@ -30,6 +31,8 @@ Cả hai testcase đều kiểm tra lại token sau khi đăng xuất. Cả hai 
 **Đề xuất của trợ lý để nhóm xem xét.** Dùng token hợp lệ truy cập tài nguyên được bảo vệ và xác nhận truy cập được. Đăng xuất rồi dùng lại chính token đó, không kèm thông tin xác thực khác. Kỳ vọng hệ thống từ chối token cũ và không trả dữ liệu được bảo vệ. Xác nhận riêng quy định về điều hướng và mã phản hồi.
 
 C04 là một mẫu luyện tập với một lần gọi mỗi điều kiện. Thời gian trong bảng là thời gian chạy công cụ. Phần đối chiếu với người tự làm, mức đồng thuận và khả năng thực thi Katalon cần dữ liệu đo riêng.
+
+Theo quyết định của nhóm, phần thực thi Katalon không thuộc phạm vi báo cáo bổ sung hiện tại. Những số liệu về Katalon đã nêu trong paper cần được ghi là chưa có bằng chứng kiểm chứng trong đợt này.
 
 ## Cách hoàn tất đánh giá của nhóm
 

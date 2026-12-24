@@ -100,7 +100,11 @@ else {
       w.webContents.on("will-navigate", (e, url) => {
         if (new URL(url).origin !== origin) e.preventDefault();
       });
-      await w.loadURL(origin);
+      try {
+        await w.loadURL(origin);
+      } catch (error) {
+        if (!w.isDestroyed()) throw error;
+      }
     } catch (e) {
       dialog.showErrorBox("ReqTestAI không khởi động được", e.message);
       app.quit();

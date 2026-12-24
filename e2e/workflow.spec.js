@@ -57,6 +57,12 @@ test("PDF text extraction and Katalon ZIP export", async ({
   });
   expect(imported.ok()).toBeTruthy();
   expect((await imported.json()).text).toContain("As a user");
+  const sections = await request.post("/api/import?view=sections", {
+    headers: { "Content-Type": "application/pdf" }, data: pdf,
+  });
+  const pdfPages = (await sections.json()).pages;
+  expect(pdfPages[0].page).toBe(1);
+  expect(pdfPages[0].text).toContain("As a user");
   const response = await request.post("/api/analyze", {
     data: {
       text: "As a user I want to login with an email and password.",
@@ -70,17 +76,28 @@ test("PDF text extraction and Katalon ZIP export", async ({
   expect((await bundle.body()).subarray(0, 2).toString()).toBe("PK");
 });
 
-test("dropping a DOCX exports a plan and saves the report in its workspace", async ({page}) => {
+test("dropping a DOCX saves the report and makes the existing plan available on its page", async ({page}) => {
   const zip = new JSZip();
   zip.file("[Content_Types].xml", '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
   zip.file("_rels/.rels", '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
   zip.file("word/document.xml", '<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:t>As a user I want to view my account. Invalid access must be rejected.</w:t></w:r></w:p></w:body></w:document>');
   await page.goto("/");
-  const exported=page.waitForEvent("download");
+  let analysisRequests = 0;
+  let analyzedText = "";
+  page.on("request", request => {
+    if (request.url().endsWith("/api/analyze")) {
+      analysisRequests++;
+      analyzedText = request.postDataJSON().text;
+    }
+  });
   await page.locator("#file").setInputFiles({name:"Account requirements.docx",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",buffer:await zip.generateAsync({type:"nodebuffer"})});
-  expect((await exported).suggestedFilename()).toMatch(/\.md$/);
+  await expect(page.locator("#document-reader")).toBeVisible();
   await expect(page.locator("#results")).toBeVisible();
+  expect(analysisRequests).toBe(1);
+  expect(analyzedText).toContain("## User story");
+  expect(analyzedText).toContain("As a user I want to view my account.");
   await page.setViewportSize({width: 960, height: 500});
+  await page.locator('nav [data-page="plan"]').click();
   await page.locator("#create-test-plan").click();
   await expect(page.locator(".plan-dialog")).toBeVisible();
   await expect(page.locator(".plan-cancel")).toBeInViewport();

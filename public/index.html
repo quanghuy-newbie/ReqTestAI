@@ -34,7 +34,7 @@
         </div>
       </a>
 
-      <label for="spaces">Workspace</label><select id="spaces"></select><form id="new-space"><input aria-label="Tên workspace mới" placeholder="Tên workspace mới" maxlength="100" required><button>Tạo workspace</button></form><div class="nav-section-title">CHỨC NĂNG CHÍNH</div>
+      <label for="spaces">Workspace</label><select id="spaces"></select><form id="new-space"><input aria-label="Tên workspace mới" placeholder="Tên workspace mới" maxlength="100" required><button>Tạo workspace</button></form><div class="nav-section-title">KHÔNG GIAN LÀM VIỆC</div>
       <nav class="nav-menu">
         <button class="nav active" data-page="workspace">
           <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -44,8 +44,10 @@
             <line x1="16" y1="17" x2="8" y2="17"></line>
             <polyline points="10 9 9 9 8 9"></polyline>
           </svg>
-          <span>Phân tích yêu cầu</span>
+          <span>Phân tích use case</span>
         </button>
+        <button class="nav" data-page="plan"><span class="nav-icon">▤</span><span>Tạo Test Plan</span></button>
+        <button class="nav" data-page="katalon"><span class="nav-icon">◇</span><span>Xuất Katalon</span></button>
         <button class="nav" data-page="history">
           <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
@@ -112,7 +114,35 @@
 
       <!-- WORKSPACE PAGE -->
       <section id="workspace" class="page">
-<h1>Tài liệu kiểm thử</h1><label class="drop-zone" id="drop" tabindex="0" for="file"><strong>Thả tài liệu hoặc bấm để chọn file</strong><span>PDF, DOCX, TXT · tối đa 8 MB</span></label><input type="file" id="file" accept=".pdf,.docx,.txt" hidden><p id="run-state" role="status"></p><div>
+<div class="workspace-intro"><div><p class="eyebrow">WORKSPACE <span> / </span> REQUIREMENTS</p><h1>Biến yêu cầu thành<br><em>kiểm thử rõ ràng.</em></h1><p>Phân tích use case, khám phá điểm cần làm rõ và tạo nền tảng cho những testcase hữu ích.</p></div><div class="intro-mark" aria-hidden="true"><span>✳</span></div></div>
+<div class="workflow-strip" aria-label="Các tính năng"><button type="button" class="workflow-item current" data-page="workspace"><span class="workflow-number">01</span><div><strong>Phân tích use case</strong><small>Điểm, vấn đề &amp; testcase</small></div><span class="workflow-state">HIỆN TẠI</span></button><button type="button" class="workflow-item" data-page="plan"><span class="workflow-number">02</span><div><strong>Tạo Test Plan</strong><small>Từ tài liệu dự án</small></div><span class="workflow-state">MỞ →</span></button><button type="button" class="workflow-item" data-page="katalon"><span class="workflow-number">03</span><div><strong>Xuất Katalon</strong><small>Từ testcase đã rà soát</small></div><span class="workflow-state">MỞ →</span></button></div>
+<div class="input-heading"><div><p class="eyebrow">BẮT ĐẦU PHÂN TÍCH</p><h2>Đưa yêu cầu của bạn vào</h2><p>Khi có kết nối Gemini, tool tự gửi phần yêu cầu lọc được để chấm điểm và sinh testcase.</p></div><span class="input-chip">01 / PHÂN TÍCH</span></div>
+<label class="drop-zone" id="drop" tabindex="0" for="file"><span class="upload-icon" aria-hidden="true">↗</span><strong>Thả tài liệu hoặc bấm để chọn file</strong><span>PDF, DOCX, TXT · tối đa 8 MB</span><span class="upload-button">Chọn tài liệu <b>→</b></span></label><input type="file" id="file" accept=".pdf,.docx,.txt" hidden><p id="run-state" role="status"></p><div>
+<section id="document-reader" class="panel" aria-labelledby="reader-title" hidden>
+  <h2 id="reader-title">Chọn nội dung phân tích</h2>
+  <p id="reader-status" class="muted" role="status"></p>
+  <div class="reader-actions"><button type="button" id="reader-suggest">Gợi ý phần liên quan</button><button type="button" id="reader-export-markdown">Tải bản Markdown đã chọn</button></div>
+  <div class="reader-grid">
+    <div>
+      <label for="document-search">Tìm theo tên chức năng, mã yêu cầu hoặc từ khóa</label>
+      <input id="document-search" type="search" placeholder="Ví dụ: đặt hàng, UC-01">
+      <div id="reader-page-filter" hidden><label for="document-page">Số trang PDF</label><input id="document-page" type="number" min="1" placeholder="Tất cả các trang"></div>
+      <p id="reader-match-count" class="muted" role="status"></p>
+      <div id="reader-matches" class="reader-matches"></div>
+    </div>
+    <div>
+      <label for="reader-excerpt" id="reader-excerpt-label">Xem nội dung</label>
+      <textarea id="reader-excerpt" rows="8" readonly placeholder="Chọn một mục để xem nội dung ở đây."></textarea>
+      <div class="reader-actions"><button type="button" id="reader-add" disabled>Thêm mục đang xem</button><button type="button" id="reader-add-selection" disabled>Thêm đoạn bôi đen</button></div>
+    </div>
+  </div>
+  <form id="reader-submit">
+    <label for="reader-payload">Nội dung Markdown gửi để phân tích</label>
+    <textarea id="reader-payload" rows="7" placeholder="Thêm đoạn từ tài liệu hoặc dán use case vào đây. Bạn có thể sửa nội dung trước khi gửi."></textarea>
+    <p id="reader-size" class="muted" role="status"></p>
+    <div class="reader-actions"><button type="submit" class="primary" disabled>Phân tích nội dung đã chọn</button><button type="button" id="reader-clear">Xóa nội dung</button></div>
+  </form>
+</section>
 <section class="panel result-panel" hidden>
             <div class="panel-heading">
               <div class="panel-title-wrap">
@@ -128,28 +158,27 @@
               <!-- Score / Testability Gauge Row -->
               <div class="score-card">
                 <div class="score-row">
-                  <div id="score-ring">
+                  <div id="score-ring" aria-label="Điểm testability">
                     <strong id="score">0</strong>
                     <small>/ 100</small>
                   </div>
                   <div class="score-meta">
-                    <div class="score-tag-badge">QUALITY GATE</div>
+                    <div class="score-tag-badge">ĐIỂM TESTABILITY</div>
                     <h3 id="score-label"></h3>
                     <p class="muted" id="score-caption"></p>
                   </div>
                 </div>
 
                 <!-- 4 Criteria Breakdown -->
-                <div class="breakdown-title">TIÊU CHÍ KHẢ NĂNG KIỂM THỬ (TESTABILITY CRITERIA)</div>
+                <div class="breakdown-title">4 TIÊU CHÍ THÀNH PHẦN <span>ĐIỂM TRÊN THANG 10</span></div>
                 <div id="breakdown"></div>
               </div>
 
               <!-- Result Tabs (exact text matching Playwright tests) -->
               <div class="tabs">
                 <button class="selected" data-tab="issues">Vấn đề</button>
-                <button data-tab="rewrite">Test plan</button>
+                <button data-tab="rewrite">Test case</button>
                 <button data-tab="changes">Đề xuất sửa</button>
-                <button data-tab="gherkin">BDD / Katalon</button>
                 <button data-tab="review">Rà soát</button>
               </div>
 
@@ -158,14 +187,18 @@
 
               <!-- Export / Artifact Downloads -->
               <div class="export-row">
-                <button id="create-test-plan" class="primary">Tạo Test Plan</button>
                 <button data-export="json">↓ JSON</button>
                 <button data-export="md">↓ Báo cáo</button>
-                <button data-export="feature">↓ .feature</button>
               </div>
             </div>
           </section>
         </div>
+      </section>
+
+      <section id="plan" class="page feature-page" hidden><div class="feature-hero"><div><h1>Tạo Test Plan</h1><p>Tool lọc yêu cầu, phạm vi, rủi ro, lịch trình và môi trường từ tài liệu.</p></div></div><div class="feature-card"><label>Chọn tài liệu để tự động phân tích <input type="file" accept=".pdf,.docx,.txt" data-import-feature="plan"></label><p>PDF, DOCX hoặc TXT · Tối đa 8 MB. Khi có kết nối Gemini, các đoạn phù hợp sẽ được gửi để xử lý.</p></div><div class="existing-action"><button id="create-test-plan">Mở Test Plan của báo cáo hiện tại</button></div>
+      </section>
+
+      <section id="katalon" class="page feature-page" hidden><div class="feature-hero"><div><h1>Xuất sang Katalon</h1><p>Tool lọc testcase, các bước và kết quả mong đợi để chuẩn bị kịch bản Gherkin.</p></div></div><div class="feature-card"><label>Chọn tài liệu để tự động phân tích <input type="file" accept=".pdf,.docx,.txt" data-import-feature="katalon"></label><p>PDF, DOCX hoặc TXT · Tối đa 8 MB. Khi có kết nối Gemini, các đoạn phù hợp sẽ được gửi để xử lý.</p></div><div class="existing-action"><pre id="feature-preview"></pre><button data-export="feature">Tải .feature</button><div class="katalon-export"></div></div>
       </section>
 
       <!-- HISTORY PAGE -->

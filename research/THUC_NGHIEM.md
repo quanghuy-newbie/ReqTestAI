@@ -8,11 +8,11 @@
 |---|---|
 | Chấm thử | 24/60 câu (40%), gồm 20 câu tài khoản và 4 câu thương mại điện tử |
 | Còn lại trong bản thử | E05–E20 và B01–B20 |
-| Ba phiếu độc lập | Chờ R1, R2, R3 hoàn tất, mỗi người cùng chấm 60 câu |
+| Ba bảng chấm | Đã nhập ba bảng 60 câu do nhóm cung cấp. Claude hỗ trợ tổng hợp. Cần xác nhận kinh nghiệm, điều kiện chấm và đối chiếu bản gốc. |
 | Đối chứng bằng luật | Đã chạy trên 60 câu cho nhãn mơ hồ |
 | Gemini | [Kết quả tự động](RESULTS.md) và [cấu hình 360 lượt chính](primary/manifest.json). Mẫu C04 tính riêng. |
-| RQ1 và RQ2 | Thu thập dự đoán trước khi hoàn tất phiếu chấm. Chờ ba bộ nhãn để tính độ chính xác và mức đồng thuận. |
-| RQ3 | Chờ đánh giá bản viết lại, luồng chuẩn, ứng dụng đích và log Katalon |
+| RQ1 và RQ2 | Đã tính trong [bảng đối chiếu](DOI_CHIEU.md), chờ xác nhận dữ liệu chấm. |
+| RQ3 | Chờ người đánh giá bản viết lại và testcase. Phần thực thi Katalon được loại khỏi phạm vi đợt làm việc này. |
 
 ## Bảng chấm thử
 

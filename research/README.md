@@ -2,6 +2,8 @@
 
 [Hồ sơ thực nghiệm và bảng chấm thử](THUC_NGHIEM.md) · [Đánh giá sử dụng AI](../AI_EVALUATION.md)
 
+[Bảng so sánh với paper](DOI_CHIEU.md) được tạo lại bằng `node research/report.js` sau khi có ba file chấm. Các bảng được người dùng cung cấp qua Claude, cần xác nhận với người chấm trước khi công bố. Phần thực thi Katalon đã được loại khỏi phạm vi đợt làm việc này.
+
 `paper/REQTESTAI_RESEARCH.docx` is the submitted paper, retained as submitted.
 
 This is a new post-submission study. The submitted results remain unverified. The 60 English stories in stories.json were drafted by ChatGPT for this replication, with 20 each in account management (A), commerce (E) and booking (B). They are synthetic and include intentionally problematic examples. The original sample and human ratings are unavailable here.

@@ -17,6 +17,7 @@ import {
   dimensions,
   localAnalyze,
   aiAnalyze,
+  systemPrompt,
   normalizeResult,
 } from "./core.js";
 const models = { gemini: process.env.GEMINI_MODEL || "gemini-3.1-flash-lite" };
@@ -24,7 +25,13 @@ async function runTeam(input, team) {
   const stages = ["Trích xuất văn bản cục bộ"];
   if (!team.gemini)
     return { ...localAnalyze(input.text), stages: [...stages, "Rà soát cục bộ · bản nháp"] };
-  const report = await aiAnalyze("gemini", models.gemini, team.gemini, input.text);
+  const focus = {
+    workspace: "Chấm testability, chỉ ra vấn đề và sinh testcase truy vết theo từng yêu cầu trong Markdown.",
+    plan: "Tổng hợp phạm vi, rủi ro, môi trường, lịch trình và nguồn lực được nêu trong Markdown vào summary và coverage_notes cho Test Plan.",
+    katalon: "Chuyển testcase trong Markdown thành Gherkin tiếng Anh. Giữ mã testcase, bước và expected result.",
+  };
+  const report = await aiAnalyze("gemini", models.gemini, team.gemini, input.text, fetch,
+    systemPrompt + "\n" + focus[input.feature]);
   return {
     ...report,
     stages: [...stages, "Gemini · phân tích, thiết kế và rà soát Test Plan"],
@@ -48,6 +55,7 @@ const inputSchema = z
     title: z.string().trim().max(120).default("Untitled requirement"),
     workspace: z.string().default("default"),
     automatic: z.boolean().default(false),
+    feature: z.enum(["workspace", "plan", "katalon"]).default("workspace"),
     credentials: z.object({ gemini: z.string().optional() }).default({}),
     sourceName: z.string().max(300).default(""),
     provider: z
@@ -151,6 +159,7 @@ export const server = http.createServer(async (req, res) => {
       });
     if (url.pathname === "/api/import" && req.method === "POST") {
       const data = await readBody(req);
+      const browse = url.searchParams.get("view") === "sections";
       let text;
       if (
         req.headers["content-type"] ===
@@ -160,6 +169,10 @@ export const server = http.createServer(async (req, res) => {
       } else if (req.headers["content-type"] === "application/pdf") {
         const parser = new PDFParse({ data: new Uint8Array(data) });
         try {
+          if (browse) {
+            const pages = (await parser.getText()).pages.map(({ num, text }) => ({ page: num, text: text.trim() }));
+            return json(res, 200, { pages });
+          }
           const info = await parser.getInfo();
           if (info.total > 100)
             throw new Error("PDF vượt 100 trang. Hãy chia nhỏ tài liệu.");
@@ -179,6 +192,7 @@ export const server = http.createServer(async (req, res) => {
       } else if (req.headers["content-type"] === "text/plain") {
         text = data.toString("utf8");
       } else return json(res, 415, { error: "Chỉ hỗ trợ PDF, DOCX và TXT." });
+      if (browse) return json(res, 200, { pages: [{ page: null, text }] });
       if (text.length > 400000)
         return json(res, 400, {
           error: "Tài liệu vượt 400.000 ký tự. Hãy chia nhỏ theo module để giữ phân tích chính xác.",
@@ -192,7 +206,8 @@ export const server = http.createServer(async (req, res) => {
       if (!db.prepare("SELECT id FROM workspaces WHERE id=?").get(input.workspace)) return json(res,404,{error:"Workspace không tồn tại."});
       const team = Object.fromEntries(Object.entries(keys).map(([p,k])=>[p,input.credentials[p] || process.env[k]]));
       const workflow = JSON.stringify({
-        version: 2,
+        version: 4,
+        feature: input.feature,
         models: Object.entries(models).filter(([provider]) => team[provider]),
         weights: input.weights,
       });
