@@ -4,6 +4,8 @@
 
 Đợt thực nghiệm bổ sung dùng 60 user story tổng hợp, tiến hành sau khi nộp bài. Các kết quả so sánh với người chấm và số liệu chạy Katalon trong paper vẫn chờ kiểm chứng.
 
+Kết quả đối chiếu hiện có trong [bảng so sánh](research/DOI_CHIEU.md). Ba bảng chấm đã được tổng hợp với sự hỗ trợ của Claude và cần đối chiếu với bản gốc. Phần thực thi Katalon nằm ngoài phạm vi thực nghiệm bổ sung hiện tại.
+
 Ứng dụng desktop Windows hỗ trợ xác thực yêu cầu, đánh giá khả năng kiểm thử và tạo kịch bản BDD cho Katalon Studio. Giao diện tiếng Việt, trắng làm chủ đạo. Dữ liệu lịch sử lưu cục bộ bằng SQLite.
 
 ## Chạy ứng dụng
