@@ -8,7 +8,7 @@ const profile = await mkdtemp(join(tmpdir(), "reqtestai-smoke-"));
 const profileArg = `--user-data-dir=${profile}`;
 const env = {
   ...process.env,
-  REQTESTAI_DATA: process.cwd() + "/data/desktop-smoke",
+  REQTESTAI_DATA: join(profile, "data"),
   GEMINI_API_KEY: "",
 };
 const app = await electron.launch(
@@ -16,6 +16,7 @@ const app = await electron.launch(
 );
 try {
   const window = await app.firstWindow({ timeout: 60000 });
+  await window.waitForFunction(() => document.querySelector("#spaces")?.value && document.querySelector("#file")?.onchange);
   await window.locator("#file").setInputFiles({name:"Smoke.txt",mimeType:"text/plain",buffer:Buffer.from("As a user I want to view my account. Invalid access returns an error.")});
   await window.locator("#results").waitFor({ state: "visible" });
   assert((await window.locator("#score").textContent()) !== "0");
